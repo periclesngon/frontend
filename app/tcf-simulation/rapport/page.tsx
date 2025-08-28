@@ -181,6 +181,7 @@ const examResults = {
 }
 
 export default function RapportPage() {
+  // Cache busting: Updated button styles - 2025-08-28
   const { lang } = useLang()
   const t = (fr: string, en: string) => (lang === "fr" ? fr : en)
 
@@ -227,7 +228,7 @@ export default function RapportPage() {
                   <Button 
                     variant="ghost" 
                     size="sm" 
-                    className="text-white hover:bg-white/10 transition-all duration-200"
+                    className="text-white hover:bg-white/10 transition-all duration-200 bg-transparent"
                   >
                     <ArrowLeft className="h-4 w-4 mr-2" />
                     {t("Retour", "Back")}
