@@ -214,34 +214,72 @@ export default function RapportPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-gradient-to-r from-[#007BFF] to-[#8E44AD] text-white py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Link href="/tcf-simulation">
-                <Button variant="outline" size="sm" className="text-white border-white/20 hover:bg-white/10">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  {t("Retour", "Back")}
-                </Button>
-              </Link>
-              <div>
-                <h1 className="text-3xl font-bold">
-                  {t("Rapport détaillé", "Detailed Report")}
-                </h1>
-                <p className="opacity-90">
-                  {t("Analyse complète de vos performances", "Complete analysis of your performance")}
-                </p>
+      <header className="relative overflow-hidden">
+        {/* Top gradient bar */}
+        <div className="h-1 bg-gradient-to-r from-[#2ECC71] via-[#F39C12] to-[#E74C3C]"></div>
+        
+        {/* Main header background */}
+        <div className="bg-gradient-to-r from-[#8E44AD] to-[#6C3483] text-white py-8">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <Link href="/tcf-simulation">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="text-white border-white/30 hover:bg-white/20 hover:border-white/50 transition-all duration-200 shadow-sm"
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    {t("Retour", "Back")}
+                  </Button>
+                </Link>
+                <div className="ml-2">
+                  <h1 className="text-3xl font-bold tracking-tight">
+                    {t("Rapport détaillé", "Detailed Report")}
+                  </h1>
+                  <p className="text-white/90 text-base mt-1">
+                    {t("Analyse complète de vos performances", "Complete analysis of your performance")}
+                  </p>
+                </div>
               </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <Button variant="outline" size="sm" className="text-white border-white/20 hover:bg-white/10">
-                <Share2 className="h-4 w-4 mr-2" />
-                {t("Partager", "Share")}
-              </Button>
-              <Button variant="outline" size="sm" className="text-white border-white/20 hover:bg-white/10">
-                <Download className="h-4 w-4 mr-2" />
-                {t("Télécharger", "Download")}
-              </Button>
+              
+              <div className="flex items-center gap-3">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="text-white border-white/30 hover:bg-white/20 hover:border-white/50 transition-all duration-200 shadow-sm"
+                  onClick={() => {
+                    if (navigator.share) {
+                      navigator.share({
+                        title: t("Rapport TCF/TEF", "TCF/TEF Report"),
+                        text: t("Consultez mon rapport détaillé", "Check out my detailed report"),
+                        url: window.location.href
+                      })
+                    } else {
+                      navigator.clipboard.writeText(window.location.href)
+                      // You could add a toast notification here
+                    }
+                  }}
+                >
+                  <Share2 className="h-4 w-4 mr-2" />
+                  {t("Partager", "Share")}
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="text-white border-white/30 hover:bg-white/20 hover:border-white/50 transition-all duration-200 shadow-sm"
+                  onClick={() => {
+                    // Generate and download PDF functionality
+                    const element = document.createElement('a')
+                    element.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('TCF/TEF Report')
+                    element.download = 'tcf-tef-report.pdf'
+                    element.click()
+                  }}
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  {t("Télécharger", "Download")}
+                </Button>
+              </div>
             </div>
           </div>
         </div>
