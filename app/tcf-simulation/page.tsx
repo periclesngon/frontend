@@ -311,6 +311,25 @@ export default function TCFSimulationPage() {
     }
   }
 
+  const finishExam = () => {
+    try {
+      setExamCompleted(true)
+      // Save exam results to localStorage or send to server
+      const examData = {
+        answers,
+        timeUsed: sections.reduce((acc, section) => acc + section.duration * 60, 0) - timeRemaining,
+        totalTime: sections.reduce((acc, section) => acc + section.duration * 60, 0),
+        sections: sections.length,
+        completedAt: new Date().toISOString()
+      }
+      localStorage.setItem('tcf_exam_results', JSON.stringify(examData))
+    } catch (error) {
+      console.error('Error finishing exam:', error)
+      // Fallback: just set completed state
+      setExamCompleted(true)
+    }
+  }
+
   const prevQuestion = () => {
     if (currentQuestion > 0) {
       setCurrentQuestion(prev => prev - 1)
@@ -527,7 +546,7 @@ export default function TCFSimulationPage() {
                 </Button>
               </div>
 
-              <Button onClick={nextQuestion}>
+              <Button onClick={currentQuestion === sectionQuestions.length - 1 && currentSection === sections.length - 1 ? finishExam : nextQuestion}>
                 {currentQuestion === sectionQuestions.length - 1 ? (
                   currentSection === sections.length - 1 ? (
                     <>
@@ -804,6 +823,26 @@ function ExamResults() {
   const { lang } = useLang()
   const t = (fr: string, en: string) => (lang === "fr" ? fr : en)
 
+  const handleViewReport = () => {
+    try {
+      // Navigate to report page
+      window.location.href = '/tcf-simulation/rapport'
+    } catch (error) {
+      console.error('Navigation error:', error)
+      // Fallback: try using router
+      window.location.href = '/tcf-simulation/rapport'
+    }
+  }
+
+  const handleGoHome = () => {
+    try {
+      window.location.href = '/home'
+    } catch (error) {
+      console.error('Navigation error:', error)
+      window.location.href = '/home'
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 dark:from-green-950/20 dark:to-blue-950/20 p-6">
       <div className="max-w-4xl mx-auto text-center">
@@ -841,12 +880,16 @@ function ExamResults() {
               </div>
             </div>
 
-            <Link href="/tcf-simulation/rapport">
-              <Button size="lg" className="w-full gap-2">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button size="lg" className="flex-1 gap-2" onClick={handleViewReport}>
                 <FileText className="h-5 w-5" />
                 {t("Voir le rapport détaillé", "View detailed report")}
               </Button>
-            </Link>
+              <Button size="lg" variant="outline" className="flex-1 gap-2" onClick={handleGoHome}>
+                <ArrowLeft className="h-5 w-5" />
+                {t("Retour à l'accueil", "Back to home")}
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>

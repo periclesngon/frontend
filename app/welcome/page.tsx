@@ -312,15 +312,10 @@ export default function WelcomePage() {
             <p className="text-lg text-muted-foreground mb-8">
               {t("Rejoignez des milliers d'étudiants qui ont déjà réussi leur TCF/TEF avec notre plateforme", "Join thousands of students who have already passed their TCF/TEF with our platform")}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex justify-center">
               <Link href="/inscription">
                 <Button size="lg" className="rounded-full bg-[#2ECC71] hover:bg-[#27c066] text-black font-semibold px-8">
                   {t("Créer un compte gratuit", "Create free account")}
-                </Button>
-              </Link>
-              <Link href="/tests">
-                <Button size="lg" variant="outline" className="rounded-full px-8">
-                  {t("Explorer les tests", "Explore tests")}
                 </Button>
               </Link>
             </div>
