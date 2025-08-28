@@ -225,9 +225,9 @@ export default function RapportPage() {
               <div className="flex items-center gap-4">
                 <Link href="/tcf-simulation">
                   <Button 
-                    variant="outline" 
+                    variant="ghost" 
                     size="sm" 
-                    className="text-white border-white/30 hover:bg-white/20 hover:border-white/50 transition-all duration-200 shadow-sm"
+                    className="text-white hover:bg-white/10 transition-all duration-200"
                   >
                     <ArrowLeft className="h-4 w-4 mr-2" />
                     {t("Retour", "Back")}
