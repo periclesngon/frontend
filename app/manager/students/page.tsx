@@ -186,7 +186,7 @@ export default function StudentManagement() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Étudiants totaux", "Total Students")}
@@ -202,7 +202,7 @@ export default function StudentManagement() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Progression moyenne", "Average Progress")}
@@ -220,7 +220,7 @@ export default function StudentManagement() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Cours complétés", "Courses Completed")}
@@ -238,7 +238,7 @@ export default function StudentManagement() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Revenus étudiants", "Student Revenue")}
@@ -258,7 +258,7 @@ export default function StudentManagement() {
       </div>
 
       {/* Enhanced Search and Filters */}
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardContent className="p-6 space-y-4">
           <div className="flex-1">
             <div className="relative">
@@ -267,7 +267,7 @@ export default function StudentManagement() {
                 placeholder={t("Rechercher un étudiant...", "Search student...")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 bg-input border-border text-foreground"
+                className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground"
               />
             </div>
           </div>
@@ -286,7 +286,7 @@ export default function StudentManagement() {
                     className={`p-2 rounded-md border text-sm font-medium transition-colors ${
                       selectedLevels.includes(level)
                         ? "bg-blue-600 border-blue-500 text-white"
-                        : "bg-card border-border text-foreground hover:bg-muted"
+                        : "bg-card border-gray-200 dark:border-gray-700 text-foreground hover:bg-muted"
                     }`}
                   >
                     {level}
@@ -308,7 +308,7 @@ export default function StudentManagement() {
                     className={`p-2 rounded-md border text-sm font-medium transition-colors ${
                       selectedSubscriptions.includes(subscription)
                         ? "bg-green-600 border-green-500 text-white"
-                        : "bg-card border-border text-foreground hover:bg-muted"
+                        : "bg-card border-gray-200 dark:border-gray-700 text-foreground hover:bg-muted"
                     }`}
                   >
                     {subscription}
@@ -338,7 +338,7 @@ export default function StudentManagement() {
       {/* Students List */}
       <div className="grid grid-cols-1 gap-4">
         {filteredStudents.map((student) => (
-          <Card key={student.id} className="bg-card border-border">
+          <Card key={student.id} className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
@@ -383,14 +383,14 @@ export default function StudentManagement() {
                     <MessageCircle className="w-4 h-4 mr-1" />
                     {t("Message", "Message")}
                   </Button>
-                  <Button size="sm" variant="outline" className="border-border text-foreground bg-transparent">
+                  <Button size="sm" variant="outline" className="border-gray-200 dark:border-gray-700 text-foreground bg-transparent">
                     {t("Profil", "Profile")}
                   </Button>
                 </div>
               </div>
 
               {student.achievements.length > 0 && (
-                <div className="mt-4 pt-4 border-t border-border">
+                <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
                   <div className="flex items-center space-x-2">
                     <Award className="w-4 h-4 text-yellow-400" />
                     <span className="text-muted-foreground text-sm">{t("Réalisations", "Achievements")}:</span>

@@ -96,7 +96,7 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((stat, index) => (
-          <Card key={index} className="bg-card border-border">
+          <Card key={index} className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">{stat.title}</CardTitle>
               <div className={`p-2 rounded-lg ${stat.bgColor}`}>
@@ -115,7 +115,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground flex items-center">
               <Clock className="w-5 h-5 mr-2" />
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground flex items-center">
               <AlertCircle className="w-5 h-5 mr-2" />
@@ -198,7 +198,7 @@ export default function AdminDashboard() {
         </Card>
       </div>
 
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardHeader>
           <CardTitle className="text-foreground">Actions Rapides</CardTitle>
           <CardDescription className="text-muted-foreground">Raccourcis vers les tâches courantes</CardDescription>

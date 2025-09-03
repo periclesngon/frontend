@@ -7,7 +7,7 @@ export default function Upsell() {
   const { t } = useLang()
   return (
     <section id="pricing" aria-labelledby="upsell-title" className="py-10">
-      <div className="rounded-xl border border-border bg-card overflow-hidden shadow-sm">
+      <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card overflow-hidden shadow-sm">
         <div className="h-[2px] w-full bg-gradient-to-r from-[#2ECC71] to-transparent" aria-hidden="true" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
           <div className="p-6 md:p-8">
@@ -21,7 +21,7 @@ export default function Upsell() {
               <li>• {t("upsell.b3")}</li>
             </ul>
           </div>
-          <div className="p-6 md:p-8 border-t md:border-l md:border-t-0 border-border flex items-center justify-between gap-3">
+          <div className="p-6 md:p-8 border-t md:border-l md:border-t-0 border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
             <Button className="bg-[#2ECC71] hover:bg-[#2ECC71]/90 text-black">{t("upsell.cta")}</Button>
             <button className="text-sm text-[#007BFF] hover:underline">{t("upsell.pricing")}</button>
           </div>

@@ -35,8 +35,11 @@ export function useSession() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    setUser(getStoredSession())
-    setReady(true)
+    // Only run on client side
+    if (typeof window !== "undefined") {
+      setUser(getStoredSession())
+      setReady(true)
+    }
   }, [])
 
   const login = useCallback((u: DemoUser) => {

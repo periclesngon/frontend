@@ -73,7 +73,7 @@ export default function ManagerAudiencePage() {
               <Mail className="w-4 h-4 mr-2" />
               {t("Envoyer message", "Send Message")}
             </Button>
-            <Button variant="outline" className="border-border bg-transparent text-foreground hover:bg-muted">
+            <Button variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent text-foreground hover:bg-muted">
               <Settings className="w-4 h-4 mr-2" />
               {t("Paramètres", "Settings")}
             </Button>
@@ -82,7 +82,7 @@ export default function ManagerAudiencePage() {
 
         {/* Overview Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center">
@@ -98,7 +98,7 @@ export default function ManagerAudiencePage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center">
@@ -113,7 +113,7 @@ export default function ManagerAudiencePage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center">
@@ -128,7 +128,7 @@ export default function ManagerAudiencePage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center">
@@ -145,7 +145,7 @@ export default function ManagerAudiencePage() {
 
         {/* Demographics */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader>
               <CardTitle className="text-foreground">{t("Répartition par niveau", "Level Distribution")}</CardTitle>
             </CardHeader>
@@ -173,7 +173,7 @@ export default function ManagerAudiencePage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader>
               <CardTitle className="text-foreground">
                 {t("Répartition par abonnement", "Subscription Distribution")}
@@ -216,7 +216,7 @@ export default function ManagerAudiencePage() {
         </div>
 
         {/* Engagement Insights */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Insights d'engagement", "Engagement Insights")}</CardTitle>
           </CardHeader>

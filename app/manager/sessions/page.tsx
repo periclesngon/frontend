@@ -323,7 +323,7 @@ export default function ManagerSessionsPage() {
     return (
       <div className="min-h-screen p-6 bg-background">
         <div className="max-w-4xl mx-auto">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-12 text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-red-500/10 rounded-full flex items-center justify-center">
                 <Video className="w-8 h-8 text-red-500" />
@@ -372,7 +372,7 @@ export default function ManagerSessionsPage() {
                   {t("Créer une session", "Create Session")}
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-2xl bg-card border-border">
+              <DialogContent className="max-w-2xl bg-card border-gray-200 dark:border-gray-700">
                 <DialogHeader>
                   <DialogTitle className="text-foreground">
                     {t("Créer une nouvelle session", "Create New Session")}
@@ -392,7 +392,7 @@ export default function ManagerSessionsPage() {
                         value={newSession.title}
                         onChange={(e) => setNewSession({ ...newSession, title: e.target.value })}
                         placeholder={t("Ex: Les bases de la grammaire", "Ex: Grammar basics")}
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
 
@@ -402,7 +402,7 @@ export default function ManagerSessionsPage() {
                         value={newSession.category}
                         onValueChange={(value) => setNewSession({ ...newSession, category: value as any })}
                       >
-                        <SelectTrigger className="bg-input border-border">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -426,7 +426,7 @@ export default function ManagerSessionsPage() {
                       value={newSession.description}
                       onChange={(e) => setNewSession({ ...newSession, description: e.target.value })}
                       placeholder={t("Décrivez le contenu de votre session...", "Describe your session content...")}
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       rows={3}
                     />
                   </div>
@@ -445,7 +445,7 @@ export default function ManagerSessionsPage() {
                             className={`p-2 rounded-md border text-sm font-medium transition-colors ${
                               selectedLevels.includes(level)
                                 ? "bg-blue-600 border-blue-500 text-white"
-                                : "bg-input border-border text-foreground hover:bg-muted"
+                                : "bg-input border-gray-200 dark:border-gray-700 text-foreground hover:bg-muted"
                             }`}
                           >
                             {level}
@@ -476,7 +476,7 @@ export default function ManagerSessionsPage() {
                             className={`p-2 rounded-md border text-sm font-medium transition-colors ${
                               selectedSubscriptions.includes(subscription)
                                 ? "bg-green-600 border-green-500 text-white"
-                                : "bg-input border-border text-foreground hover:bg-muted"
+                                : "bg-input border-gray-200 dark:border-gray-700 text-foreground hover:bg-muted"
                             }`}
                           >
                             {subscription}
@@ -502,7 +502,7 @@ export default function ManagerSessionsPage() {
                         type="date"
                         value={newSession.date}
                         onChange={(e) => setNewSession({ ...newSession, date: e.target.value })}
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
 
@@ -512,7 +512,7 @@ export default function ManagerSessionsPage() {
                         type="time"
                         value={newSession.time}
                         onChange={(e) => setNewSession({ ...newSession, time: e.target.value })}
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
 
@@ -524,7 +524,7 @@ export default function ManagerSessionsPage() {
                         value={newSession.duration.toString()}
                         onValueChange={(value) => setNewSession({ ...newSession, duration: Number.parseInt(value) })}
                       >
-                        <SelectTrigger className="bg-input border-border">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -546,7 +546,7 @@ export default function ManagerSessionsPage() {
                           setNewSession({ ...newSession, maxParticipants: Number.parseInt(value) })
                         }
                       >
-                        <SelectTrigger className="bg-input border-border">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -564,7 +564,7 @@ export default function ManagerSessionsPage() {
                     <Button
                       variant="outline"
                       onClick={() => setIsCreateSessionOpen(false)}
-                      className="border-border bg-transparent"
+                      className="border-gray-200 dark:border-gray-700 bg-transparent"
                     >
                       {t("Annuler", "Cancel")}
                     </Button>
@@ -580,7 +580,7 @@ export default function ManagerSessionsPage() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center">
@@ -594,7 +594,7 @@ export default function ManagerSessionsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center">
@@ -610,7 +610,7 @@ export default function ManagerSessionsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center">
@@ -626,7 +626,7 @@ export default function ManagerSessionsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center">
@@ -642,7 +642,7 @@ export default function ManagerSessionsPage() {
         </div>
 
         {/* Filters */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
@@ -652,12 +652,12 @@ export default function ManagerSessionsPage() {
                     placeholder={t("Rechercher une session...", "Search session...")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 bg-input border-border text-foreground"
+                    className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   />
                 </div>
               </div>
               <Select value={filterCategory} onValueChange={setFilterCategory}>
-                <SelectTrigger className="w-full md:w-48 bg-input border-border">
+                <SelectTrigger className="w-full md:w-48 bg-input border-gray-200 dark:border-gray-700">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -672,7 +672,7 @@ export default function ManagerSessionsPage() {
                 </SelectContent>
               </Select>
               <Select value={filterLevel} onValueChange={setFilterLevel}>
-                <SelectTrigger className="w-full md:w-48 bg-input border-border">
+                <SelectTrigger className="w-full md:w-48 bg-input border-gray-200 dark:border-gray-700">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -686,7 +686,7 @@ export default function ManagerSessionsPage() {
                 </SelectContent>
               </Select>
               <Select value={filterStatus} onValueChange={setFilterStatus}>
-                <SelectTrigger className="w-full md:w-48 bg-input border-border">
+                <SelectTrigger className="w-full md:w-48 bg-input border-gray-200 dark:border-gray-700">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -708,7 +708,7 @@ export default function ManagerSessionsPage() {
             const CategoryIcon = categoryInfo.icon
 
             return (
-              <Card key={session.id} className="bg-card border-border">
+              <Card key={session.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -773,7 +773,7 @@ export default function ManagerSessionsPage() {
                           {t("Démarrer", "Start")}
                         </Button>
                       )}
-                      <Button size="sm" variant="outline" className="border-border bg-transparent">
+                      <Button size="sm" variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent">
                         <Edit className="w-3 h-3 mr-1" />
                         {t("Modifier", "Edit")}
                       </Button>
@@ -789,7 +789,7 @@ export default function ManagerSessionsPage() {
         </div>
 
         {filteredSessions.length === 0 && (
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-12 text-center">
               <Video className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
               <h3 className="text-xl font-semibold mb-2 text-foreground">

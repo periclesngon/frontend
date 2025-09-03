@@ -3,6 +3,13 @@
 import { useState, useEffect } from "react"
 import { useLang } from "./language-provider"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem
+} from "@/components/ui/dropdown-menu"
+import { useRouter } from "next/navigation"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
@@ -96,6 +103,7 @@ export default function LiveSessions() {
   const { lang, t } = useLang()
   const [activeSessions, setActiveSessions] = useState(mockActiveSessions)
   const [currentTime, setCurrentTime] = useState(new Date())
+  const router = useRouter()
 
   // Update current time every minute
   useEffect(() => {
@@ -327,16 +335,29 @@ export default function LiveSessions() {
                   )}
                   
                   {session.status === "starting_soon" && (
-                    <Link href={`/live/${session.id}`}>
-                      <Button 
-                        className="w-full gap-2"
-                        style={{ backgroundColor: getTypeColor(session.type) }}
-                        size="lg"
-                      >
-                        <Sparkles className="h-4 w-4" />
-                        {lang === "fr" ? "Se préparer" : "Get ready"}
-                      </Button>
-                    </Link>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button 
+                          className="w-full gap-2"
+                          style={{ backgroundColor: getTypeColor(session.type) }}
+                          size="lg"
+                        >
+                          <Sparkles className="h-4 w-4" />
+                          {lang === "fr" ? "Se préparer" : "Get ready"}
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="backdrop-blur bg-background/80 border-gray-200 dark:border-gray-700">
+                        <DropdownMenuItem onClick={() => router.push('/tests')}>
+                          {lang === 'fr' ? "Se préparer avec des tests" : "Prepare with tests"}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => router.push('/cours')}>
+                          {lang === 'fr' ? "Réviser mes cours" : "Review my courses"}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => router.push('/tcf-tef-simulation')}>
+                          {lang === 'fr' ? "Se préparer avec des simulations" : "Prepare with simulations"}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   )}
                   
                   {session.status === "scheduled" && (
@@ -348,7 +369,7 @@ export default function LiveSessions() {
                     </Link>
                   )}
 
-                  <Link href="/live">
+                  <Link href={`/live/${session.id}/details`}>
                     <Button variant="ghost" className="w-full text-sm">
                       {lang === "fr" ? "Voir les détails" : "View details"}
                     </Button>

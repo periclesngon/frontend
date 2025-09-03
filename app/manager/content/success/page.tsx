@@ -249,7 +249,7 @@ export default function ManagerContentSuccessPage() {
 
         {/* Success Message for Newly Published Content */}
         {newlyPublished.length > 0 && (
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader>
               <CardTitle className="flex items-center text-foreground">
                 <CheckCircle className="w-5 h-5 mr-2 text-green-400" />
@@ -266,7 +266,7 @@ export default function ManagerContentSuccessPage() {
                   return (
                     <div
                       key={content.id}
-                      className="flex items-center justify-between p-4 bg-muted/50 rounded-lg border border-border"
+                      className="flex items-center justify-between p-4 bg-muted/50 rounded-lg border border-gray-200 dark:border-gray-700"
                     >
                       <div className="flex items-center space-x-4">
                         <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center">
@@ -306,7 +306,7 @@ export default function ManagerContentSuccessPage() {
         )}
 
         {/* Content History */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle className="text-foreground">{t("Historique du contenu", "Content History")}</CardTitle>
@@ -317,10 +317,10 @@ export default function ManagerContentSuccessPage() {
                     placeholder={t("Rechercher...", "Search...")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 bg-input border-border text-foreground w-64"
+                    className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground w-64"
                   />
                 </div>
-                <Button variant="outline" size="sm" className="border-border bg-transparent text-foreground">
+                <Button variant="outline" size="sm" className="border-gray-200 dark:border-gray-700 bg-transparent text-foreground">
                   <Filter className="w-4 h-4 mr-2" />
                   {t("Filtrer", "Filter")}
                 </Button>
@@ -348,7 +348,7 @@ export default function ManagerContentSuccessPage() {
                   return (
                     <div
                       key={content.id}
-                      className="flex items-center justify-between p-4 bg-muted/50 rounded-lg border border-border hover:bg-muted transition-colors"
+                      className="flex items-center justify-between p-4 bg-muted/50 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-muted transition-colors"
                     >
                       <div className="flex items-center space-x-4">
                         <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center">
@@ -421,7 +421,7 @@ export default function ManagerContentSuccessPage() {
           <Button
             variant="outline"
             onClick={() => router.push("/manager/feed")}
-            className="border-border bg-transparent text-foreground"
+            className="border-gray-200 dark:border-gray-700 bg-transparent text-foreground"
           >
             {t("Voir mon feed", "View My Feed")}
           </Button>

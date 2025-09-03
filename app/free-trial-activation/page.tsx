@@ -98,7 +98,7 @@ export default function FreeTrialActivationPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           {benefits.map((benefit, index) => (
-            <Card key={index} className="text-center bg-card border-border">
+            <Card key={index} className="text-center bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <div className="mx-auto w-12 h-12 bg-muted rounded-full flex items-center justify-center mb-4">
                   {benefit.icon}
@@ -110,7 +110,7 @@ export default function FreeTrialActivationPage() {
           ))}
         </div>
 
-        <Card className="max-w-md mx-auto bg-card border-border">
+        <Card className="max-w-md mx-auto bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl text-foreground">{t("Prêt à Commencer?", "Ready to Start?")}</CardTitle>
             <CardDescription className="text-muted-foreground">

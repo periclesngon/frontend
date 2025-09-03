@@ -4,7 +4,7 @@ import { useState, useMemo } from "react"
 import PageShell from "@/components/page-shell"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, Clock, Users, Video, Lock, UserCheck } from "lucide-react"
+import { Calendar, Clock, Users, Video, Lock, UserCheck, MessageCircle, Star, Crown, Shield, UserPlus } from "lucide-react"
 import { useLang } from "@/components/language-provider"
 import { liveSessionData, getSessionsByTier, type SubscriptionTier } from "@/components/live-session-data"
 import Image from "next/image"
@@ -29,7 +29,7 @@ export default function LivePage() {
     free: ["free"],
     essential: ["free", "essential"],
     premium: ["free", "essential", "premium"],
-    "pro+": ["free", "essential", "premium", "pro+"],
+    pro: ["free", "essential", "premium", "pro"],
   }
 
   const canAccess = (sessionRequiredTier: SubscriptionTier) => {
@@ -109,7 +109,7 @@ export default function LivePage() {
   const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
     <button
       className={`rounded-full text-xs px-3 py-1.5 font-medium border transition-colors ${
-        active ? "bg-primary text-primary-foreground border-primary" : "bg-secondary hover:bg-accent border-border"
+        active ? "bg-primary text-primary-foreground border-primary" : "bg-secondary hover:bg-accent border-gray-200 dark:border-gray-700"
       }`}
       onClick={onClick}
       type="button"
@@ -121,71 +121,97 @@ export default function LivePage() {
   return (
     <PageShell>
       <main className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-10">
-        <header className="mb-12 text-center relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-green-500/10 rounded-2xl -z-10" />
-          <div className="py-8 px-6">
-            <h1 className="text-3xl md:text-4xl font-bold font-[var(--font-poppins)] mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-green-600 bg-clip-text text-transparent">
+        <header className="mb-12 text-center">
+          <div className="max-w-4xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 mb-6">
+              <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                {t("En direct", "Live")}
+              </span>
+            </div>
+            
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
               {t("Sessions Live Interactives", "Interactive Live Sessions")}
             </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            
+            <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">
               {t(
                 "Rejoignez nos sessions en direct animées par des experts certifiés. Apprenez, pratiquez et progressez en temps réel.",
                 "Join our live sessions led by certified experts. Learn, practice and progress in real time.",
               )}
             </p>
+            
+            {/* Statistiques simples */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 max-w-2xl mx-auto">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-slate-900 dark:text-white mb-1">24/7</div>
+                <div className="text-sm text-slate-600 dark:text-slate-400">{t("Disponibilité", "Availability")}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-slate-900 dark:text-white mb-1">15+</div>
+                <div className="text-sm text-slate-600 dark:text-slate-400">{t("Experts", "Experts")}</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-slate-900 dark:text-white mb-1">500+</div>
+                <div className="text-sm text-slate-600 dark:text-slate-400">{t("Sessions", "Sessions")}</div>
+              </div>
+            </div>
           </div>
         </header>
 
         <section className="mb-10">
-          <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500" />
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+            {/* Simple live indicator */}
+            <div className="bg-red-500 h-1"></div>
+            
             <div className="p-8">
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                 <div className="flex items-start gap-4">
                   <div className="relative">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center shadow-lg">
-                      <Video className="h-8 w-8 text-white" />
+                    <div className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                      <Video className="h-8 w-8 text-slate-600 dark:text-slate-400" />
                     </div>
-                    <span className="absolute -top-1 -right-1 inline-flex h-4 w-4">
-                      <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75 animate-ping" />
-                      <span className="relative inline-flex h-4 w-4 rounded-full bg-red-500" />
-                    </span>
+                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
                   </div>
+                  
                   <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <Badge className="bg-red-500 text-white shadow-sm">LIVE</Badge>
+                    <div className="flex items-center gap-2 mb-3">
+                      <Badge className="bg-red-500 text-white text-xs px-2 py-1">LIVE</Badge>
                       <Badge
                         variant="outline"
-                        className="border-orange-300 text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/20"
+                        className="border-slate-300 text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800"
                       >
                         {t("En cours", "Ongoing")}
                       </Badge>
                     </div>
-                    <h2 className="text-xl md:text-2xl font-bold mb-2 text-foreground">
+                    
+                    <h2 className="text-xl md:text-2xl font-bold mb-3 text-slate-900 dark:text-white">
                       {t("Atelier d'Expression Orale Avancée", "Advanced Oral Expression Workshop")}
                     </h2>
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-1">
+                    
+                    <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                      <div className="flex items-center gap-2">
                         <Users className="h-4 w-4" />
                         <span>{t("23 participants actifs", "23 active participants")}</span>
                       </div>
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-2">
                         <UserCheck className="h-4 w-4" />
                         <span>
                           {t("Animé par Aïcha Dubois & Julien Martin", "Led by Aïcha Dubois & Julien Martin")}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-2">
                         <Clock className="h-4 w-4" />
                         <span>{t("Commencé il y a 15 min", "Started 15 min ago")}</span>
                       </div>
                     </div>
                   </div>
                 </div>
+                
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button
                     size="lg"
-                    className="bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                    className="bg-red-500 hover:bg-red-600 text-white shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <Video className="h-5 w-5 mr-2" />
                     {t("Rejoindre maintenant", "Join now")}
@@ -193,7 +219,7 @@ export default function LivePage() {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="border-border hover:bg-secondary transition-colors duration-200 bg-transparent"
+                    className="border-slate-300 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors duration-200"
                   >
                     <Calendar className="h-5 w-5 mr-2" />
                     {t("Programmer un rappel", "Set reminder")}
@@ -204,9 +230,170 @@ export default function LivePage() {
           </div>
         </section>
 
+        {/* Sessions Privées 1-on-1 - Pro+ Only */}
+        <section className="mb-10">
+          <div className="relative overflow-hidden rounded-2xl border-2 border-gradient-to-r from-purple-500/20 via-pink-500/20 to-orange-500/20 bg-gradient-to-br from-purple-50/50 via-pink-50/50 to-orange-50/50 dark:from-purple-950/30 dark:via-pink-950/30 dark:to-orange-950/30 shadow-xl">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 via-pink-500/5 to-orange-500/5" />
+            <div className="relative p-8">
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div className="flex items-start gap-4">
+                  <div className="relative">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 flex items-center justify-center shadow-lg">
+                      <Crown className="h-8 w-8 text-white" />
+                    </div>
+                    <div className="absolute -top-2 -right-2">
+                      <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-2 py-1 shadow-lg">
+                        PRO+
+                      </Badge>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-sm">
+                        {t("Sessions Privées", "Private Sessions")}
+                      </Badge>
+                      <Badge
+                        variant="outline"
+                        className="border-purple-300 text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/20"
+                      >
+                        {t("1-on-1", "1-on-1")}
+                      </Badge>
+                    </div>
+                    <h2 className="text-xl md:text-2xl font-bold mb-2 text-foreground">
+                      {t("Sessions Privées avec Encadreurs", "Private Sessions with Instructors")}
+                    </h2>
+                    <p className="text-muted-foreground mb-3 max-w-2xl">
+                      {t(
+                        "Réservez des sessions personnalisées 1-on-1 avec nos experts certifiés. Accès exclusif aux élèves Pro+ pour un apprentissage sur mesure.",
+                        "Book personalized 1-on-1 sessions with our certified experts. Exclusive access for Pro+ students for tailored learning."
+                      )}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                      <div className="flex items-center gap-1">
+                        <UserCheck className="h-4 w-4" />
+                        <span>{t("15+ encadreurs disponibles", "15+ instructors available")}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4" />
+                        <span>{t("4.9/5 évaluation moyenne", "4.9/5 average rating")}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <MessageCircle className="h-4 w-4" />
+                        <span>{t("Chat intégré", "Integrated chat")}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  {userTier === "pro" ? (
+                    <>
+                      <Button
+                        size="lg"
+                        onClick={() => window.location.href = "/avantages-pro"}
+                        className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                      >
+                        <UserPlus className="h-5 w-5 mr-2" />
+                        {t("Voir les encadreurs", "View instructors")}
+                      </Button>
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        className="border-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/20 transition-colors duration-200 bg-transparent"
+                      >
+                        <MessageCircle className="h-5 w-5 mr-2" />
+                        {t("Mes sessions", "My sessions")}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button
+                        size="lg"
+                        onClick={() => window.location.href = "/abonnement"}
+                        className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                      >
+                        <Crown className="h-5 w-5 mr-2" />
+                        {t("Passer en Pro", "Upgrade to Pro")}
+                      </Button>
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        onClick={() => window.location.href = "/avantages-pro"}
+                        className="border-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/20 transition-colors duration-200 bg-transparent"
+                      >
+                        <Shield className="h-5 w-5 mr-2" />
+                        {t("Découvrir les avantages", "Discover benefits")}
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </div>
+              
+              {/* Liste des encadreurs disponibles (visible uniquement pour Pro) */}
+              {userTier === "pro" && (
+                <div className="mt-8">
+                  <h3 className="text-lg font-semibold mb-4 text-foreground">
+                    {t("Encadreurs Disponibles", "Available Instructors")}
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {[
+                      { name: "Aïcha Dubois", role: "Manager", rating: 4.9, students: 127, subjects: ["Grammaire", "Expression Orale"], online: true },
+                      { name: "Julien Martin", role: "Manager", rating: 4.8, students: 98, subjects: ["Vocabulaire", "Compréhension"], online: true },
+                      { name: "Marie Laurent", role: "Admin", rating: 5.0, students: 156, subjects: ["TCF/TEF", "Exam Prep"], online: false },
+                      { name: "Pierre Dubois", role: "Manager", rating: 4.7, students: 89, subjects: ["Expression Écrite", "Culture"], online: true },
+                      { name: "Sophie Moreau", role: "Admin", rating: 4.9, students: 134, subjects: ["Phonétique", "Conversation"], online: true },
+                      { name: "Thomas Bernard", role: "Manager", rating: 4.8, students: 112, subjects: ["Littérature", "Histoire"], online: false }
+                    ].map((instructor, index) => (
+                      <div
+                        key={index}
+                        className="group relative rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 hover:shadow-lg hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-200 cursor-pointer"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="relative">
+                            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-semibold text-lg">
+                              {instructor.name.split(' ').map(n => n[0]).join('')}
+                            </div>
+                            <div className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-white ${instructor.online ? 'bg-green-500' : 'bg-gray-400'}`} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                              <h4 className="font-semibold text-foreground truncate">{instructor.name}</h4>
+                              <Badge variant="outline" className="text-xs border-purple-300 text-purple-700 dark:text-purple-300">
+                                {instructor.role}
+                              </Badge>
+                            </div>
+                            <div className="flex items-center gap-1 mb-2">
+                              <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                              <span className="text-sm text-muted-foreground">{instructor.rating}</span>
+                              <span className="text-xs text-muted-foreground">({instructor.students} élèves)</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1 mb-3">
+                              {instructor.subjects.slice(0, 2).map((subject, idx) => (
+                                <Badge key={idx} variant="outline" className="text-xs border-gray-200 dark:border-gray-700 text-muted-foreground">
+                                  {subject}
+                                </Badge>
+                              ))}
+                            </div>
+                            <Button
+                              size="sm"
+                              className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+                            >
+                              <MessageCircle className="h-4 w-4 mr-2" />
+                              {t("Contacter", "Contact")}
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* Filter bar - pill groups */}
         <section className="w-full mb-8">
-          <div className="w-full flex flex-wrap gap-3 bg-secondary rounded-xl p-3 border border-border">
+          <div className="w-full flex flex-wrap gap-3 bg-secondary rounded-xl p-3 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-2">
               <Chip active={selectedCategory === "all"} onClick={() => setSelectedCategory("all")}>
                 {t("Toutes", "All")}
@@ -235,7 +422,7 @@ export default function LivePage() {
             <h2 className="text-2xl font-bold font-[var(--font-poppins)] text-foreground">
               {t("Programme de la semaine", "This week's schedule")}
             </h2>
-            <Button variant="outline" size="sm" className="border-border hover:bg-secondary bg-transparent">
+            <Button variant="outline" size="sm" className="border-gray-200 dark:border-gray-700 hover:bg-secondary bg-transparent">
               {t("Voir tout", "View all")}
             </Button>
           </div>
@@ -243,12 +430,12 @@ export default function LivePage() {
             {upcomingSessions.slice(0, 5).map((session, index) => (
               <div
                 key={session.id}
-                className="group relative overflow-hidden rounded-xl border border-border bg-card p-6 hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-200"
+                className="group relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-6 hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-200"
               >
                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 to-purple-500" />
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-6">
-                    <div className="text-center min-w-[100px] p-3 rounded-lg bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 border border-border">
+                    <div className="text-center min-w-[100px] p-3 rounded-lg bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/40 dark:to-purple-950/40 border border-gray-200 dark:border-gray-700">
                       <div className="text-lg font-bold text-blue-600 dark:text-blue-400">
                         {formatDate(session.date)}
                       </div>
@@ -261,27 +448,22 @@ export default function LivePage() {
                         <h3 className="font-bold text-lg text-foreground">
                           {lang === "fr" ? session.title : session.titleEn}
                         </h3>
-                        {session.isRecorded && (
-                          <Badge variant="outline" className="text-xs border-border">
-                            <Video className="h-3 w-3 mr-1" />
-                            {t("Enregistré", "Recorded")}
-                          </Badge>
-                        )}
+                        {/* Supprimer la vérification isRecorded car elle n'existe pas */}
                       </div>
                       <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <UserCheck className="h-4 w-4" />
-                          <span>{session.managers?.join(", ") || t("Instructeur", "Instructor")}</span>
+                          <span>{session.instructor || t("Instructeur", "Instructor")}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <Users className="h-4 w-4" />
                           <span>
-                            {session.currentParticipants}/{session.maxParticipants} {t("participants", "participants")}
+                            {session.participants}/{session.maxParticipants} {t("participants", "participants")}
                           </span>
                         </div>
                         <div className="flex items-center gap-1">
                           <Clock className="h-4 w-4" />
-                          <span>{session.duration} min</span>
+                          <span>{session.duration}</span>
                         </div>
                       </div>
                     </div>
@@ -290,13 +472,13 @@ export default function LivePage() {
                     <div className="flex flex-col items-end gap-2">
                       <Badge
                         className="text-white border-0 font-medium shadow-sm"
-                        style={{ backgroundColor: (sessionTypeColors as any)[session.type] }}
+                        style={{ backgroundColor: (sessionTypeColors as any)["workshop"] }}
                       >
-                        {session.level}
+                        {session.tags?.[0]?.toUpperCase() || "B1"}
                       </Badge>
-                      {session.requiredTier !== "free" ? (
-                        <Badge variant="outline" className="text-xs border-border">
-                          {session.price ? `${session.price} CFA` : session.requiredTier}
+                      {session.subscriptionTier !== "free" ? (
+                        <Badge variant="outline" className="text-xs border-gray-200 dark:border-gray-700">
+                          {session.price ? `${session.price} CFA` : session.subscriptionTier}
                         </Badge>
                       ) : (
                         <Badge className="bg-green-500 text-white text-xs shadow-sm">{t("Gratuit", "Free")}</Badge>
@@ -327,7 +509,7 @@ function SessionGrid({ sessions, userTier }: { sessions: any[]; userTier: Subscr
     free: ["free"],
     essential: ["free", "essential"],
     premium: ["free", "essential", "premium"],
-    "pro+": ["free", "essential", "premium", "pro+"],
+    pro: ["free", "essential", "premium", "pro"],
   }
 
   const canAccess = (sessionRequiredTier: SubscriptionTier) => {
@@ -370,7 +552,7 @@ function SessionGrid({ sessions, userTier }: { sessions: any[]; userTier: Subscr
         return (
           <div
             key={session.id}
-            className="group rounded-2xl border border-border bg-card overflow-hidden hover:shadow-xl hover:shadow-blue-500/10 hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300"
+            className="group rounded-2xl border border-gray-200 dark:border-gray-700 bg-card overflow-hidden hover:shadow-xl hover:shadow-blue-500/10 hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300"
           >
             <div className="relative aspect-video overflow-hidden">
               <Image
@@ -416,14 +598,14 @@ function SessionGrid({ sessions, userTier }: { sessions: any[]; userTier: Subscr
                 {(session.requiredTier || session.subscriptionTier) === "free" ? (
                   <Badge className="bg-green-500 text-white shadow-lg">{t("Gratuit", "Free")}</Badge>
                 ) : (
-                  <Badge variant="outline" className="bg-card/95 text-foreground border-border shadow-lg">
+                  <Badge variant="outline" className="bg-card/95 text-foreground border-gray-200 dark:border-gray-700 shadow-lg">
                     {session.price ? `${session.price} CFA` : (session.requiredTier || session.subscriptionTier)}
                   </Badge>
                 )}
               </div>
               <div className="absolute top-4 right-4">
                 {session.isRecorded && (
-                  <Badge variant="outline" className="bg-card/95 text-foreground border-border shadow-lg">
+                  <Badge variant="outline" className="bg-card/95 text-foreground border-gray-200 dark:border-gray-700 shadow-lg">
                     <Video className="h-3 w-3 mr-1" />
                     {t("Enregistré", "Recorded")}
                   </Badge>
@@ -458,7 +640,7 @@ function SessionGrid({ sessions, userTier }: { sessions: any[]; userTier: Subscr
                 {lang === "fr" ? session.description : session.descriptionEn}
               </p>
 
-              <div className="flex items-center gap-2 mb-4 p-3 rounded-lg bg-secondary border border-border">
+              <div className="flex items-center gap-2 mb-4 p-3 rounded-lg bg-secondary border border-gray-200 dark:border-gray-700">
                 <UserCheck className="h-5 w-5 text-blue-500" />
                 <div className="text-sm font-medium text-secondary-foreground">
                   {t("Animé par", "Led by")} {" "}

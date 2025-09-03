@@ -146,7 +146,7 @@ export default function EnhancedHero() {
               fill
               className="object-cover transition-all duration-1000"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
             
             {/* Timer Overlay */}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
@@ -174,7 +174,7 @@ export default function EnhancedHero() {
                     size="sm"
                     variant="outline"
                     onClick={resetTimer}
-                    className="text-white border-white/50 hover:bg-white/10"
+                    className="border-white/60 text-white hover:bg-white/10 dark:border-white/60 dark:text-white dark:hover:bg-white/10 bg-white/10 text-black hover:bg-white/20 dark:bg-transparent"
                   >
                     <RotateCcw className="h-4 w-4" />
                   </Button>
@@ -242,7 +242,7 @@ export default function EnhancedHero() {
                     className={`p-4 rounded-lg border transition-all text-left ${
                       selectedChallenge.id === challenge.id
                         ? `bg-gradient-to-br ${challenge.color} ${challenge.borderColor} border-2`
-                        : "border-border bg-card hover:bg-muted/50"
+                        : "border-gray-200 dark:border-gray-700 bg-card hover:bg-muted/50"
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-2">
@@ -321,10 +321,12 @@ export default function EnhancedHero() {
                     {lang === "fr" ? "Session live" : "Live Session"}
                   </Button>
                 </Link>
-                <Button variant="outline" size="sm" className="gap-2">
-                  <ArrowRight className="h-4 w-4" />
-                  {lang === "fr" ? "Voir tout" : "View All"}
-                </Button>
+                <Link href="/tests/all">
+                  <Button variant="outline" size="sm" className="gap-2">
+                    <ArrowRight className="h-4 w-4" />
+                    {lang === "fr" ? "Voir tout" : "View All"}
+                  </Button>
+                </Link>
               </div>
             </div>
           </CardContent>

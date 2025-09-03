@@ -378,13 +378,13 @@ export default function ManagerBulkUploadPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             {/* Upload Area */}
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardContent className="p-6">
                 <div
                   className={cn(
                     "border-2 border-dashed rounded-lg text-center transition-colors relative overflow-hidden",
                     "p-24", // Restored larger padding for version 48 design
-                    isDragging ? "border-blue-500 bg-blue-500/5" : "border-border hover:border-muted-foreground",
+                    isDragging ? "border-blue-500 bg-blue-500/5" : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground",
                   )}
                   onDrop={handleDrop}
                   onDragOver={handleDragOver}
@@ -431,7 +431,7 @@ export default function ManagerBulkUploadPage() {
 
             {/* Conditional builder areas */}
             {contentType === "simulation" && (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-foreground">{t("Simulation TCF/TEF", "TCF/TEF Simulation")}</CardTitle>
@@ -439,7 +439,7 @@ export default function ManagerBulkUploadPage() {
                       <Button
                         variant={simMode === 'simple' ? 'default' : 'outline'}
                         size="sm"
-                        className={simMode === 'simple' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'border-border'}
+                        className={simMode === 'simple' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'border-gray-200 dark:border-gray-700'}
                         onClick={() => { setSimMode('simple'); setSimStep(1) }}
                       >
                         {t("Uploader épreuve TCF", "Upload TCF paper")}
@@ -447,7 +447,7 @@ export default function ManagerBulkUploadPage() {
                       <Button
                         variant={simMode === 'advanced' ? 'default' : 'outline'}
                         size="sm"
-                        className={simMode === 'advanced' ? 'bg-purple-600 hover:bg-purple-700 text-white' : 'border-border'}
+                        className={simMode === 'advanced' ? 'bg-purple-600 hover:bg-purple-700 text-white' : 'border-gray-200 dark:border-gray-700'}
                         onClick={() => { setSimMode('advanced'); setSimStep(1) }}
                       >
                         {t("Simulation avancée", "Advanced simulation")}
@@ -479,7 +479,7 @@ export default function ManagerBulkUploadPage() {
                         type="number"
                         value={simulationConfig.durationMinutes}
                         onChange={(e) => setSimulationConfig((p) => ({ ...p, durationMinutes: Number(e.target.value || 0) }))}
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
                     <div>
@@ -488,10 +488,10 @@ export default function ManagerBulkUploadPage() {
                         value={simulationConfig.targetLevel}
                         onValueChange={(v) => setSimulationConfig((p) => ({ ...p, targetLevel: v }))}
                       >
-                        <SelectTrigger className="bg-input border-border text-foreground">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-card border-border">
+                        <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                           {["A1", "A2", "B1", "B2", "C1", "C2"].map((lv) => (
                             <SelectItem key={lv} value={lv} className="text-foreground hover:bg-muted">
                               {lv}
@@ -505,7 +505,7 @@ export default function ManagerBulkUploadPage() {
                         <Checkbox
                           checked={simulationConfig.realMode}
                           onCheckedChange={(c) => setSimulationConfig((p) => ({ ...p, realMode: Boolean(c) }))}
-                          className="border-border"
+                          className="border-gray-200 dark:border-gray-700"
                         />
                         {t("Mode simulation réelle (chronométrée)", "Real exam mode (timed)")}
                       </label>
@@ -528,7 +528,7 @@ export default function ManagerBulkUploadPage() {
                                   sections: p.sections.map((x, i) => (i === idx ? { ...x, questions: val } : x)),
                                 }))
                               }}
-                              className="w-24 h-8 bg-input border-border text-foreground"
+                              className="w-24 h-8 bg-input border-gray-200 dark:border-gray-700 text-foreground"
                             />
                           </div>
                           <div className="flex items-center justify-between">
@@ -543,7 +543,7 @@ export default function ManagerBulkUploadPage() {
                                   sections: p.sections.map((x, i) => (i === idx ? { ...x, minutes: val } as any : x)),
                                 }))
                               }}
-                              className="w-24 h-8 bg-input border-border text-foreground"
+                              className="w-24 h-8 bg-input border-gray-200 dark:border-gray-700 text-foreground"
                             />
                           </div>
                         </div>
@@ -557,7 +557,7 @@ export default function ManagerBulkUploadPage() {
             )}
 
             {contentType === "assessment" && (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground">{t("Constructeur d'évaluation", "Assessment Builder")}</CardTitle>
                 </CardHeader>
@@ -568,7 +568,7 @@ export default function ManagerBulkUploadPage() {
                       <Input
                         value={evaluationConfig.title}
                         onChange={(e) => setEvaluationConfig((p) => ({ ...p, title: e.target.value }))}
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
                     <div>
@@ -577,7 +577,7 @@ export default function ManagerBulkUploadPage() {
                         type="number"
                         value={evaluationConfig.timeLimitMinutes}
                         onChange={(e) => setEvaluationConfig((p) => ({ ...p, timeLimitMinutes: Number(e.target.value || 0) }))}
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
                     <div className="flex items-end">
@@ -585,7 +585,7 @@ export default function ManagerBulkUploadPage() {
                         <Checkbox
                           checked={evaluationConfig.randomize}
                           onCheckedChange={(c) => setEvaluationConfig((p) => ({ ...p, randomize: Boolean(c) }))}
-                          className="border-border"
+                          className="border-gray-200 dark:border-gray-700"
                         />
                         {t("Questions aléatoires", "Randomize questions")}
                       </label>
@@ -614,10 +614,10 @@ export default function ManagerBulkUploadPage() {
                           setEvaluationConfig((p) => ({ ...p, questions: [...p.questions, q] }))
                         }}
                       >
-                        <SelectTrigger className="h-8 w-48 bg-input border-border text-foreground">
+                        <SelectTrigger className="h-8 w-48 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                           <SelectValue placeholder={t("Type de question", "Question type")} />
                         </SelectTrigger>
-                        <SelectContent className="bg-card border-border">
+                        <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                           <SelectItem value="mcq">QCM</SelectItem>
                           <SelectItem value="true-false">Vrai/Faux</SelectItem>
                           <SelectItem value="short">Réponse courte</SelectItem>
@@ -641,14 +641,14 @@ export default function ManagerBulkUploadPage() {
                               <Textarea value={q.fr.prompt} onChange={(e) => {
                                 const v = e.target.value
                                 setEvaluationConfig((p) => ({ ...p, questions: p.questions.map((x) => x.id === q.id ? { ...x, fr: { ...x.fr, prompt: v } } : x) }))
-                              }} className="bg-input border-border text-foreground" />
+                              }} className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                             </div>
                             <div>
                               <Label className="text-foreground">EN</Label>
                               <Textarea value={q.en.prompt} onChange={(e) => {
                                 const v = e.target.value
                                 setEvaluationConfig((p) => ({ ...p, questions: p.questions.map((x) => x.id === q.id ? { ...x, en: { ...x.en, prompt: v } } : x) }))
-                              }} className="bg-input border-border text-foreground" />
+                              }} className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                             </div>
                           </div>
                           {(q.type === "mcq" || q.type === "true-false") && (
@@ -660,12 +660,12 @@ export default function ManagerBulkUploadPage() {
                                     <Input value={q.fr.options?.[idx] || ""} onChange={(e) => {
                                       const v = e.target.value
                                       setEvaluationConfig((p) => ({ ...p, questions: p.questions.map((x) => x.id === q.id ? { ...x, fr: { ...x.fr, options: (x.fr.options || []).map((o, j) => j === idx ? v : o) } } : x) }))
-                                    }} placeholder={`FR • ${t("Option", "Option")} ${idx + 1}`} className="bg-input border-border text-foreground" />
+                                    }} placeholder={`FR • ${t("Option", "Option")} ${idx + 1}`} className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                                   </div>
                                   <Input value={q.en.options?.[idx] || ""} onChange={(e) => {
                                     const v = e.target.value
                                     setEvaluationConfig((p) => ({ ...p, questions: p.questions.map((x) => x.id === q.id ? { ...x, en: { ...x.en, options: (x.en.options || []).map((o, j) => j === idx ? v : o) } } : x) }))
-                                  }} placeholder={`EN • ${t("Option", "Option")} ${idx + 1}`} className="mt-2 bg-input border-border text-foreground" />
+                                  }} placeholder={`EN • ${t("Option", "Option")} ${idx + 1}`} className="mt-2 bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                                 </div>
                               ))}
                             </div>
@@ -673,7 +673,7 @@ export default function ManagerBulkUploadPage() {
                           {(q.type === "short" || q.type === "long") && (
                             <div>
                               <Label className="text-foreground">{t("Réponse correcte (texte)", "Correct answer (text)")}</Label>
-                              <Input value={q.correctText || ""} onChange={(e) => setEvaluationConfig((p) => ({ ...p, questions: p.questions.map((x) => x.id === q.id ? { ...x, correctText: e.target.value } : x) }))} className="bg-input border-border text-foreground" />
+                              <Input value={q.correctText || ""} onChange={(e) => setEvaluationConfig((p) => ({ ...p, questions: p.questions.map((x) => x.id === q.id ? { ...x, correctText: e.target.value } : x) }))} className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                             </div>
                           )}
                         </div>
@@ -682,7 +682,7 @@ export default function ManagerBulkUploadPage() {
 
                     <div className="flex items-center gap-2">
                       <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white" onClick={() => setEvaluationConfig((p) => ({ ...p, bank: [...p.bank, ...p.questions] }))}>{t("Ajouter à la banque", "Add to bank")}</Button>
-                      <Button size="sm" variant="outline" className="border-border" onClick={saveBank}>{t("Sauvegarder la banque", "Save bank")}</Button>
+                      <Button size="sm" variant="outline" className="border-gray-200 dark:border-gray-700" onClick={saveBank}>{t("Sauvegarder la banque", "Save bank")}</Button>
                     </div>
                   </div>
                 </CardContent>
@@ -693,7 +693,7 @@ export default function ManagerBulkUploadPage() {
 
             {/* Uploaded Files Management Section */}
             {uploadedFiles.length > 0 && (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-foreground flex items-center">
@@ -704,7 +704,7 @@ export default function ManagerBulkUploadPage() {
                       <Checkbox
                         checked={selectedFiles.length === uploadedFiles.length && uploadedFiles.length > 0}
                         onCheckedChange={handleSelectAll}
-                        className="border-border"
+                        className="border-gray-200 dark:border-gray-700"
                       />
                       <span className="text-sm text-foreground">{t("Tout sélectionner", "Select All")}</span>
                       {contentType !== "test-corrections" && selectedFiles.length > 0 && (
@@ -724,14 +724,14 @@ export default function ManagerBulkUploadPage() {
                         "flex items-center justify-between p-3 rounded-lg border transition-colors",
                         selectedFiles.includes(file.id)
                           ? "bg-blue-500/10 border-blue-500/30"
-                          : "bg-muted border-border hover:border-muted-foreground",
+                          : "bg-muted border-gray-200 dark:border-gray-700 hover:border-muted-foreground",
                       )}
                     >
                       <div className="flex items-center space-x-3">
                         <Checkbox
                           checked={selectedFiles.includes(file.id)}
                           onCheckedChange={(checked) => handleFileSelect(file.id, checked as boolean)}
-                          className="border-border"
+                          className="border-gray-200 dark:border-gray-700"
                         />
                         <div className="flex items-center space-x-3">
                           <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center">
@@ -753,7 +753,7 @@ export default function ManagerBulkUploadPage() {
                                 <Input
                                   value={editingName}
                                   onChange={(e) => setEditingName(e.target.value)}
-                                  className="bg-input border-border text-foreground text-sm w-48"
+                                  className="bg-input border-gray-200 dark:border-gray-700 text-foreground text-sm w-48"
                                   onKeyDown={(e) => {
                                     if (e.key === "Enter") handleSaveFileName(file.id)
                                     if (e.key === "Escape") handleCancelEdit()
@@ -816,7 +816,7 @@ export default function ManagerBulkUploadPage() {
 
           <div className="space-y-6">
             {/* Paramètres en lot */}
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground flex items-center">
                   <Settings className="w-5 h-5 mr-2" />
@@ -833,7 +833,7 @@ export default function ManagerBulkUploadPage() {
                     value={bulkSettings.title}
                     onChange={(e) => setBulkSettings((prev) => ({ ...prev, title: e.target.value }))}
                     placeholder={t("Titre pour tous les fichiers sélectionnés", "Title for all selected files")}
-                    className="bg-input border-border text-foreground"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   />
                 </div>
 
@@ -853,7 +853,7 @@ export default function ManagerBulkUploadPage() {
                                 setBulkSettings((prev) => ({ ...prev, levels: prev.levels.filter((l) => l !== level) }))
                               }
                             }}
-                            className="border-border"
+                            className="border-gray-200 dark:border-gray-700"
                           />
                           <Label htmlFor={`level-${level}`} className="text-sm text-foreground cursor-pointer">
                             {level} - {
@@ -883,10 +883,10 @@ export default function ManagerBulkUploadPage() {
                       value={bulkSettings.subscription}
                       onValueChange={(value) => setBulkSettings((prev) => ({ ...prev, subscription: value }))}
                     >
-                      <SelectTrigger className="bg-input border-border text-foreground">
+                      <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                         <SelectValue placeholder={t("Sélectionner un abonnement", "Select a subscription")} />
                       </SelectTrigger>
-                      <SelectContent className="bg-card border-border">
+                      <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                         {currentManager.subscriptionRestrictions.map((sub) => (
                           <SelectItem key={sub} value={sub} className="text-foreground hover:bg-muted">
                             {sub}
@@ -900,16 +900,16 @@ export default function ManagerBulkUploadPage() {
                 <div className="space-y-2">
                   <Label className="text-foreground">{t("Catégorie", "Category")}</Label>
                   {contentType === "test-corrections" ? (
-                    <Input value="corriger tcf/tef" readOnly className="bg-input border-border text-foreground" />
+                    <Input value="corriger tcf/tef" readOnly className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                   ) : (
                     <Select
                       value={bulkSettings.category}
                       onValueChange={(value) => setBulkSettings((prev) => ({ ...prev, category: value }))}
                     >
-                      <SelectTrigger className="bg-input border-border text-foreground">
+                      <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                         <SelectValue placeholder={t("Sélectionner une catégorie", "Select a category")} />
                       </SelectTrigger>
-                      <SelectContent className="bg-card border-border">
+                      <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                         {contentType === "simulation-paper" ? (
                           <>
                             <SelectItem value="Cours sur le TCF/TEF" className="text-foreground hover:bg-muted">
@@ -948,7 +948,7 @@ export default function ManagerBulkUploadPage() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Résumé", "Summary")}</CardTitle>
               </CardHeader>

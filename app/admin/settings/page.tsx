@@ -77,7 +77,7 @@ export default function AdminSettingsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Sidebar Navigation */}
         <div className="lg:col-span-1">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-4">
               <nav className="space-y-2">
                 {tabs.map((tab) => {
@@ -107,7 +107,7 @@ export default function AdminSettingsPage() {
           {/* General Settings */}
           {activeTab === "general" && (
             <div className="space-y-6">
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <Settings className="w-5 h-5 mr-2" />
@@ -122,7 +122,7 @@ export default function AdminSettingsPage() {
                       </label>
                       <Input
                         defaultValue="TCF-TEF Learning Platform"
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
                     <div>
@@ -130,7 +130,7 @@ export default function AdminSettingsPage() {
                         {t("Langue par défaut", "Default Language")}
                       </label>
                       <Select defaultValue="fr">
-                        <SelectTrigger className="bg-input border-border text-foreground">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -146,7 +146,7 @@ export default function AdminSettingsPage() {
                     </label>
                     <Textarea
                       defaultValue="Plateforme d'apprentissage du français avec préparation aux examens TCF et TEF"
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       rows={3}
                     />
                   </div>
@@ -158,7 +158,7 @@ export default function AdminSettingsPage() {
           {/* User Management Settings */}
           {activeTab === "users" && (
             <div className="space-y-6">
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <Users className="w-5 h-5 mr-2" />
@@ -194,13 +194,13 @@ export default function AdminSettingsPage() {
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Limite d'utilisateurs", "User Limit")}
                       </label>
-                      <Input type="number" defaultValue="10000" className="bg-input border-border text-foreground" />
+                      <Input type="number" defaultValue="10000" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                     <div>
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Période d'essai (jours)", "Trial Period (days)")}
                       </label>
-                      <Input type="number" defaultValue="7" className="bg-input border-border text-foreground" />
+                      <Input type="number" defaultValue="7" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                   </div>
                 </CardContent>
@@ -211,7 +211,7 @@ export default function AdminSettingsPage() {
           {/* Content Management Settings */}
           {activeTab === "content" && (
             <div className="space-y-6">
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <FileText className="w-5 h-5 mr-2" />
@@ -233,7 +233,7 @@ export default function AdminSettingsPage() {
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Taille max fichier (MB)", "Max File Size (MB)")}
                       </label>
-                      <Input type="number" defaultValue="50" className="bg-input border-border text-foreground" />
+                      <Input type="number" defaultValue="50" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                     <div>
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
@@ -241,7 +241,7 @@ export default function AdminSettingsPage() {
                       </label>
                       <Input
                         defaultValue="jpg, png, pdf, mp3, mp4"
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
                   </div>
@@ -253,7 +253,7 @@ export default function AdminSettingsPage() {
           {/* Billing Settings */}
           {activeTab === "billing" && (
             <div className="space-y-6">
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <CreditCard className="w-5 h-5 mr-2" />
@@ -267,7 +267,7 @@ export default function AdminSettingsPage() {
                         {t("Devise", "Currency")}
                       </label>
                       <Select defaultValue="cfa">
-                        <SelectTrigger className="bg-input border-border text-foreground">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -281,7 +281,7 @@ export default function AdminSettingsPage() {
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Taxe (%)", "Tax Rate (%)")}
                       </label>
-                      <Input type="number" defaultValue="18" className="bg-input border-border text-foreground" />
+                      <Input type="number" defaultValue="18" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                   </div>
                   <div className="space-y-3">
@@ -291,19 +291,19 @@ export default function AdminSettingsPage() {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       <div>
                         <label className="text-xs text-muted-foreground mb-1 block">Essentiel</label>
-                        <Input defaultValue="4500" className="bg-input border-border text-foreground" />
+                        <Input defaultValue="4500" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                       </div>
                       <div>
                         <label className="text-xs text-muted-foreground mb-1 block">Premium</label>
-                        <Input defaultValue="8500" className="bg-input border-border text-foreground" />
+                        <Input defaultValue="8500" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                       </div>
                       <div>
                         <label className="text-xs text-muted-foreground mb-1 block">Pro+</label>
-                        <Input defaultValue="14500" className="bg-input border-border text-foreground" />
+                        <Input defaultValue="14500" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                       </div>
                       <div>
                         <label className="text-xs text-muted-foreground mb-1 block">TCF/TEF</label>
-                        <Input defaultValue="25000" className="bg-input border-border text-foreground" />
+                        <Input defaultValue="25000" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                       </div>
                     </div>
                   </div>
@@ -315,7 +315,7 @@ export default function AdminSettingsPage() {
           {/* Notification Settings */}
           {activeTab === "notifications" && (
             <div className="space-y-6">
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <Bell className="w-5 h-5 mr-2" />
@@ -349,14 +349,14 @@ export default function AdminSettingsPage() {
                       <Input
                         type="email"
                         defaultValue="noreply@tcf-tef.com"
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
                     <div>
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Nom expéditeur", "Sender Name")}
                       </label>
-                      <Input defaultValue="TCF-TEF Platform" className="bg-input border-border text-foreground" />
+                      <Input defaultValue="TCF-TEF Platform" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                   </div>
                 </CardContent>
@@ -367,7 +367,7 @@ export default function AdminSettingsPage() {
           {/* Security Settings */}
           {activeTab === "security" && (
             <div className="space-y-6">
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <Shield className="w-5 h-5 mr-2" />
@@ -391,13 +391,13 @@ export default function AdminSettingsPage() {
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Durée de session (heures)", "Session Duration (hours)")}
                       </label>
-                      <Input type="number" defaultValue="8" className="bg-input border-border text-foreground" />
+                      <Input type="number" defaultValue="8" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                     <div>
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Tentatives de connexion max", "Max Login Attempts")}
                       </label>
-                      <Input type="number" defaultValue="5" className="bg-input border-border text-foreground" />
+                      <Input type="number" defaultValue="5" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                   </div>
                 </CardContent>
@@ -408,7 +408,7 @@ export default function AdminSettingsPage() {
           {/* System Settings */}
           {activeTab === "system" && (
             <div className="space-y-6">
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <Server className="w-5 h-5 mr-2" />
@@ -430,7 +430,7 @@ export default function AdminSettingsPage() {
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Version de l'API", "API Version")}
                       </label>
-                      <Input defaultValue="v2.1.0" className="bg-input border-border text-foreground" readOnly />
+                      <Input defaultValue="v2.1.0" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" readOnly />
                     </div>
                     <div>
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
@@ -438,7 +438,7 @@ export default function AdminSettingsPage() {
                       </label>
                       <Input
                         defaultValue="2024-01-15 14:30:00"
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                         readOnly
                       />
                     </div>
@@ -446,14 +446,14 @@ export default function AdminSettingsPage() {
                   <div className="flex space-x-4">
                     <Button
                       variant="outline"
-                      className="border-border text-muted-foreground hover:bg-muted hover:text-foreground bg-transparent"
+                      className="border-gray-200 dark:border-gray-700 text-muted-foreground hover:bg-muted hover:text-foreground bg-transparent"
                     >
                       <Database className="w-4 h-4 mr-2" />
                       {t("Sauvegarder", "Backup Now")}
                     </Button>
                     <Button
                       variant="outline"
-                      className="border-border text-muted-foreground hover:bg-muted hover:text-foreground bg-transparent"
+                      className="border-gray-200 dark:border-gray-700 text-muted-foreground hover:bg-muted hover:text-foreground bg-transparent"
                     >
                       <RefreshCw className="w-4 h-4 mr-2" />
                       {t("Redémarrer", "Restart System")}
@@ -467,7 +467,7 @@ export default function AdminSettingsPage() {
           {/* History Settings */}
           {activeTab === "history" && (
             <div className="space-y-6">
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <History className="w-5 h-5 mr-2" />

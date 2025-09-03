@@ -341,7 +341,7 @@ export default function RapportPage() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-border">
+              <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
                 <div className="flex items-center justify-center gap-3">
                   {examResults.overall.passed ? (
                     <>

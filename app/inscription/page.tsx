@@ -41,7 +41,7 @@ export default function SignupPage() {
   return (
       <main className="min-h-screen flex items-center justify-center px-4 py-10 bg-background">
         <div className="w-full max-w-md">
-          <Card className="bg-card border-border shadow-xl backdrop-blur-sm">
+          <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-xl backdrop-blur-sm">
             <CardHeader className="text-center pb-6 space-y-2">
               <CardTitle className="text-3xl font-bold text-foreground">
                 {t("Créer un compte", "Create account")}
@@ -55,7 +55,7 @@ export default function SignupPage() {
                 <Button
                   onClick={handleGoogleSignup}
                   variant="outline"
-                  className="h-12 border-border hover:bg-accent hover:border-[#007BFF] transition-all duration-200 group bg-transparent"
+                  className="h-12 border-gray-200 dark:border-gray-700 hover:bg-accent hover:border-[#007BFF] focus:border-[#007BFF] focus:ring-2 focus:ring-[#007BFF]/20 focus:outline-none transition-all duration-200 group bg-transparent"
                 >
                   <svg className="w-5 h-5 group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
                     <path
@@ -80,7 +80,7 @@ export default function SignupPage() {
                 <Button
                   onClick={handleAppleSignup}
                   variant="outline"
-                  className="h-12 border-border hover:bg-accent hover:border-[#007BFF] transition-all duration-200 group bg-transparent"
+                  className="h-12 border-gray-200 dark:border-gray-700 hover:bg-accent hover:border-[#007BFF] focus:border-[#007BFF] focus:ring-2 focus:ring-[#007BFF]/20 focus:outline-none transition-all duration-200 group bg-transparent"
                 >
                   <svg
                     className="w-5 h-5 group-hover:scale-110 transition-transform"
@@ -93,7 +93,7 @@ export default function SignupPage() {
 
                 <Button
                   variant="outline"
-                  className="h-12 border-border hover:bg-accent hover:border-[#007BFF] transition-all duration-200 group bg-transparent"
+                  className="h-12 border-gray-200 dark:border-gray-700 hover:bg-accent hover:border-[#007BFF] focus:border-[#007BFF] focus:ring-2 focus:ring-[#007BFF]/20 focus:outline-none transition-all duration-200 group bg-transparent"
                 >
                   <svg
                     className="w-5 h-5 group-hover:scale-110 transition-transform"
@@ -107,7 +107,7 @@ export default function SignupPage() {
 
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-border" />
+                  <div className="w-full border-t border-gray-200 dark:border-gray-700" />
                 </div>
                 <div className="relative flex justify-center text-sm">
                   <span className="px-4 bg-card text-muted-foreground font-medium">{t("Ou", "Or")}</span>
@@ -124,7 +124,7 @@ export default function SignupPage() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder={t("Votre nom", "Your name")}
-                    className="h-12 bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-[#007BFF] focus:ring-[#007BFF]/20 transition-all duration-200"
+                    className="h-12 bg-background border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground focus:border-[#007BFF] focus:ring-[#007BFF]/20 transition-all duration-200"
                     required
                   />
                 </div>
@@ -139,7 +139,7 @@ export default function SignupPage() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="m@exemple.com"
-                    className="h-12 bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-[#007BFF] focus:ring-[#007BFF]/20 transition-all duration-200"
+                    className="h-12 bg-background border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground focus:border-[#007BFF] focus:ring-[#007BFF]/20 transition-all duration-200"
                     required
                   />
                 </div>
@@ -154,7 +154,7 @@ export default function SignupPage() {
                       type={showPassword ? "text" : "password"}
                       value={formData.password}
                       onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      className="h-12 pr-12 bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-[#007BFF] focus:ring-[#007BFF]/20 transition-all duration-200"
+                      className="h-12 pr-12 bg-background border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground focus:border-[#007BFF] focus:ring-[#007BFF]/20 transition-all duration-200"
                       required
                     />
                     <Button
@@ -179,7 +179,7 @@ export default function SignupPage() {
                       type={showConfirmPassword ? "text" : "password"}
                       value={formData.confirmPassword}
                       onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                      className="h-12 pr-12 bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-[#007BFF] focus:ring-[#007BFF]/20 transition-all duration-200"
+                      className="h-12 pr-12 bg-background border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground focus:border-[#007BFF] focus:ring-[#007BFF]/20 transition-all duration-200"
                       required
                     />
                     <Button
@@ -199,7 +199,7 @@ export default function SignupPage() {
                     id="terms"
                     checked={formData.acceptTerms}
                     onCheckedChange={(checked) => setFormData({ ...formData, acceptTerms: checked as boolean })}
-                    className="border-border data-[state=checked]:bg-[#2ECC71] data-[state=checked]:border-[#2ECC71] mt-0.5"
+                    className="border-gray-200 dark:border-gray-700 data-[state=checked]:bg-[#2ECC71] data-[state=checked]:border-[#2ECC71] mt-0.5"
                   />
                   <Label htmlFor="terms" className="text-sm text-muted-foreground leading-5 cursor-pointer">
                     {t(

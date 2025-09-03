@@ -357,7 +357,7 @@ export default function CreateManagerPage() {
     return (
       <div className="min-h-screen p-6 bg-background">
         <div className="max-w-4xl mx-auto">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-12 text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-red-500/10 rounded-full flex items-center justify-center">
                 <Shield className="w-8 h-8 text-red-500" />
@@ -405,7 +405,7 @@ export default function CreateManagerPage() {
           <div className="flex items-center space-x-2">
                       <Button
                         variant="outline"
-              className="border-border bg-transparent"
+              className="border-gray-200 dark:border-gray-700 bg-transparent"
               onClick={() => (window.location.href = "/manager/create-manager/history")}
             >
               <History className="w-4 h-4 mr-2" />
@@ -415,7 +415,7 @@ export default function CreateManagerPage() {
         </div>
 
         {/* Creation Mode Selection */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Mode de création", "Creation Mode")}</CardTitle>
             <CardDescription className="text-foreground/80">
@@ -429,7 +429,7 @@ export default function CreateManagerPage() {
                   "p-4 rounded-lg border-2 cursor-pointer transition-all",
                   creationMode === "automatic"
                     ? "border-primary bg-primary/5"
-                    : "border-border hover:border-muted-foreground",
+                    : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground",
                 )}
                 onClick={() => setCreationMode("automatic")}
               >
@@ -449,7 +449,7 @@ export default function CreateManagerPage() {
               <div
                 className={cn(
                   "p-4 rounded-lg border-2 cursor-pointer transition-all",
-                  creationMode === "manual" ? "border-primary bg-primary/5" : "border-border hover:border-muted-foreground",
+                  creationMode === "manual" ? "border-primary bg-primary/5" : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground",
                 )}
                 onClick={() => setCreationMode("manual")}
               >
@@ -470,7 +470,7 @@ export default function CreateManagerPage() {
         </Card>
 
         {/* Manager Form */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Informations du Manager", "Manager Information")}</CardTitle>
             <CardDescription className="text-foreground/80">
@@ -488,7 +488,7 @@ export default function CreateManagerPage() {
                   value={managerForm.name}
                   onChange={(e) => setManagerForm((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder={t("Entrez le prénom", "Enter first name")}
-                  className="bg-white dark:bg-input border-border text-foreground"
+                  className="bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground"
                 />
               </div>
 
@@ -498,7 +498,7 @@ export default function CreateManagerPage() {
                   value={managerForm.surname}
                   onChange={(e) => setManagerForm((prev) => ({ ...prev, surname: e.target.value }))}
                   placeholder={t("Entrez le nom", "Enter last name")}
-                  className="bg-white dark:bg-input border-border text-foreground"
+                  className="bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground"
                 />
               </div>
             </div>
@@ -511,7 +511,7 @@ export default function CreateManagerPage() {
                 onChange={(e) => setManagerForm((prev) => ({ ...prev, phone: e.target.value }))}
                 placeholder={t("Entrez le numéro", "Enter phone number")}
                 type="tel"
-                className="bg-white dark:bg-input border-border text-foreground"
+                className="bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground"
               />
             </div>
 
@@ -521,10 +521,10 @@ export default function CreateManagerPage() {
                 value={managerForm.role}
                 onValueChange={(value) => setManagerForm((prev) => ({ ...prev, role: value }))}
               >
-                <SelectTrigger className="bg-white dark:bg-input border-border text-foreground">
+                <SelectTrigger className="bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 text-foreground">
                   <SelectValue placeholder={t("Sélectionner un rôle", "Select a role")} />
                 </SelectTrigger>
-                <SelectContent className="bg-card border-border">
+                <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                   <SelectItem value="junior">
                     <div className="flex items-center space-x-2">
                       <User className="w-4 h-4 text-green-500" />
@@ -554,7 +554,7 @@ export default function CreateManagerPage() {
             </div>
 
             {creationMode === "automatic" && managerForm.name && managerForm.surname && managerForm.role && (
-              <div className="space-y-4 p-4 rounded-lg border border-border bg-muted">
+              <div className="space-y-4 p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-muted">
                 <div className="flex items-center justify-between">
                   <h3 className="font-medium text-foreground">{t("Génération automatique", "Automatic Generation")}</h3>
                   <Button
@@ -571,11 +571,11 @@ export default function CreateManagerPage() {
                   <div className="space-y-3">
                     <div>
                       <Label className="text-foreground text-sm">{t("Email généré", "Generated Email")}</Label>
-                      <Input value={managerForm.email} readOnly className="bg-input border-border text-foreground mt-1" />
+                      <Input value={managerForm.email} readOnly className="bg-input border-gray-200 dark:border-gray-700 text-foreground mt-1" />
                     </div>
                     <div>
                       <Label className="text-foreground text-sm">{t("Numéro généré", "Generated Phone")}</Label>
-                      <Input value={managerForm.phone} readOnly className="bg-input border-border text-foreground mt-1" />
+                      <Input value={managerForm.phone} readOnly className="bg-input border-gray-200 dark:border-gray-700 text-foreground mt-1" />
                     </div>
                     <div>
                       <Label className="text-foreground text-sm">{t("Mot de passe généré", "Generated Password")}</Label>
@@ -584,12 +584,12 @@ export default function CreateManagerPage() {
                           value={managerForm.password}
                           type={showPassword ? "text" : "password"}
                           readOnly
-                          className="bg-white dark:bg-input border-border text-foreground"
+                          className="bg-white dark:bg-input border-gray-200 dark:border-gray-700 text-foreground"
                         />
                         <Button
                           size="sm"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="border-border bg-transparent"
+                          className="border-gray-200 dark:border-gray-700 bg-transparent"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </Button>
@@ -612,13 +612,13 @@ export default function CreateManagerPage() {
                       onChange={(e) => setManagerForm((prev) => ({ ...prev, password: e.target.value }))}
                       placeholder={t("Entrez le mot de passe", "Enter password")}
                       type={showPassword ? "text" : "password"}
-                      className="bg-white dark:bg-input border-border text-foreground"
+                      className="bg-white dark:bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="border-border bg-transparent"
+                      className="border-gray-200 dark:border-gray-700 bg-transparent"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </Button>
@@ -626,7 +626,7 @@ export default function CreateManagerPage() {
                       variant="outline"
                       size="sm"
                       onClick={generateStrongPassword}
-                      className="border-border bg-transparent"
+                      className="border-gray-200 dark:border-gray-700 bg-transparent"
                     >
                       <RefreshCw className="w-4 h-4" />
                     </Button>
@@ -637,7 +637,7 @@ export default function CreateManagerPage() {
 
             {/* Role Permissions Preview */}
             {managerForm.role && (
-              <div className="space-y-4 p-4 rounded-lg border border-border bg-card">
+              <div className="space-y-4 p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-card">
                 <h3 className="font-medium text-foreground">{t("Permissions du rôle", "Role Permissions")}</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {Object.entries(getDefaultPermissions(managerForm.role as "junior" | "content" | "senior")).map(
@@ -659,8 +659,8 @@ export default function CreateManagerPage() {
               </div>
             )}
 
-            <div className="flex items-center justify-between pt-6 border-t border-border">
-              <Button variant="outline" onClick={() => router.back()} className="border-border bg-transparent">
+            <div className="flex items-center justify-between pt-6 border-t border-gray-200 dark:border-gray-700">
+              <Button variant="outline" onClick={() => router.back()} className="border-gray-200 dark:border-gray-700 bg-transparent">
                 {t("Annuler", "Cancel")}
               </Button>
               {creationMode === "manual" && (
@@ -689,7 +689,7 @@ export default function CreateManagerPage() {
 
       {/* Creation credentials dialog */}
       <Dialog open={showCreatedDialog} onOpenChange={setShowCreatedDialog}>
-        <DialogContent className="bg-card border-border">
+        <DialogContent className="bg-card border-gray-200 dark:border-gray-700">
           <DialogHeader>
             <DialogTitle className="text-foreground">{t("Identifiants créés", "Credentials Created")}</DialogTitle>
             <DialogDescription className="text-foreground/80">

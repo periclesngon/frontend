@@ -97,7 +97,7 @@ export default function ManagerHistoryPage() {
           </div>
         </div>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Rechercher", "Search")}</CardTitle>
             <CardDescription className="text-foreground/80">
@@ -109,7 +109,7 @@ export default function ManagerHistoryPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("Chercher un manager...", "Search a manager...")}
-              className="bg-white dark:bg-input border-border text-foreground"
+              className="bg-white dark:bg-input border-gray-200 dark:border-gray-700 text-foreground"
             />
           </CardContent>
         </Card>
@@ -119,7 +119,7 @@ export default function ManagerHistoryPage() {
             const badge = roleBadge(m.role)
             const Icon = badge.Icon
             return (
-              <Card key={m.id} className="bg-card border-border">
+              <Card key={m.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader className="pb-2">
                   <CardTitle className="text-foreground text-lg cursor-pointer hover:underline" onClick={() => goToSettings(m.id)}>
                     {m.name}
@@ -134,7 +134,7 @@ export default function ManagerHistoryPage() {
                     <span className="text-xs text-muted-foreground">{m.phone || ""}</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Button variant="outline" className="border-border bg-transparent" onClick={() => goToSettings(m.id)}>
+                    <Button variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent" onClick={() => goToSettings(m.id)}>
                       <Edit className="w-4 h-4 mr-1" /> {t("Ouvrir", "Open")}
                     </Button>
                     <Button variant="outline" className="border-red-700 text-red-400 bg-transparent" onClick={() => deleteManager(m.id)}>
@@ -146,7 +146,7 @@ export default function ManagerHistoryPage() {
             )
           })}
           {filtered.length === 0 && (
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardContent className="p-8 text-center text-muted-foreground">
                 {t("Aucun junior manager créé pour le moment", "No junior manager created yet")}
               </CardContent>
@@ -157,7 +157,7 @@ export default function ManagerHistoryPage() {
 
       {/* Inline edit dialog */}
       <Dialog open={!!editing} onOpenChange={(open) => !open && setEditing(null)}>
-        <DialogContent className="bg-card border-border">
+        <DialogContent className="bg-card border-gray-200 dark:border-gray-700">
           <DialogHeader>
             <DialogTitle className="text-foreground">{t("Modifier les identifiants", "Edit Credentials")}</DialogTitle>
           </DialogHeader>
@@ -165,7 +165,7 @@ export default function ManagerHistoryPage() {
             <div className="space-y-1">
               <Label className="text-foreground text-sm">{t("Nom complet", "Full name")}</Label>
               <Input
-                className="bg-white dark:bg-input border-border text-foreground"
+                className="bg-white dark:bg-input border-gray-200 dark:border-gray-700 text-foreground"
                 value={editing?.name || ""}
                 onChange={(e) => setEditing((prev) => (prev ? { ...prev, name: e.target.value } : prev))}
               />
@@ -173,7 +173,7 @@ export default function ManagerHistoryPage() {
             <div className="space-y-1">
               <Label className="text-foreground text-sm">Email</Label>
               <Input
-                className="bg-white dark:bg-input border-border text-foreground"
+                className="bg-white dark:bg-input border-gray-200 dark:border-gray-700 text-foreground"
                 value={editing?.email || ""}
                 onChange={(e) => setEditing((prev) => (prev ? { ...prev, email: e.target.value } : prev))}
               />
@@ -181,7 +181,7 @@ export default function ManagerHistoryPage() {
             <div className="space-y-1">
               <Label className="text-foreground text-sm">{t("Numéro", "Phone")}</Label>
               <Input
-                className="bg-white dark:bg-input border-border text-foreground"
+                className="bg-white dark:bg-input border-gray-200 dark:border-gray-700 text-foreground"
                 value={editing?.phone || ""}
                 onChange={(e) => setEditing((prev) => (prev ? { ...prev, phone: e.target.value } : prev))}
               />
@@ -190,22 +190,22 @@ export default function ManagerHistoryPage() {
               <Label className="text-foreground text-sm">{t("Mot de passe", "Password")}</Label>
               <div className="flex items-center space-x-2">
                 <Input
-                  className="bg-white dark:bg-input border-border text-foreground"
+                  className="bg-white dark:bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   type={showPassword ? "text" : "password"}
                   value={editing?.password || ""}
                   onChange={(e) => setEditing((prev) => (prev ? { ...prev, password: e.target.value } : prev))}
                 />
-                <Button variant="outline" className="border-border bg-transparent" onClick={() => setShowPassword((v) => !v)}>
+                <Button variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent" onClick={() => setShowPassword((v) => !v)}>
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </Button>
-                <Button variant="outline" className="border-border bg-transparent" onClick={generateStrongPassword}>
+                <Button variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent" onClick={generateStrongPassword}>
                   <RefreshCw className="w-4 h-4" />
                 </Button>
               </div>
             </div>
           </div>
           <div className="flex justify-end space-x-2">
-            <Button variant="outline" className="border-border bg-transparent" onClick={() => setEditing(null)}>
+            <Button variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent" onClick={() => setEditing(null)}>
               <X className="w-4 h-4 mr-1" /> {t("Annuler", "Cancel")}
             </Button>
             <Button className="bg-blue-600 hover:bg-blue-700 text-white" onClick={saveEditing}>

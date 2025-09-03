@@ -71,8 +71,8 @@ export default function AdminLayout({
         {/* Mobile sidebar */}
         <div className={cn("fixed inset-0 z-50 lg:hidden", sidebarOpen ? "block" : "hidden")}>
           <div className="fixed inset-0 bg-black/80" onClick={() => setSidebarOpen(false)} />
-          <div className="fixed inset-y-0 left-0 w-64 bg-card border-r border-border">
-            <div className="flex items-center justify-between p-4 border-b border-border">
+          <div className="fixed inset-y-0 left-0 w-64 bg-card border-r border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
               <h2 className="text-lg font-semibold text-foreground">{t("TCF-TEF Admin", "TCF-TEF Admin")}</h2>
               <Button
                 variant="ghost"
@@ -106,8 +106,8 @@ export default function AdminLayout({
 
         {/* Desktop sidebar */}
         <div className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:block">
-          <div className="flex flex-col h-full bg-card border-r border-border">
-            <div className="flex items-center p-6 border-b border-border">
+          <div className="flex flex-col h-full bg-card border-r border-gray-200 dark:border-gray-700">
+            <div className="flex items-center p-6 border-b border-gray-200 dark:border-gray-700">
               <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center mr-3">
                 <LayoutDashboard className="w-5 h-5 text-white" />
               </div>
@@ -132,7 +132,7 @@ export default function AdminLayout({
               ))}
             </nav>
 
-            <div className="p-4 border-t border-border">
+            <div className="p-4 border-t border-gray-200 dark:border-gray-700">
               <Button
                 variant="ghost"
                 className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-accent"
@@ -146,7 +146,7 @@ export default function AdminLayout({
 
         {/* Main content */}
         <div className="lg:pl-64">
-          <div className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
+          <div className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between px-4 py-3">
               <div className="flex items-center space-x-4">
                 <Button
@@ -189,7 +189,7 @@ export default function AdminLayout({
                       <ChevronDown className="w-3 h-3 ml-1" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="bg-popover border-border">
+                  <DropdownMenuContent align="end" className="bg-popover border-gray-200 dark:border-gray-700">
                     <DropdownMenuItem
                       onClick={() => setLanguage("fr")}
                       className="cursor-pointer text-popover-foreground hover:bg-accent hover:text-accent-foreground"
@@ -228,7 +228,7 @@ export default function AdminLayout({
                       <ChevronDown className="w-3 h-3 ml-1" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="bg-popover border-border">
+                  <DropdownMenuContent align="end" className="bg-popover border-gray-200 dark:border-gray-700">
                     <DropdownMenuItem className="cursor-pointer text-popover-foreground hover:bg-accent hover:text-accent-foreground">
                       <Link href="/admin/profile" className="w-full">
                         {t("Mon profil", "My Profile")}

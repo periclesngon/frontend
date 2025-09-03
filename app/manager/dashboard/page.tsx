@@ -252,7 +252,7 @@ export default function ManagerDashboard() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-card rounded-xl p-6 border border-border">
+          <div className="bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-muted-foreground text-sm">{t("manager.stats.coursesCreated", "Courses Created")}</p>
@@ -267,7 +267,7 @@ export default function ManagerDashboard() {
             </div>
           </div>
 
-          <div className="bg-card rounded-xl p-6 border border-border">
+          <div className="bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-muted-foreground text-sm">{t("manager.stats.testsCreated", "Tests Created")}</p>
@@ -280,7 +280,7 @@ export default function ManagerDashboard() {
             </div>
           </div>
 
-          <div className="bg-card rounded-xl p-6 border border-border">
+          <div className="bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-muted-foreground text-sm">{t("manager.stats.liveSessions", "Live Sessions")}</p>
@@ -293,7 +293,7 @@ export default function ManagerDashboard() {
             </div>
           </div>
 
-          <div className="bg-card rounded-xl p-6 border border-border">
+          <div className="bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-muted-foreground text-sm">{t("manager.students.title", "Students")}</p>
@@ -311,7 +311,7 @@ export default function ManagerDashboard() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Recent Activity */}
-          <div className="lg:col-span-2 bg-card rounded-xl p-6 border border-border">
+          <div className="lg:col-span-2 bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <h3 className="text-xl font-semibold text-foreground mb-4">
               {t("manager.dashboard.recentActivity", "Recent Activity")}
             </h3>
@@ -346,7 +346,7 @@ export default function ManagerDashboard() {
           </div>
 
           {/* Quick Actions */}
-          <div className="bg-card rounded-xl p-6 border border-border">
+          <div className="bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <h3 className="text-xl font-semibold text-foreground mb-4">
               {t("manager.dashboard.quickActions", "Quick Actions")}
             </h3>
@@ -374,7 +374,7 @@ export default function ManagerDashboard() {
         {/* Sessions and Courses Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Upcoming Sessions */}
-          <div className="bg-card rounded-xl p-6 border border-border">
+          <div className="bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <h3 className="text-xl font-semibold text-foreground mb-4">
               {t("manager.dashboard.upcomingSessions", "Upcoming Sessions")}
             </h3>
@@ -401,7 +401,7 @@ export default function ManagerDashboard() {
           </div>
 
           {/* Top Courses */}
-          <div className="bg-card rounded-xl p-6 border border-border">
+          <div className="bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
             <h3 className="text-xl font-semibold text-foreground mb-4">
               {t("manager.dashboard.topCourses", "Top Courses")}
             </h3>
@@ -427,7 +427,7 @@ export default function ManagerDashboard() {
           </div>
         </div>
 
-        <div className="bg-card rounded-xl p-6 border border-border">
+        <div className="bg-card rounded-xl p-6 border border-gray-200 dark:border-gray-700">
           <h3 className="text-xl font-semibold text-foreground mb-4">
             {t("manager.dashboard.performanceOverview", "Performance Overview")}
           </h3>

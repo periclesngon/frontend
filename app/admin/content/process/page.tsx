@@ -274,7 +274,7 @@ export default function AIProcessingPage() {
         </div>
 
         {/* Overall Progress */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center text-foreground">
@@ -309,7 +309,7 @@ export default function AIProcessingPage() {
                         ? "bg-blue-500/10 border-blue-500/20"
                         : isCompleted
                           ? "bg-green-500/10 border-green-500/20"
-                          : "bg-muted border-border",
+                          : "bg-muted border-gray-200 dark:border-gray-700",
                     )}
                   >
                     <div
@@ -342,7 +342,7 @@ export default function AIProcessingPage() {
         </Card>
 
         {/* Files Processing Status */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">
               {t("Fichiers en traitement", "Files Processing")} ({files.length})
@@ -357,7 +357,7 @@ export default function AIProcessingPage() {
               return (
                 <div
                   key={file.id}
-                  className={cn("flex items-center space-x-4 p-4 rounded-lg border", "border-border bg-muted")}
+                  className={cn("flex items-center space-x-4 p-4 rounded-lg border", "border-gray-200 dark:border-gray-700 bg-muted")}
                 >
                   <div className="flex items-center space-x-3 flex-1">
                     <div className="w-12 h-12 rounded flex items-center justify-center bg-background">
@@ -432,7 +432,7 @@ export default function AIProcessingPage() {
         </div>
 
         {/* AI Processing Info */}
-        <Card className={cn("border-2 border-dashed", "bg-muted border-border")}>
+        <Card className={cn("border-2 border-dashed", "bg-muted border-gray-200 dark:border-gray-700")}>
           <CardContent className="p-6 text-center">
             <div className="flex items-center justify-center space-x-3 mb-4">
               <Brain className="w-8 h-8 text-purple-500" />

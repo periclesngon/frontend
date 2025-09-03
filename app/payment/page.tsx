@@ -179,7 +179,7 @@ export default function PaymentPage() {
           {/* Payment Form */}
           <div className="lg:col-span-2 space-y-6">
             {/* Payment Method Toggle */}
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Méthode de paiement", "Payment Method")}</CardTitle>
               </CardHeader>
@@ -190,7 +190,7 @@ export default function PaymentPage() {
                     className={`flex-1 p-4 rounded-lg border-2 transition-all duration-300 ${
                       paymentMethod === "card"
                         ? "border-[#007BFF] bg-[#007BFF]/10 scale-105"
-                        : "border-border hover:border-muted-foreground"
+                        : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground"
                     }`}
                   >
                     <CreditCard className="w-6 h-6 mx-auto mb-2 text-foreground" />
@@ -201,7 +201,7 @@ export default function PaymentPage() {
                     className={`flex-1 p-4 rounded-lg border-2 transition-all duration-300 ${
                       paymentMethod === "mobile"
                         ? "border-[#007BFF] bg-[#007BFF]/10 scale-105"
-                        : "border-border hover:border-muted-foreground"
+                        : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground"
                     }`}
                   >
                     <Smartphone className="w-6 h-6 mx-auto mb-2 text-foreground" />
@@ -213,7 +213,7 @@ export default function PaymentPage() {
 
             {/* Card Payment Form */}
             {paymentMethod === "card" && (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <CreditCard className="w-5 h-5 mr-2" />
@@ -226,7 +226,7 @@ export default function PaymentPage() {
                         className={`w-16 h-10 rounded-lg border-2 flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                           cardBrand === brand
                             ? `${style.bg} border-foreground scale-110 shadow-lg ${style.color}`
-                            : "border-border bg-muted text-muted-foreground opacity-30"
+                            : "border-gray-200 dark:border-gray-700 bg-muted text-muted-foreground opacity-30"
                         }`}
                       >
                         {style.text}
@@ -243,7 +243,7 @@ export default function PaymentPage() {
                       value={cardNumber}
                       onChange={(e) => formatCardNumber(e.target.value)}
                       placeholder="1234 5678 9012 3456"
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                   <div>
@@ -254,7 +254,7 @@ export default function PaymentPage() {
                       value={cardHolder}
                       onChange={(e) => setCardHolder(e.target.value)}
                       placeholder="John Doe"
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -266,7 +266,7 @@ export default function PaymentPage() {
                         value={expiry}
                         onChange={(e) => formatExpiry(e.target.value)}
                         placeholder="MM/YY"
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
                     <div>
@@ -277,7 +277,7 @@ export default function PaymentPage() {
                           value={cvv}
                           onChange={(e) => setCvv(e.target.value.slice(0, 4))}
                           placeholder="123"
-                          className="bg-input border-border text-foreground pr-10"
+                          className="bg-input border-gray-200 dark:border-gray-700 text-foreground pr-10"
                         />
                         <button
                           type="button"
@@ -293,7 +293,7 @@ export default function PaymentPage() {
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">{t("Pays", "Country")}</label>
                       <Select value={country} onValueChange={setCountry}>
-                        <SelectTrigger className="bg-input border-border text-foreground">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                           <SelectValue placeholder={t("Sélectionner", "Select")} />
                         </SelectTrigger>
                         <SelectContent>
@@ -312,7 +312,7 @@ export default function PaymentPage() {
                         value={zipCode}
                         onChange={(e) => setZipCode(e.target.value)}
                         placeholder="00000"
-                        className="bg-input border-border text-foreground"
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
                   </div>
@@ -322,7 +322,7 @@ export default function PaymentPage() {
 
             {/* Mobile Money Form */}
             {paymentMethod === "mobile" && (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center">
                     <Smartphone className="w-5 h-5 mr-2" />
@@ -339,7 +339,7 @@ export default function PaymentPage() {
                         className={`flex items-center gap-3 p-4 rounded-lg border-2 transition-all duration-300 ${
                           mobileOperator === "mtn"
                             ? "border-yellow-500 bg-yellow-500/20 scale-105 shadow-lg"
-                            : "border-border hover:border-muted-foreground"
+                            : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground"
                         }`}
                       >
                         <div className="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-black font-bold text-sm">
@@ -353,7 +353,7 @@ export default function PaymentPage() {
                         className={`flex items-center gap-3 p-4 rounded-lg border-2 transition-all duration-300 ${
                           mobileOperator === "orange"
                             ? "border-orange-500 bg-orange-500/20 scale-105 shadow-lg"
-                            : "border-border hover:border-muted-foreground"
+                            : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground"
                         }`}
                       >
                         <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
@@ -379,7 +379,7 @@ export default function PaymentPage() {
                             ? "01 23 45 67 89"
                             : t("Sélectionnez d'abord un opérateur", "Select an operator first")
                       }
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                     {mobileOperator && (
                       <p className="text-sm text-green-400 mt-1">
@@ -406,7 +406,7 @@ export default function PaymentPage() {
                       value={accountName}
                       onChange={(e) => setAccountName(e.target.value)}
                       placeholder="John Doe"
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                 </CardContent>
@@ -416,7 +416,7 @@ export default function PaymentPage() {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <Card className="bg-card border-border sticky top-6">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 sticky top-6">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Résumé de commande", "Order Summary")}</CardTitle>
               </CardHeader>
@@ -437,7 +437,7 @@ export default function PaymentPage() {
                   <span className="text-muted-foreground">{t("TVA (18%)", "Tax (18%)")}</span>
                   <span className="text-foreground">{Math.round(selectedPlan.price * 0.18).toLocaleString()} CFA</span>
                 </div>
-                <hr className="border-border" />
+                <hr className="border-gray-200 dark:border-gray-700" />
                 <div className="flex justify-between text-lg font-semibold">
                   <span className="text-foreground">{t("Total", "Total")}</span>
                   <span className="text-foreground">{Math.round(selectedPlan.price * 1.18).toLocaleString()} CFA</span>

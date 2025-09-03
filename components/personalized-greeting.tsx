@@ -108,13 +108,30 @@ export default function PersonalizedGreeting() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-background via-background to-muted/30 border-b border-border">
-      {/* Background Pattern */}
+    <section className="relative overflow-hidden bg-gradient-to-r from-background via-background to-muted/10 border-b border-gray-200 dark:border-gray-700">
+      {/* Background Image (non-blurred), chosen per time of day */}
+      <div className="absolute inset-0 -z-10">
+        <img
+          src={
+            hour < 12
+              ? "/images/greeting/day3.jpg"
+              : hour < 18
+                ? "/images/greeting/day1.jpg"
+                : "/images/greeting/day4.jpg"
+          }
+          alt="Greeting background"
+          className="w-full h-full object-cover"
+        />
+        {/* Readability overlays – dim for dark theme, normal for light theme */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/40 dark:from-background/70 dark:via-background/50 dark:to-background/70" />
+      </div>
+
+      {/* Subtle pattern on top */}
       <div 
-        className="absolute inset-0 opacity-[0.02] dark:opacity-[0.05]"
+        className="pointer-events-none absolute inset-0 opacity-[0.02] dark:opacity-[0.05]"
         style={{
           backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)",
-          backgroundSize: "24px 24px",
+          backgroundSize: "55px 24px",
         }}
       />
       
@@ -146,7 +163,7 @@ export default function PersonalizedGreeting() {
               </div>
 
               {/* Motivational Quote */}
-              <div className="p-4 bg-background/60 backdrop-blur-sm rounded-lg border border-border/50">
+              <div className="p-4 bg-background/60 backdrop-blur-sm rounded-lg border border-gray-200 dark:border-gray-700/50">
                 <div className="flex items-start gap-2">
                   <Target className="h-4 w-4 text-[#2ECC71] mt-0.5" />
                   <p className="text-sm italic text-muted-foreground">
@@ -190,7 +207,7 @@ export default function PersonalizedGreeting() {
               </div>
 
               {/* Study Time Indicator */}
-              <div className="pt-4 border-t border-border">
+              <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
                 <div className="text-xs text-muted-foreground mb-2">
                   {lang === "fr" ? "Temps d'étude aujourd'hui" : "Study time today"}
                 </div>

@@ -25,7 +25,7 @@ export default function JuniorManagerDashboard() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Link href="/junior-manager/content/create">
-            <Card className="bg-card border-border hover:border-green-500/50 transition-colors cursor-pointer">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 hover:border-green-500/50 transition-colors cursor-pointer">
               <CardHeader className="pb-3">
                 <CardTitle className="text-foreground flex items-center gap-2">
                   <Plus className="w-5 h-5 text-green-400" />
@@ -39,7 +39,7 @@ export default function JuniorManagerDashboard() {
           </Link>
 
           <Link href="/junior-manager/content">
-            <Card className="bg-card border-border hover:border-green-500/50 transition-colors cursor-pointer">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 hover:border-green-500/50 transition-colors cursor-pointer">
               <CardHeader className="pb-3">
                 <CardTitle className="text-foreground flex items-center gap-2">
                   <FileText className="w-5 h-5 text-green-400" />
@@ -53,7 +53,7 @@ export default function JuniorManagerDashboard() {
           </Link>
 
           <Link href="/junior-manager/feed">
-            <Card className="bg-card border-border hover:border-green-500/50 transition-colors cursor-pointer">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 hover:border-green-500/50 transition-colors cursor-pointer">
               <CardHeader className="pb-3">
                 <CardTitle className="text-foreground flex items-center gap-2">
                   <Users className="w-5 h-5 text-green-400" />
@@ -68,7 +68,7 @@ export default function JuniorManagerDashboard() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader className="pb-3">
               <CardTitle className="text-foreground text-sm font-medium">Contenus créés</CardTitle>
             </CardHeader>
@@ -78,7 +78,7 @@ export default function JuniorManagerDashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader className="pb-3">
               <CardTitle className="text-foreground text-sm font-medium">Étudiants actifs</CardTitle>
             </CardHeader>
@@ -88,7 +88,7 @@ export default function JuniorManagerDashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader className="pb-3">
               <CardTitle className="text-foreground text-sm font-medium">Note moyenne</CardTitle>
             </CardHeader>
@@ -100,7 +100,7 @@ export default function JuniorManagerDashboard() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader className="pb-3">
               <CardTitle className="text-foreground text-sm font-medium">Temps actif</CardTitle>
             </CardHeader>

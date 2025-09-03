@@ -167,7 +167,7 @@ export default function SubscriptionPage() {
           </p>
         </header>
 
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border px-2 py-1">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-700 px-2 py-1">
           <button
             onClick={() => setPeriod("monthly")}
             className={`rounded-full px-3 py-1 text-sm transition-colors ${
@@ -229,7 +229,7 @@ export default function SubscriptionPage() {
         </div>
 
         {selectedPlan && (
-          <div className="mt-8 p-6 rounded-lg bg-card border border-border">
+          <div className="mt-8 p-6 rounded-lg bg-card border border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-foreground">
@@ -268,53 +268,53 @@ export default function SubscriptionPage() {
             {t("Comparaison détaillée", "Detailed comparison")}
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse border border-border rounded-lg">
+            <table className="w-full border-collapse border border-gray-200 dark:border-gray-700 rounded-lg">
               <thead>
                 <tr className="bg-muted/50">
-                  <th className="border border-border p-4 text-left text-foreground">
+                  <th className="border border-gray-200 dark:border-gray-700 p-4 text-left text-foreground">
                     {t("Fonctionnalités", "Features")}
                   </th>
-                  <th className="border border-border p-4 text-center">Essential</th>
-                  <th className="border border-border p-4 text-center bg-[#007BFF]/10">Premium</th>
-                  <th className="border border-border p-4 text-center">Pro+</th>
+                  <th className="border border-gray-200 dark:border-gray-700 p-4 text-center">Essential</th>
+                  <th className="border border-gray-200 dark:border-gray-700 p-4 text-center bg-[#007BFF]/10">Premium</th>
+                  <th className="border border-gray-200 dark:border-gray-700 p-4 text-center">Pro+</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-border p-4 text-foreground">
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-foreground">
                     {t("Cours A1-A2 (gratuits)", "A1-A2 courses (free)")}
                   </td>
-                  <td className="border border-border p-4 text-center">✓</td>
-                  <td className="border border-border p-4 text-center">✓</td>
-                  <td className="border border-border p-4 text-center">✓</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">✓</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">✓</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">✓</td>
                 </tr>
                 <tr>
-                  <td className="border border-border p-4 text-foreground">{t("Cours B1-C2", "B1-C2 courses")}</td>
-                  <td className="border border-border p-4 text-center">B1 {t("seulement", "only")}</td>
-                  <td className="border border-border p-4 text-center">✓</td>
-                  <td className="border border-border p-4 text-center">✓</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-foreground">{t("Cours B1-C2", "B1-C2 courses")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">B1 {t("seulement", "only")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">✓</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">✓</td>
                 </tr>
                 <tr>
-                  <td className="border border-border p-4 text-foreground">
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-foreground">
                     {t("Tests blancs complets", "Full mock exams")}
                   </td>
-                  <td className="border border-border p-4 text-center">{t("Limité B1", "B1 limited")}</td>
-                  <td className="border border-border p-4 text-center">{t("Illimité", "Unlimited")}</td>
-                  <td className="border border-border p-4 text-center">{t("Illimité", "Unlimited")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">{t("Limité B1", "B1 limited")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">{t("Illimité", "Unlimited")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">{t("Illimité", "Unlimited")}</td>
                 </tr>
                 <tr>
-                  <td className="border border-border p-4 text-foreground">{t("Sessions live", "Live sessions")}</td>
-                  <td className="border border-border p-4 text-center">{t("2/semaine (limite B1)", "2/week (B1 limit)")}</td>
-                  <td className="border border-border p-4 text-center">{t("5/semaine (tous niveaux)", "5/week (all levels)")}</td>
-                  <td className="border border-border p-4 text-center">{t("5/semaine (tous niveaux) + 1-on-1", "5/week (all levels) + 1-on-1")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-foreground">{t("Sessions live", "Live sessions")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">{t("2/semaine (limite B1)", "2/week (B1 limit)")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">{t("5/semaine (tous niveaux)", "5/week (all levels)")}</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">{t("5/semaine (tous niveaux) + 1-on-1", "5/week (all levels) + 1-on-1")}</td>
                 </tr>
                 <tr>
-                  <td className="border border-border p-4 text-foreground">
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-foreground">
                     {t("Feedback IA avancé", "Advanced AI feedback")}
                   </td>
-                  <td className="border border-border p-4 text-center">—</td>
-                  <td className="border border-border p-4 text-center">✓</td>
-                  <td className="border border-border p-4 text-center">✓</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">—</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">✓</td>
+                  <td className="border border-gray-200 dark:border-gray-700 p-4 text-center">✓</td>
                 </tr>
               </tbody>
             </table>
@@ -365,7 +365,7 @@ function PlanCard({
 
   return (
     <Card
-      className={`relative cursor-pointer transition-all duration-300 bg-card border-border ${
+      className={`relative cursor-pointer transition-all duration-300 bg-card border-gray-200 dark:border-gray-700 ${
         highlight ? "ring-2 ring-[#2ECC71] shadow-lg" : ""
       } ${selected ? "ring-2 ring-[#007BFF] shadow-lg scale-105" : ""} ${hovered ? "shadow-xl scale-102" : ""}`}
       onClick={onSelect}
@@ -416,7 +416,7 @@ function PlanCard({
           className={`w-full transition-all duration-200 ${
             selected
               ? "bg-[#007BFF] hover:bg-[#007BFF]/90 text-white"
-              : "bg-muted hover:bg-accent text-foreground border border-border"
+              : "bg-muted hover:bg-accent text-foreground border border-gray-200 dark:border-gray-700"
           }`}
         >
           {selected ? t("Sélectionné", "Selected") : cta}

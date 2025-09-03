@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Bell, Flame, Moon, Search, Sun, UserRound, AlignJustify, Globe } from "lucide-react"
+import { Bell, Flame, Moon, Search, Sun, UserRound, AlignJustify, Globe, BookOpen, Target, Video, Wifi, Heart, Trophy, Download, CreditCard, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
@@ -27,12 +27,13 @@ const SiteHeader = React.memo(function SiteHeader() {
   }, [])
 
   const links = useMemo(() => [
-    { href: "/cours", label: t("nav.courses") },
-    { href: "/tests", label: t("nav.tests") },
-    { href: "/live", label: t("nav.live") },
-    { href: "/favoris", label: t("nav.favorites") },
-    { href: "/achievements", label: t("nav.achievements") },
-    { href: "/download", label: t("nav.download", "Téléchargements", "Downloads") },
+    { href: "/cours", label: t("nav.courses"), icon: BookOpen },
+    { href: "/tests", label: t("nav.tests"), icon: Target },
+    { href: "/live", label: t("nav.live"), icon: Video },
+    { href: "/quoi-de-neuf", label: t("Actualités", "News"), icon: Wifi },
+    { href: "/favoris", label: t("nav.favorites"), icon: Heart },
+    { href: "/achievements", label: t("nav.achievements"), icon: Trophy },
+    { href: "/download", label: t("nav.download"), icon: Download },
   ], [t])
 
   const isActive = useCallback((href: string) => pathname === href, [pathname])
@@ -54,11 +55,11 @@ const SiteHeader = React.memo(function SiteHeader() {
   }, [theme])
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-transform duration-200">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-200/50 dark:border-gray-800/30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-transform duration-200">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand */}
-        <div 
-          className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer" 
+        <div
+          className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer -ml-2"
           aria-label="Home"
           onClick={() => {
             // Only navigate if not already on home or root
@@ -72,39 +73,64 @@ const SiteHeader = React.memo(function SiteHeader() {
         </div>
 
         {/* Desktop nav */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-6 text-sm">
-                      {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`px-2 py-1 rounded-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                  isActive(l.href) ? "text-primary font-medium bg-primary/10" : "hover:text-primary hover:bg-accent"
-                }`}
-                prefetch={true}
-              >
-                {l.label}
-              </Link>
-            ))}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-1 text-sm">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`relative px-2 py-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-[#2ECC71]/20 dark:focus:ring-[#2ECC71]/30 flex items-center gap-1 ${
+                isActive(l.href)
+                  ? "text-primary font-medium shadow-sm"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+              }`}
+              style={isActive(l.href) && theme ? { 
+                backgroundColor: theme === 'dark' ? '#2ECC71' : 'transparent',
+                color: theme === 'dark' ? 'white' : 'var(--primary)'
+              } : undefined}
+              prefetch={true}
+            >
+              <l.icon className="h-4 w-4" />
+              <span>{l.label}</span>
+              {isActive(l.href) && (
+                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full dark:hidden" />
+              )}
+            </Link>
+          ))}
           <Link
             href="/abonnement"
-            className={`px-2 py-1 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-              isActive("/abonnement") ? "text-primary font-medium bg-primary/10" : "hover:text-primary hover:bg-accent"
+            className={`relative px-2 py-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-[#2ECC71]/20 dark:focus:ring-[#2ECC71]/30 flex items-center gap-1 ${
+              isActive("/abonnement")
+                ? "text-primary font-medium shadow-sm"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
             }`}
+            style={isActive("/abonnement") && theme ? { 
+              backgroundColor: theme === 'dark' ? '#2ECC71' : 'transparent',
+              color: theme === 'dark' ? 'white' : 'var(--primary)'
+            } : undefined}
           >
-            Abonnement
+            <CreditCard className="h-4 w-4" />
+            <span>Abonnement</span>
+            {isActive("/abonnement") && (
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full dark:hidden" />
+            )}
           </Link>
           <Link
             href="/profil"
-            className={`px-2 py-1 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-              isActive("/profil") ? "text-primary font-medium bg-primary/10" : "hover:text-primary hover:bg-accent"
+            className={`px-1 py-1 rounded-md transition-colors focus:outline-none focus:ring-1 focus:ring-[#2ECC71]/20 dark:focus:ring-[#2ECC71]/30 flex items-center gap-1 ${
+              isActive("/profil") ? "text-primary font-medium" : "hover:text-primary hover:bg-accent"
             }`}
+            style={isActive("/profil") && theme ? { 
+              backgroundColor: theme === 'dark' ? '#2ECC71' : 'transparent',
+              color: theme === 'dark' ? 'white' : 'var(--primary)'
+            } : undefined}
           >
-            Profil
+            <User className="h-4 w-4" />
+            <span>Profil</span>
           </Link>
         </nav>
 
         {/* Right controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 -mr-2">
           {/* Mobile menu */}
           <div className="md:hidden">
             <DropdownMenu>
@@ -116,7 +142,8 @@ const SiteHeader = React.memo(function SiteHeader() {
               <DropdownMenuContent align="end" className="w-48">
                 {links.map((l) => (
                   <DropdownMenuItem key={l.href} asChild>
-                    <Link href={l.href} className={isActive(l.href) ? "bg-accent" : ""}>
+                    <Link href={l.href} className={`flex items-center gap-2 ${isActive(l.href) ? "bg-accent" : ""}`}>
+                      <l.icon className="h-4 w-4" />
                       {l.label}
                     </Link>
                   </DropdownMenuItem>
@@ -148,12 +175,13 @@ const SiteHeader = React.memo(function SiteHeader() {
             )}
           </div>
 
-          <div className="hidden sm:flex items-center border rounded-full overflow-hidden">
+          <div className="hidden sm:flex items-center border border-[#2ECC71] rounded-full overflow-hidden">
             <button
               aria-label="French"
               className={`px-3 py-1 text-xs transition-colors flex items-center gap-1 ${
-                lang === "fr" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                lang === "fr" ? "bg-[#2ECC71] text-black dark:text-white font-medium" : "hover:bg-[#2ECC71]/10 text-black dark:text-white"
               }`}
+              style={{ color: 'var(--foreground)' }}
               onClick={() => setLang("fr")}
             >
               <Globe className="h-3 w-3" />
@@ -162,8 +190,9 @@ const SiteHeader = React.memo(function SiteHeader() {
             <button
               aria-label="English"
               className={`px-3 py-1 text-xs transition-colors flex items-center gap-1 ${
-                lang === "en" ? "bg-primary text-primary-foreground" : "hover:bg-accent"
+                lang === "en" ? "bg-[#2ECC71] text-black dark:text-white font-medium" : "hover:bg-[#2ECC71]/10 text-black dark:text-white"
               }`}
+              style={{ color: 'var(--foreground)' }}
               onClick={() => setLang("en")}
             >
               <Globe className="h-3 w-3" />
@@ -187,7 +216,13 @@ const SiteHeader = React.memo(function SiteHeader() {
           <Link href="/notifications" aria-label="Notifications" className="relative">
             <Button variant="ghost" size="icon" className="rounded-full">
               <Bell className="h-5 w-5" />
-              <Badge className="absolute -right-1 -top-1 h-5 w-5 rounded-full bg-primary text-primary-foreground p-0 text-[10px] flex items-center justify-center">
+              <Badge 
+                className="absolute -right-1 -top-1 h-5 w-5 rounded-full text-primary-foreground p-0 text-[10px] flex items-center justify-center"
+                style={theme ? { 
+                  backgroundColor: theme === 'dark' ? '#2ECC71' : 'var(--primary)',
+                  color: theme === 'dark' ? 'white' : 'var(--primary-foreground)'
+                } : undefined}
+              >
                 3
               </Badge>
             </Button>
@@ -197,8 +232,7 @@ const SiteHeader = React.memo(function SiteHeader() {
           {isAuthenticated ? (
             <div className="flex items-center gap-2">
               <Button
-                variant="outline"
-                className="h-9"
+                className="h-9 bg-[#2ECC71] hover:bg-[#2ECC71]/90 text-black font-medium"
                 onClick={() => {
                   logout()
                   router.replace("/connexion")

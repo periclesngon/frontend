@@ -24,13 +24,13 @@ const courseTypeIcons = {
 }
 
 const courseTypeColors = {
-  grammar: "#8E44AD",
-  listening: "#007BFF",
-  reading: "#16A085",
-  vocabulary: "#2ECC71",
-  writing: "#F39C12",
-  oral: "#9B59B6",
-  simulation: "#E74C3C",
+  grammar: "#8E44AD",      // Purple
+  listening: "#007BFF",    // Blue
+  reading: "#16A085",      // Emerald
+  vocabulary: "#2ECC71",   // Green
+  writing: "#F39C12",      // Orange
+  oral: "#9B59B6",        // Purple
+  simulation: "#E74C3C",   // Red
 }
 
 // Beautiful real images for each course type
@@ -54,6 +54,19 @@ export default function CoursesPage() {
   const [selectedLevel, setSelectedLevel] = useState<string>("all")
   const t = useCallback((fr: string, en: string) => (lang === "fr" ? fr : en), [lang])
 
+  // Helper function to get active card styles based on color class
+  const getActiveCardStyles = useCallback((colorClass: string) => {
+    const styles = {
+      purple: "border-purple-500 bg-purple-100 dark:bg-purple-900/10 dark:text-white shadow-md",
+      blue: "border-blue-500 bg-blue-100 dark:bg-blue-900/10 dark:text-white shadow-md",
+      emerald: "border-emerald-500 bg-emerald-100 dark:bg-emerald-900/10 dark:text-white shadow-md",
+      green: "border-green-500 bg-green-100 dark:bg-green-900/10 dark:text-white shadow-md",
+      orange: "border-orange-500 bg-orange-100 dark:bg-orange-900/10 dark:text-white shadow-md",
+      red: "border-red-500 bg-red-100 dark:bg-red-900/10 dark:text-white shadow-md"
+    }
+    return styles[colorClass as keyof typeof styles] || styles.purple
+  }, [])
+
   const availableCourses = useMemo(() => getCoursesByTier(userTier), [userTier])
   const coursesByType = useMemo(() => getCoursesByType(selectedType), [selectedType])
 
@@ -67,20 +80,20 @@ export default function CoursesPage() {
   }), [coursesByType, selectedLevel])
 
   const courseTypes = useMemo(() => [
-    { key: "grammar" as CourseType, labelFr: "Grammaire", labelEn: "Grammar" },
-    { key: "listening" as CourseType, labelFr: "Compréhension orale", labelEn: "Listening" },
-    { key: "reading" as CourseType, labelFr: "Compréhension écrite", labelEn: "Reading" },
-    { key: "vocabulary" as CourseType, labelFr: "Vocabulaire", labelEn: "Vocabulary" },
-    { key: "writing" as CourseType, labelFr: "Expression écrite", labelEn: "Writing" },
-    { key: "oral" as CourseType, labelFr: "Expression orale", labelEn: "Oral Expression" },
-    { key: "simulation" as CourseType, labelFr: "Méthodologie TCF/TEF", labelEn: "TCF/TEF Methodology" },
+    { key: "grammar" as CourseType, labelFr: "Grammaire", labelEn: "Grammar", colorClass: "purple" },
+    { key: "listening" as CourseType, labelFr: "Compréhension orale", labelEn: "Listening", colorClass: "blue" },
+    { key: "reading" as CourseType, labelFr: "Compréhension écrite", labelEn: "Reading", colorClass: "emerald" },
+    { key: "vocabulary" as CourseType, labelFr: "Vocabulaire", labelEn: "Vocabulary", colorClass: "green" },
+    { key: "writing" as CourseType, labelFr: "Expression écrite", labelEn: "Writing", colorClass: "orange" },
+    { key: "oral" as CourseType, labelFr: "Expression orale", labelEn: "Oral Expression", colorClass: "purple" },
+    { key: "simulation" as CourseType, labelFr: "Méthodologie TCF/TEF", labelEn: "TCF/TEF Methodology", colorClass: "red" },
   ], [])
 
   const heroImages = useMemo(() => [
-    "https://images.unsplash.com/photo-1513258496099-48168024aec0?w=1920&h=1080&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1498079022511-d15614cb1c02?w=1920&h=1080&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&h=1080&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1920&h=1080&fit=crop&q=80",
+    "/images/cours/hero1.jpg",
+    "/images/cours/hero2.jpg",
+    "/images/cours/hero3.jpg",
+    "/images/cours/hero4.jpg",
   ], [])
 
   const [heroIndex, setHeroIndex] = useState(0)
@@ -145,7 +158,7 @@ export default function CoursesPage() {
             {t("Explorer par domaine", "Explore by domain")}
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
-            {courseTypes.map(({ key, labelFr, labelEn }) => {
+            {courseTypes.map(({ key, labelFr, labelEn, colorClass }) => {
               const Icon = courseTypeIcons[key]
               const color = courseTypeColors[key]
               const isActive = selectedType === key
@@ -156,8 +169,8 @@ export default function CoursesPage() {
                   onClick={() => setSelectedType(key)}
                   className={`group relative p-4 rounded-lg border transition-all duration-200 hover:shadow-md ${
                     isActive 
-                      ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20 shadow-md" 
-                      : "border-border bg-card hover:bg-accent"
+                      ? getActiveCardStyles(colorClass)
+                      : "border-gray-200 dark:border-gray-700 bg-card hover:bg-accent"
                   }`}
                 >
                   <div className="flex flex-col items-center text-center space-y-2">
@@ -262,15 +275,15 @@ function CourseGrid({ courses, userTier }: { courses: any[]; userTier: Subscript
   const getTierBadgeColor = useCallback((tier: SubscriptionTier) => {
     switch (tier) {
       case "free":
-        return "bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800 font-medium"
+        return "bg-green-50 dark:bg-green-900/40 text-green-700 dark:text-green-300 border-green-200 dark:border-green-700 font-medium"
       case "essential":
-        return "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 font-medium"
+        return "bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-700 font-medium"
       case "premium":
-        return "bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800 font-medium"
+        return "bg-orange-50 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-700 font-medium"
       case "pro":
-        return "bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800 font-medium"
+        return "bg-purple-50 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-700 font-medium"
       default:
-        return "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 font-medium"
+        return "bg-gray-50 dark:bg-gray-800/40 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 font-medium"
     }
   }, [])
 
@@ -282,8 +295,7 @@ function CourseGrid({ courses, userTier }: { courses: any[]; userTier: Subscript
         return (
           <div
             key={course.id}
-            className="group rounded-xl border bg-card overflow-hidden transition-shadow duration-200 hover:shadow-md"
-            style={{ borderColor: 'var(--border)', boxShadow: '0 1px 2px rgba(0,0,0,0.04)' }}
+            className="group rounded-xl border border-gray-200 dark:border-gray-700 bg-card overflow-hidden transition-shadow duration-200 hover:shadow-md"
           >
             <div className="relative aspect-video overflow-hidden">
               <Image
@@ -307,7 +319,7 @@ function CourseGrid({ courses, userTier }: { courses: any[]; userTier: Subscript
                 </div>
               )}
               <div className="absolute top-3 left-3 flex items-center gap-2">
-                <Badge className="bg-white/95 dark:bg-gray-800/95 text-gray-900 dark:text-white font-medium shadow-sm">
+                <Badge className="bg-white/90 dark:bg-gray-800/90 text-gray-900 dark:text-white font-medium shadow-sm">
                   {course.level}
                 </Badge>
                 {course.requiredTier === "free" && (
@@ -315,7 +327,7 @@ function CourseGrid({ courses, userTier }: { courses: any[]; userTier: Subscript
                 )}
               </div>
               <div className="absolute top-3 right-3">
-                <div className="flex items-center gap-1 bg-white/95 dark:bg-gray-800/95 rounded-full px-2 py-1 text-xs font-medium shadow-sm">
+                <div className="flex items-center gap-1 bg-white/90 dark:bg-gray-800/90 rounded-full px-2 py-1 text-xs font-medium shadow-sm">
                   <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
                   <span className="text-gray-900 dark:text-white">{course.rating}</span>
                 </div>
@@ -352,7 +364,7 @@ function CourseGrid({ courses, userTier }: { courses: any[]; userTier: Subscript
                     <div key={i} className="w-2 h-2 rounded-full bg-blue-500" />
                   ))}
                   {Array.from({ length: 5 - course.difficulty }).map((_, i) => (
-                    <div key={i} className="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600" />
+                    <div key={i} className="w-2 h-2 rounded-full bg-gray-200 dark:bg-gray-500" />
                   ))}
                 </div>
               </div>
@@ -360,8 +372,8 @@ function CourseGrid({ courses, userTier }: { courses: any[]; userTier: Subscript
               {course.progress > 0 && (
                 <div className="mb-3">
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="text-gray-600 dark:text-gray-400">{t("Progression", "Progress")}</span>
-                    <span className="text-gray-600 dark:text-gray-400">{course.progress}%</span>
+                    <span className="text-muted-foreground">{t("Progression", "Progress")}</span>
+                    <span className="text-muted-foreground">{course.progress}%</span>
                   </div>
                   <Progress value={course.progress} />
                 </div>

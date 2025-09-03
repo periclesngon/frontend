@@ -69,7 +69,7 @@ export default function ProfilePage() {
                 className="w-full h-full rounded-full object-cover"
               />
             </div>
-            <button className="absolute -bottom-1 -right-1 w-6 h-6 bg-card rounded-full border-2 border-border flex items-center justify-center hover:bg-accent transition-colors">
+            <button className="absolute -bottom-1 -right-1 w-6 h-6 bg-card rounded-full border-2 border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-accent transition-colors">
               <Camera className="w-3 h-3 text-muted-foreground" />
             </button>
           </div>
@@ -90,7 +90,7 @@ export default function ProfilePage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex items-center gap-2 hover:bg-accent bg-card border-border"
+                  className="flex items-center gap-2 hover:bg-accent bg-card border-gray-200 dark:border-gray-700"
                 >
                   <Settings className="w-4 h-4" />
                   {t("Paramètres", "Settings")}
@@ -109,22 +109,22 @@ export default function ProfilePage() {
         </div>
 
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="rounded-xl border border-border bg-card p-4 text-center hover:bg-accent/50 transition-colors">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 text-center hover:bg-accent/50 transition-colors">
             <BarChart3 className="w-6 h-6 text-[#007BFF] mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">{userStats.averageScore}%</div>
             <div className="text-xs text-muted-foreground">{t("Score moyen", "Average score")}</div>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4 text-center hover:bg-accent/50 transition-colors">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 text-center hover:bg-accent/50 transition-colors">
             <Target className="w-6 h-6 text-[#2ECC71] mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">{userStats.currentStreak}</div>
             <div className="text-xs text-muted-foreground">{t("Jours consécutifs", "Day streak")}</div>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4 text-center hover:bg-accent/50 transition-colors">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 text-center hover:bg-accent/50 transition-colors">
             <Award className="w-6 h-6 text-[#F39C12] mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">{userStats.achievements}</div>
             <div className="text-xs text-muted-foreground">{t("Réussites", "Achievements")}</div>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4 text-center hover:bg-accent/50 transition-colors">
+          <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 text-center hover:bg-accent/50 transition-colors">
             <Settings className="w-6 h-6 text-[#8E44AD] mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">{userStats.totalStudyTime}</div>
             <div className="text-xs text-muted-foreground">{t("Temps d'étude", "Study time")}</div>
@@ -133,7 +133,7 @@ export default function ProfilePage() {
 
         <FreeTrialTeaser />
 
-        <section className="rounded-xl border border-border bg-card p-6 mb-6">
+        <section className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-6 mb-6">
           <div className="flex items-center gap-2 mb-4">
             <Badge className="w-5 h-5 rounded-full bg-[#2ECC71]" />
             <h2 className="text-lg font-semibold font-[var(--font-poppins)] text-foreground">
@@ -159,13 +159,13 @@ export default function ProfilePage() {
             <Button className="bg-gradient-to-r from-[#007BFF] to-[#8E44AD] hover:from-[#007BFF]/90 hover:to-[#8E44AD]/90 text-white">
               {t("Gérer l'abonnement", "Manage subscription")}
             </Button>
-            <Button variant="outline" className="bg-card border-border" disabled={!trialActive}>
+            <Button variant="outline" className="bg-card border-gray-200 dark:border-gray-700" disabled={!trialActive}>
               {t("Annuler l'essai", "Cancel trial")}
             </Button>
           </div>
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-6 mb-6">
+        <section className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-6 mb-6">
           <div className="flex items-center gap-2 mb-4">
             <Calendar className="w-5 h-5 text-muted-foreground" />
             <h2 className="text-lg font-semibold font-[var(--font-poppins)] text-foreground">
@@ -181,7 +181,7 @@ export default function ProfilePage() {
           ) : (
             <div className="space-y-4">
               {subscriptionHistory.map((subscription) => (
-                <Card key={subscription.id} className="bg-muted/50 border-border">
+                <Card key={subscription.id} className="bg-muted/50 border-gray-200 dark:border-gray-700">
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between">
                       <div className="flex-1">
@@ -221,7 +221,7 @@ export default function ProfilePage() {
                           variant="outline"
                           size="sm"
                           onClick={() => downloadInvoice(subscription)}
-                          className="border-border"
+                          className="border-gray-200 dark:border-gray-700"
                         >
                           <Download className="h-4 w-4 mr-1" />
                           {t("Facture", "Invoice")}
@@ -238,7 +238,7 @@ export default function ProfilePage() {
           )}
         </section>
 
-        <section className="rounded-xl border border-border bg-card p-6">
+        <section className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-6">
           <div className="flex items-center gap-2 mb-4">
             <User className="w-5 h-5 text-muted-foreground" />
             <h2 className="text-lg font-semibold font-[var(--font-poppins)] text-foreground">
@@ -251,7 +251,7 @@ export default function ProfilePage() {
                 <User className="w-4 h-4" />
                 {t("Nom", "Name")}
               </Label>
-              <Input id="name" placeholder={t("Votre nom", "Your name")} className="h-11 bg-background border-border" />
+              <Input id="name" placeholder={t("Votre nom", "Your name")} className="h-11 bg-background border-gray-200 dark:border-gray-700" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email" className="flex items-center gap-2">
@@ -262,7 +262,7 @@ export default function ProfilePage() {
                 id="email"
                 type="email"
                 placeholder="you@example.com"
-                className="h-11 bg-background border-border"
+                className="h-11 bg-background border-gray-200 dark:border-gray-700"
               />
             </div>
           </div>
@@ -274,7 +274,7 @@ export default function ProfilePage() {
             <h3 className="text-base font-medium text-foreground">{t("Préférences", "Preferences")}</h3>
           </div>
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-lg border border-border p-4 hover:bg-accent/50 transition-colors">
+            <div className="flex items-center justify-between rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:bg-accent/50 transition-colors">
               <div className="flex items-center gap-3">
                 <Bell className="w-4 h-4 text-muted-foreground" />
                 <div>
@@ -288,7 +288,7 @@ export default function ProfilePage() {
               </div>
               <Switch />
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-border p-4 hover:bg-accent/50 transition-colors">
+            <div className="flex items-center justify-between rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:bg-accent/50 transition-colors">
               <div className="flex items-center gap-3">
                 <Target className="w-4 h-4 text-muted-foreground" />
                 <div>

@@ -19,7 +19,7 @@ export default function SimulationChooserPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="bg-card border-border hover:border-muted transition-colors">
+          <Card className="bg-card border-gray-200 dark:border-gray-700 hover:border-muted transition-colors">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-foreground">
                 <Upload className="w-5 h-5" /> {t("Uploader épreuve TCF", "Upload TCF paper")}
@@ -35,7 +35,7 @@ export default function SimulationChooserPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border hover:border-muted transition-colors">
+          <Card className="bg-card border-gray-200 dark:border-gray-700 hover:border-muted transition-colors">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-foreground">
                 <Zap className="w-5 h-5" /> {t("Simulation avancée", "Advanced simulation")}

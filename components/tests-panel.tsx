@@ -205,7 +205,7 @@ export default function TestsPanel() {
                   className={`px-3 py-1 rounded-full border text-sm font-medium transition-all ${
                     selectedDuration === duration
                       ? "bg-[#2ECC71] text-black border-[#2ECC71]"
-                      : "border-border text-foreground hover:bg-muted"
+                      : "border-gray-200 dark:border-gray-700 text-foreground hover:bg-muted"
                   }`}
                 >
                   {duration} min

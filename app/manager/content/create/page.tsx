@@ -1,6 +1,6 @@
 "use client"
 
-import { useRouter } from "next/navigation"
+import { useRouter, usePathname } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
@@ -9,6 +9,8 @@ import { BookOpen, FileText, Video, Zap, Target, Shield, Crown, ArrowRight, Plus
 export default function CreateContentPage() {
   const { t } = useLanguage()
   const router = useRouter()
+  const pathname = usePathname()
+  const basePath = pathname.startsWith("/admin") ? "/admin" : "/manager"
 
   // Get manager role from localStorage or URL params
   const getManagerRole = () => {
@@ -31,7 +33,7 @@ export default function CreateContentPage() {
       ),
       icon: BookOpen,
       color: "blue",
-      href: `/manager/content/upload?type=course`,
+      href: `${basePath}/content/upload?type=course`,
       available: true,
     },
     
@@ -41,7 +43,7 @@ export default function CreateContentPage() {
       description: t("Créer un test d'évaluation", "Create an assessment test"),
       icon: FileText,
       color: "green",
-      href: `/manager/content/upload?type=test`,
+      href: `${basePath}/content/upload?type=test`,
       available: true,
       limitations: managerRole === "junior" ? t("Niveaux A1-B1 uniquement", "A1-B1 levels only") : undefined,
     },
@@ -51,7 +53,7 @@ export default function CreateContentPage() {
       description: t("Télécharger et organiser du contenu vidéo", "Upload and organize video content"),
       icon: Video,
       color: "purple",
-      href: `/manager/content/upload?type=video`,
+      href: `${basePath}/content/upload?type=video`,
       available: true,
     },
     {
@@ -69,7 +71,7 @@ export default function CreateContentPage() {
             ),
       icon: CheckCircle,
       color: "emerald",
-      href: `/manager/content/upload?type=test-corrections`,
+      href: `${basePath}/content/upload?type=test-corrections`,
       available: true,
       limitations:
         managerRole === "junior"
@@ -82,7 +84,7 @@ export default function CreateContentPage() {
       description: t("Créer une simulation d'examen", "Create an exam simulation"),
       icon: Zap,
       color: "orange",
-      href: `/manager/content/simulation`,
+      href: `${basePath}/content/simulation`,
       available: managerRole === "content" || managerRole === "senior",
     },
     
@@ -159,8 +161,8 @@ export default function CreateContentPage() {
                 key={type.id}
                 className={`relative transition-all duration-200 ${
                   isAvailable
-                    ? "bg-card border-border hover:border-muted cursor-pointer group"
-                    : "bg-card/50 border-border/50 opacity-50"
+                    ? "bg-card border-gray-200 dark:border-gray-700 hover:border-muted cursor-pointer group"
+                    : "bg-card/50 border-gray-200 dark:border-gray-700/50 opacity-50"
                 }`}
                 onClick={() => isAvailable && router.push(type.href)}
               >
@@ -232,7 +234,7 @@ export default function CreateContentPage() {
 
         {/* Quick Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-4">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center">
@@ -246,7 +248,7 @@ export default function CreateContentPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-4">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center">
@@ -260,7 +262,7 @@ export default function CreateContentPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-4">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center">

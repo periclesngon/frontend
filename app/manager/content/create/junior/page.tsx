@@ -212,7 +212,7 @@ export default function JuniorManagerUpload() {
         </div>
 
         {contentType === "test" ? (
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-12 text-center">
               <FileText className="w-16 h-16 mx-auto mb-4 text-green-400" />
               <h3 className="text-xl font-semibold mb-2 text-foreground">
@@ -270,12 +270,12 @@ export default function JuniorManagerUpload() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Upload Area */}
               <div className="lg:col-span-2 space-y-6">
-                <Card className="bg-card border-border">
+                <Card className="bg-card border-gray-200 dark:border-gray-700">
                   <CardContent className="p-6">
                     <div
                       className={cn(
                         "border-2 border-dashed rounded-lg p-12 text-center transition-colors",
-                        isDragging ? "border-green-500 bg-green-500/5" : "border-border hover:border-muted-foreground",
+                        isDragging ? "border-green-500 bg-green-500/5" : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground",
                       )}
                       onDrop={handleDrop}
                       onDragOver={handleDragOver}
@@ -316,7 +316,7 @@ export default function JuniorManagerUpload() {
                 </Card>
 
                 {uploadedFiles.length > 0 && (
-                  <Card className="bg-card border-border">
+                  <Card className="bg-card border-gray-200 dark:border-gray-700">
                     <CardHeader>
                       <CardTitle className="text-foreground">
                         {t("Fichiers téléchargés", "Uploaded Files")} ({uploadedFiles.length}/{maxFiles})
@@ -328,7 +328,7 @@ export default function JuniorManagerUpload() {
                         return (
                           <div
                             key={file.id}
-                            className="flex items-center space-x-4 p-4 rounded-lg border border-border bg-muted/50"
+                            className="flex items-center space-x-4 p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-muted/50"
                           >
                             <div className="flex items-center space-x-3 flex-1">
                               {file.preview ? (
@@ -347,7 +347,7 @@ export default function JuniorManagerUpload() {
                                 <Input
                                   value={file.title}
                                   onChange={(e) => updateFileSettings(file.id, "title", e.target.value)}
-                                  className="font-medium mb-2 bg-input border-border text-foreground"
+                                  className="font-medium mb-2 bg-input border-gray-200 dark:border-gray-700 text-foreground"
                                   placeholder={t("Titre du contenu", "Content title")}
                                 />
                                 <div className="flex items-center space-x-4 text-sm">
@@ -361,7 +361,7 @@ export default function JuniorManagerUpload() {
                                   value={file.level}
                                   onValueChange={(value) => updateFileSettings(file.id, "level", value)}
                                 >
-                                  <SelectTrigger className="w-20 bg-input border-border">
+                                  <SelectTrigger className="w-20 bg-input border-gray-200 dark:border-gray-700">
                                     <SelectValue />
                                   </SelectTrigger>
                                   <SelectContent>
@@ -395,7 +395,7 @@ export default function JuniorManagerUpload() {
                                   value={file.subscription}
                                   onValueChange={(value) => updateFileSettings(file.id, "subscription", value)}
                                 >
-                                  <SelectTrigger className="w-32 bg-input border-border">
+                                  <SelectTrigger className="w-32 bg-input border-gray-200 dark:border-gray-700">
                                     <SelectValue />
                                   </SelectTrigger>
                                   <SelectContent>
@@ -439,7 +439,7 @@ export default function JuniorManagerUpload() {
 
               {/* Settings Panel */}
               <div className="space-y-6">
-                <Card className="bg-card border-border">
+                <Card className="bg-card border-gray-200 dark:border-gray-700">
                   <CardHeader>
                     <CardTitle className="flex items-center text-foreground">
                       <BookOpen className="w-5 h-5 mr-2" />
@@ -453,7 +453,7 @@ export default function JuniorManagerUpload() {
                     <div className="space-y-2">
                       <Label className="text-foreground">{t("Catégorie", "Category")}</Label>
                       <Select defaultValue="Général">
-                        <SelectTrigger className="bg-input border-border">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -468,7 +468,7 @@ export default function JuniorManagerUpload() {
                     <div className="space-y-2">
                       <Label className="text-foreground">{t("Durée estimée", "Estimated Duration")}</Label>
                       <Select defaultValue="30">
-                        <SelectTrigger className="bg-input border-border">
+                        <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -482,7 +482,7 @@ export default function JuniorManagerUpload() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-card border-border">
+                <Card className="bg-card border-gray-200 dark:border-gray-700">
                   <CardHeader>
                     <CardTitle className="text-foreground">{t("Résumé", "Summary")}</CardTitle>
                   </CardHeader>

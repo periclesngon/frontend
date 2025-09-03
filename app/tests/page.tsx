@@ -27,11 +27,11 @@ const TestsPage = React.memo(function TestsPage() {
   // Category selection controls the grid below
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
   const heroImages = useMemo(() => [
-    "https://images.unsplash.com/photo-1529078155058-5d716f45d604?w=1920&h=1080&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=1920&h=1080&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1523246197131-1f21187d35f4?w=1920&h=1080&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1520975916090-3105956dac38?w=1920&h=1080&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?w=1920&h=1080&fit=crop&q=80",
+    "/images/tests/hero1.jpg",
+    "/images/tests/hero2.jpg",
+    "/images/tests/hero3.jpg",
+    "/images/tests/hero4.jpg",
+    "/images/tests/hero5.jpg",
   ], [])
   const [heroIndex, setHeroIndex] = useState(0)
   useEffect(() => {
@@ -39,6 +39,20 @@ const TestsPage = React.memo(function TestsPage() {
     return () => clearInterval(id)
   }, [heroImages.length])
   const t = useCallback((fr: string, en: string) => (lang === "fr" ? fr : en), [lang])
+
+  // Helper function to get active card styles based on color class
+  const getActiveCardStyles = useCallback((colorClass: string) => {
+    const styles = {
+      gray: "border-gray-500 bg-gray-100 dark:bg-gray-800/10 dark:text-white shadow-md",
+      purple: "border-purple-500 bg-purple-100 dark:bg-purple-900/10 dark:text-white shadow-md",
+      blue: "border-blue-500 bg-blue-100 dark:bg-blue-900/10 dark:text-white shadow-md",
+      emerald: "border-emerald-500 bg-emerald-100 dark:bg-emerald-900/10 dark:text-white shadow-md",
+      green: "border-green-500 bg-green-100 dark:bg-green-900/10 dark:text-white shadow-md",
+      orange: "border-orange-500 bg-orange-100 dark:bg-orange-900/10 dark:text-white shadow-md",
+      red: "border-red-500 bg-red-100 dark:bg-red-900/10 dark:text-white shadow-md"
+    }
+    return styles[colorClass as keyof typeof styles] || styles.gray
+  }, [])
 
   const availableTests = getTestsByTier(userTier)
   const filteredTests = allTests.filter((test) => {
@@ -164,37 +178,43 @@ const TestsPage = React.memo(function TestsPage() {
           <div className="rounded-xl border bg-card p-6 shadow-sm">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <span className="text-sm font-medium text-foreground">{t("Test rapide", "Quick test")}:</span>
+              <span className="text-sm font-medium text-foreground">{t("Test rapide", "Quick test")}:</span>
                 <div className="flex items-center gap-2 flex-wrap">
-                  {([3, 5, 10, 20, 30] as const).map((m) => (
-                    <button
-                      key={m}
-                      onClick={() => setChip(m)}
+              {([3, 5, 10, 20, 30] as const).map((m) => (
+                <button
+                  key={m}
+                  onClick={() => setChip(m)}
                       className={`h-9 rounded-full border px-4 text-sm font-medium transition-all active:scale-95 ${
-                        chip === m
+                    chip === m
                           ? "bg-[#007BFF] text-white border-[#007BFF] shadow-md"
-                          : "bg-background text-foreground border-border hover:bg-accent"
-                      }`}
-                      aria-pressed={chip === m}
-                    >
-                      {m} min
-                    </button>
-                  ))}
+                          : "bg-background text-foreground border-gray-200 dark:border-gray-700 hover:bg-accent"
+                  }`}
+                  aria-pressed={chip === m}
+                >
+                  {m} min
+                </button>
+              ))}
                 </div>
-              </div>
-              <div className="flex items-center gap-3">
+            </div>
+            <div className="flex items-center gap-3">
                 <Link href="/test-niveau" aria-label={t("Test de niveau", "Level test")}>
                   <Button className="bg-[#2ECC71] hover:bg-[#2ECC71]/90 text-black gap-2 shadow-md">
-                  <Target className="h-4 w-4" />
-                  {t("Test de niveau", "Level test")}
-                  </Button>
+                <Target className="h-4 w-4" />
+                {t("Test de niveau", "Level test")}
+              </Button>
                 </Link>
-                <Link href="/tests/all">
+              <Link href="/tests/all">
                   <Button variant="outline" className="gap-2">
                     <BookOpen className="h-4 w-4" />
                     {t("Tous les tests", "All tests")}
                   </Button>
-                </Link>
+              </Link>
+              <Link href="/expertise" aria-label={t("Avis d'expert", "Expert review")}>
+                  <Button className="bg-green-600 hover:bg-green-700 text-white gap-2 shadow-md">
+                    <Brain className="h-4 w-4" />
+                    {t("Avis d'expert", "Expert review")}
+                  </Button>
+              </Link>
               </div>
             </div>
           </div>
@@ -229,7 +249,7 @@ const TestsPage = React.memo(function TestsPage() {
               { key: "premium", labelFr: "Premium", labelEn: "Premium", color: "#F39C12" },
               { key: "pro", labelFr: "Pro+", labelEn: "Pro+", color: "#8E44AD" },
             ].map(({ key, labelFr, labelEn, color }) => (
-                            <div
+              <div
                 key={key}
                 className="group relative rounded-xl border bg-card p-6 hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-1"
                 onClick={() => setSelectedTier(key)}
@@ -260,7 +280,7 @@ const TestsPage = React.memo(function TestsPage() {
                           className={`px-2 py-1 text-xs border rounded transition-colors ${
                             selectedLevel === level
                               ? "bg-primary text-primary-foreground border-primary"
-                              : "hover:bg-accent text-muted-foreground hover:text-foreground border-border"
+                              : "hover:bg-accent text-muted-foreground hover:text-foreground border-gray-200 dark:border-gray-700"
                           }`}
                         >
                           {level}
@@ -284,39 +304,56 @@ const TestsPage = React.memo(function TestsPage() {
             <div className="text-sm text-muted-foreground">
               {filteredTests.length} {t("tests disponibles", "available tests")}
             </div>
-          </div>
+                    </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
             {[
-              { key: "all", labelFr: "Tous", labelEn: "All", Icon: BookOpen, color: "#111827" },
-              { key: "grammar", labelFr: "Grammaire", labelEn: "Grammar", Icon: SpellCheck, color: "#8E44AD" },
-              { key: "listening", labelFr: "Compréhension orale", labelEn: "Listening", Icon: Headphones, color: "#007BFF" },
-              { key: "reading", labelFr: "Compréhension écrite", labelEn: "Reading", Icon: FileText, color: "#16A085" },
-              { key: "vocabulary", labelFr: "Vocabulaire", labelEn: "Vocabulary", Icon: BookOpen, color: "#2ECC71" },
-              { key: "writing", labelFr: "Expression écrite", labelEn: "Writing", Icon: PenSquare, color: "#F39C12" },
-              { key: "oral", labelFr: "Expression orale", labelEn: "Oral Expression", Icon: Mic, color: "#9B59B6" },
-              { key: "simulation", labelFr: "Méthodologie TCF/TEF", labelEn: "TCF/TEF Methodology", Icon: Puzzle, color: "#E74C3C" },
-            ].map(({ key, labelFr, labelEn, Icon, color }) => (
-              <button
-                key={key}
-                onClick={() => setSelectedCategory(key)}
-                className={`group relative p-4 rounded-lg border transition-all duration-200 hover:shadow-md ${
-                  selectedCategory === key
-                    ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20 shadow-md"
-                    : "border-border bg-card hover:bg-accent"
-                }`}
-              >
-                <div className="flex flex-col items-center text-center space-y-2">
-                  <Icon className="h-6 w-6 transition-transform duration-200 group-hover:scale-110" style={{ color }} />
-                  <div className="text-xs font-medium text-foreground">{lang === "fr" ? labelFr : labelEn}</div>
-                </div>
-              </button>
+              { key: "all", labelFr: "Tous", labelEn: "All", Icon: BookOpen, color: "#111827", colorClass: "gray" },
+              { key: "grammar", labelFr: "Grammaire", labelEn: "Grammar", Icon: SpellCheck, color: "#8E44AD", colorClass: "purple" },
+              { key: "listening", labelFr: "Compréhension orale", labelEn: "Listening", Icon: Headphones, color: "#007BFF", colorClass: "blue" },
+              { key: "reading", labelFr: "Compréhension écrite", labelEn: "Reading", Icon: FileText, color: "#16A085", colorClass: "emerald" },
+              { key: "vocabulary", labelFr: "Vocabulaire", labelEn: "Vocabulary", Icon: BookOpen, color: "#2ECC71", colorClass: "green" },
+              { key: "writing", labelFr: "Expression écrite", labelEn: "Writing", Icon: PenSquare, color: "#F39C12", colorClass: "orange" },
+              { key: "oral", labelFr: "Expression orale", labelEn: "Oral Expression", Icon: Mic, color: "#9B59B6", colorClass: "purple" },
+              { key: "simulation", labelFr: "Simulation TCF/TEF", labelEn: "TCF/TEF Simulation", Icon: Puzzle, color: "#E74C3C", colorClass: "red" },
+            ].map(({ key, labelFr, labelEn, Icon, color, colorClass }) => (
+              key === "simulation" ? (
+                <Link key={key} href="/tcf-tef-simulation">
+                  <button
+                    className={`w-full group relative p-4 rounded-lg border transition-all duration-200 hover:shadow-md ${
+                      selectedCategory === key
+                        ? getActiveCardStyles(colorClass)
+                        : "border-gray-200 dark:border-gray-700 bg-card hover:bg-accent"
+                    }`}
+                  >
+                    <div className="flex flex-col items-center text-center space-y-2">
+                      <Icon className="h-6 w-6 transition-transform duration-200 group-hover:scale-110" style={{ color }} />
+                      <div className="text-xs font-medium text-foreground">{lang === "fr" ? labelFr : labelEn}</div>
+                    </div>
+                  </button>
+                    </Link>
+              ) : (
+                <button
+                  key={key}
+                  onClick={() => setSelectedCategory(key)}
+                  className={`group relative p-4 rounded-lg border transition-all duration-200 hover:shadow-md ${
+                    selectedCategory === key
+                      ? getActiveCardStyles(colorClass)
+                      : "border-gray-200 dark:border-gray-700 bg-card hover:bg-accent"
+                  }`}
+                >
+                  <div className="flex flex-col items-center text-center space-y-2">
+                    <Icon className="h-6 w-6 transition-transform duration-200 group-hover:scale-110" style={{ color }} />
+                    <div className="text-xs font-medium text-foreground">{lang === "fr" ? labelFr : labelEn}</div>
+                  </div>
+                </button>
+              )
             ))}
           </div>
         </section>
 
         {/* Test Grid */}
         <section className="mt-6">
-          <TestGrid tests={filteredTests} userTier={userTier} />
+            <TestGrid tests={filteredTests} userTier={userTier} />
         </section>
 
         {/* Enhanced Statistics Section */}
@@ -356,18 +393,18 @@ const TestsPage = React.memo(function TestsPage() {
         </section>
 
         {/* Action Buttons Section */}
-        <section className="mt-12 pt-8 border-t border-border">
+        <section className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/tests/results">
               <Button className="gap-2 bg-[#007BFF] hover:bg-[#007BFF]/90">
                 <TrendingUp className="h-4 w-4" />
-                {t("Voir mes résultats des tests", "View my test results")}
+                {t("Voir mes résultats", "View my test results")}
               </Button>
             </Link>
             <Link href="/tests/corrections">
               <Button variant="outline" className="gap-2">
                 <FileText className="h-4 w-4" />
-                {t("Voir corrections des tests", "View test corrections")}
+                {t("Voir les corrigés des tests", "View test corrections")}
               </Button>
             </Link>
           </div>

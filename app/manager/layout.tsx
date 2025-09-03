@@ -253,13 +253,13 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
       {/* Sidebar */}
       <div
         className={cn(
-          "fixed inset-y-0 left-0 z-50 w-64 bg-card border-r border-border transform transition-transform duration-200 ease-in-out lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 w-64 bg-card border-r border-gray-200 dark:border-gray-700 transform transition-transform duration-200 ease-in-out lg:translate-x-0",
           isSidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div className="flex flex-col h-full">
           {/* Logo */}
-          <div className="flex items-center justify-between h-16 px-6 border-b border-border">
+          <div className="flex items-center justify-between h-16 px-6 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
                 <BookOpen className="w-5 h-5 text-primary-foreground" />
@@ -277,7 +277,7 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Manager Info */}
-          <div className="p-6 border-b border-border">
+          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center space-x-3">
               <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center", roleInfo.bgColor)}>
                 <RoleIcon className={cn("w-6 h-6", roleInfo.textColor)} />
@@ -320,7 +320,7 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Footer */}
-          <div className="p-4 border-t border-border">
+          <div className="p-4 border-t border-gray-200 dark:border-gray-700">
             <Button
               variant="ghost"
               className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -335,7 +335,7 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
       {/* Main content */}
       <div className="lg:pl-64">
         {/* Top bar */}
-        <header className="bg-card border-b border-border h-16 flex items-center justify-between px-6">
+        <header className="bg-card border-b border-gray-200 dark:border-gray-700 h-16 flex items-center justify-between px-6">
           <div className="flex items-center space-x-4">
             <Button
               variant="ghost"
@@ -350,7 +350,7 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
                 <input
                   type="text"
                   placeholder={t("manager.nav.search", "Search in manager...")}
-                  className="w-96 px-4 py-2 bg-input border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-96 px-4 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                 />
               </div>
             </div>
@@ -365,7 +365,7 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
                   <span className="text-xs font-medium">{(language || "fr").toUpperCase()}</span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-card border-border">
+              <DropdownMenuContent align="end" className="bg-card border-gray-200 dark:border-gray-700">
                 <DropdownMenuItem onClick={() => setLanguage("fr")} className="text-foreground hover:bg-muted">
                   Français
                 </DropdownMenuItem>
@@ -384,7 +384,7 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
                   <span className="sr-only">Toggle theme</span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-card border-border">
+              <DropdownMenuContent align="end" className="bg-card border-gray-200 dark:border-gray-700">
                 <DropdownMenuItem onClick={() => setTheme("light")} className="text-foreground hover:bg-muted">
                   Light
                 </DropdownMenuItem>
@@ -414,7 +414,7 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
                   <span className="hidden md:inline">{currentManager.name}</span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-card border-border">
+              <DropdownMenuContent align="end" className="bg-card border-gray-200 dark:border-gray-700">
                 <DropdownMenuItem asChild>
                   <Link href="/manager/profile" className="text-foreground hover:bg-muted">
                     <User className="w-4 h-4 mr-2" />

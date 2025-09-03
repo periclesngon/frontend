@@ -321,7 +321,7 @@ export default function ManagerFeedPage() {
     return (
       <div className="min-h-screen p-6 bg-background">
         <div className="max-w-4xl mx-auto">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-12 text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-red-500/10 rounded-full flex items-center justify-center">
                 <Rss className="w-8 h-8 text-red-500" />
@@ -386,7 +386,7 @@ export default function ManagerFeedPage() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center">
@@ -400,7 +400,7 @@ export default function ManagerFeedPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center">
@@ -414,7 +414,7 @@ export default function ManagerFeedPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center">
@@ -428,7 +428,7 @@ export default function ManagerFeedPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-yellow-500/10 rounded-lg flex items-center justify-center">
@@ -444,7 +444,7 @@ export default function ManagerFeedPage() {
         </div>
 
         {/* Filters */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-6">
             <div className="flex flex-col lg:flex-row gap-4">
               <div className="flex-1">
@@ -454,16 +454,16 @@ export default function ManagerFeedPage() {
                     placeholder={t("Rechercher dans votre contenu...", "Search your content...")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 bg-input border-border text-foreground placeholder:text-muted-foreground"
+                    className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground"
                   />
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-40 bg-input border-border text-foreground">
+                  <SelectTrigger className="w-40 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="recent" className="text-foreground hover:bg-muted">
                       {t("Plus récent", "Most Recent")}
                     </SelectItem>
@@ -479,10 +479,10 @@ export default function ManagerFeedPage() {
                   </SelectContent>
                 </Select>
                 <Select value={filterLevel} onValueChange={setFilterLevel}>
-                  <SelectTrigger className="w-32 bg-input border-border text-foreground">
+                  <SelectTrigger className="w-32 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="all" className="text-foreground hover:bg-muted">
                       {t("Tous niveaux", "All Levels")}
                     </SelectItem>
@@ -507,10 +507,10 @@ export default function ManagerFeedPage() {
                   </SelectContent>
                 </Select>
                 <Select value={filterSubscription} onValueChange={setFilterSubscription}>
-                  <SelectTrigger className="w-36 bg-input border-border text-foreground">
+                  <SelectTrigger className="w-36 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="all" className="text-foreground hover:bg-muted">
                       {t("Tous plans", "All Plans")}
                     </SelectItem>
@@ -529,10 +529,10 @@ export default function ManagerFeedPage() {
                   </SelectContent>
                 </Select>
                 <Select value={filterContentType} onValueChange={setFilterContentType}>
-                  <SelectTrigger className="w-32 bg-input border-border text-foreground">
+                  <SelectTrigger className="w-32 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="all" className="text-foreground hover:bg-muted">
                       {t("Tous types", "All Types")}
                     </SelectItem>
@@ -558,7 +558,7 @@ export default function ManagerFeedPage() {
         {/* Feed Items */}
         <div className="space-y-4">
           {filteredAndSortedItems.length === 0 ? (
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardContent className="p-12 text-center">
                 <Rss className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
                 <h3 className="text-xl font-semibold mb-2 text-foreground">
@@ -584,7 +584,7 @@ export default function ManagerFeedPage() {
               return (
                 <Card
                   key={item.id}
-                  className="bg-card border-border hover:border-muted-foreground/20 transition-colors"
+                  className="bg-card border-gray-200 dark:border-gray-700 hover:border-muted-foreground/20 transition-colors"
                 >
                   <CardContent className="p-6">
                     <div className="flex items-start space-x-4">
@@ -673,7 +673,7 @@ export default function ManagerFeedPage() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="border-border bg-transparent text-foreground"
+                              className="border-gray-200 dark:border-gray-700 bg-transparent text-foreground"
                             >
                               <BarChart3 className="w-4 h-4 mr-2" />
                               {t("Stats", "Stats")}
@@ -681,7 +681,7 @@ export default function ManagerFeedPage() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="border-border bg-transparent text-foreground"
+                              className="border-gray-200 dark:border-gray-700 bg-transparent text-foreground"
                             >
                               <Share2 className="w-4 h-4 mr-2" />
                               {t("Partager", "Share")}
@@ -699,7 +699,7 @@ export default function ManagerFeedPage() {
 
         {/* Quick Actions */}
         {filteredAndSortedItems.length > 0 && (
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold text-foreground mb-4">{t("Actions rapides", "Quick Actions")}</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -709,7 +709,7 @@ export default function ManagerFeedPage() {
                 </Button>
                 <Button
                   variant="outline"
-                  className="border-border bg-transparent justify-start text-foreground hover:bg-muted"
+                  className="border-gray-200 dark:border-gray-700 bg-transparent justify-start text-foreground hover:bg-muted"
                   onClick={() => router.push("/manager/analytics/stats")}
                 >
                   <BarChart3 className="w-4 h-4 mr-2" />
@@ -717,7 +717,7 @@ export default function ManagerFeedPage() {
                 </Button>
                 <Button
                   variant="outline"
-                  className="border-border bg-transparent justify-start text-foreground hover:bg-muted"
+                  className="border-gray-200 dark:border-gray-700 bg-transparent justify-start text-foreground hover:bg-muted"
                   onClick={() => router.push("/manager/analytics/audience")}
                 >
                   <Users className="w-4 h-4 mr-2" />

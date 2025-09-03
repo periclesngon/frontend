@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, usePathname } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -30,8 +30,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 export default function ManagerContentPage() {
   const { t } = useLanguage()
   const router = useRouter()
+  const pathname = usePathname()
   const [activeTab, setActiveTab] = useState("courses")
   const [searchTerm, setSearchTerm] = useState("")
+
+  const basePath = pathname.startsWith("/admin") ? "/admin" : "/manager"
 
   // Mock data for manager content
   const courses = [
@@ -213,14 +216,14 @@ export default function ManagerContentPage() {
         </div>
         <div className="flex space-x-4">
           <Button
-            onClick={() => router.push("/manager/content/create")}
+            onClick={() => router.push(`${basePath}/content/create`)}
             className="bg-blue-600 hover:bg-blue-700 text-white"
           >
             <Plus className="w-4 h-4 mr-2" />
             {t("Créer du contenu", "Create Content")}
           </Button>
           <Button
-            onClick={() => router.push("/manager/posts/create")}
+            onClick={() => router.push(`${basePath}/posts/create`)}
             className="bg-green-600 hover:bg-green-700 text-white"
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -230,7 +233,7 @@ export default function ManagerContentPage() {
       </div>
 
       {/* Action Rapide Section */}
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardHeader>
           <CardTitle className="text-foreground">{t("Actions rapides", "Quick Actions")}</CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -240,7 +243,7 @@ export default function ManagerContentPage() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Button
-              onClick={() => router.push("/manager/content/upload?type=note")}
+              onClick={() => router.push(`${basePath}/content/upload?type=note`)}
               className="bg-teal-600 hover:bg-teal-700 text-white justify-start h-auto p-4"
             >
               <div className="flex flex-col items-start space-y-2">
@@ -255,7 +258,7 @@ export default function ManagerContentPage() {
             </Button>
 
             <Button
-              onClick={() => router.push("/manager/content/upload?type=video")}
+              onClick={() => router.push(`${basePath}/content/upload?type=video`)}
               className="bg-pink-600 hover:bg-pink-700 text-white justify-start h-auto p-4"
             >
               <div className="flex flex-col items-start space-y-2">
@@ -270,7 +273,7 @@ export default function ManagerContentPage() {
             </Button>
 
             <Button
-              onClick={() => router.push("/manager/content/create/test-builder?role=junior")}
+              onClick={() => router.push(`${basePath}/content/create/test-builder?role=junior`)}
               className="bg-green-600 hover:bg-green-700 text-white justify-start h-auto p-4"
             >
               <div className="flex flex-col items-start space-y-2">
@@ -289,7 +292,7 @@ export default function ManagerContentPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">
               {t("Cours publiés", "Published Courses")}
@@ -307,7 +310,7 @@ export default function ManagerContentPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("Tests actifs", "Active Tests")}</CardTitle>
             <FileText className="h-4 w-4 text-green-400" />
@@ -323,7 +326,7 @@ export default function ManagerContentPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("Vidéos", "Videos")}</CardTitle>
             <Video className="h-4 w-4 text-purple-400" />
@@ -339,7 +342,7 @@ export default function ManagerContentPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("Revenus", "Revenue")}</CardTitle>
             <TrendingUp className="h-4 w-4 text-yellow-400" />
@@ -359,7 +362,7 @@ export default function ManagerContentPage() {
       {/* Content Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         <div className="flex items-center justify-between">
-          <TabsList className="bg-card border border-border">
+          <TabsList className="bg-card border border-gray-200 dark:border-gray-700">
             <TabsTrigger value="courses" className="data-[state=active]:bg-muted text-foreground">
               <BookOpen className="w-4 h-4 mr-2" />
               {t("Cours", "Courses")}
@@ -386,10 +389,10 @@ export default function ManagerContentPage() {
                 placeholder={t("Rechercher du contenu...", "Search content...")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 bg-input border-border text-foreground w-64"
+                className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground w-64"
               />
             </div>
-            <Button variant="outline" className="border-border text-foreground bg-transparent">
+            <Button variant="outline" className="border-gray-200 dark:border-gray-700 text-foreground bg-transparent">
               <Filter className="w-4 h-4 mr-2" />
               {t("Filtres", "Filters")}
             </Button>
@@ -399,7 +402,7 @@ export default function ManagerContentPage() {
         <TabsContent value="courses">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {courses.map((course) => (
-              <Card key={course.id} className="bg-card border-border">
+              <Card key={course.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -412,7 +415,7 @@ export default function ManagerContentPage() {
                           <MoreHorizontal className="w-4 h-4" />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="bg-card border-border">
+                      <DropdownMenuContent align="end" className="bg-card border-gray-200 dark:border-gray-700">
                         <DropdownMenuItem className="text-foreground hover:bg-muted">
                           <Edit className="w-4 h-4 mr-2" />
                           {t("Modifier", "Edit")}
@@ -473,7 +476,7 @@ export default function ManagerContentPage() {
         <TabsContent value="simulations">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {simulations.map((sim) => (
-              <Card key={sim.id} className="bg-card border-border">
+              <Card key={sim.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -486,7 +489,7 @@ export default function ManagerContentPage() {
                           <MoreHorizontal className="w-4 h-4" />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="bg-card border-border">
+                      <DropdownMenuContent align="end" className="bg-card border-gray-200 dark:border-gray-700">
                         <DropdownMenuItem className="text-foreground hover:bg-muted">
                           <Edit className="w-4 h-4 mr-2" />
                           {t("Configurer", "Configure")}
@@ -537,7 +540,7 @@ export default function ManagerContentPage() {
         <TabsContent value="tests">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {tests.map((test) => (
-              <Card key={test.id} className="bg-card border-border">
+              <Card key={test.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -550,7 +553,7 @@ export default function ManagerContentPage() {
                           <MoreHorizontal className="w-4 h-4" />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" className="bg-card border-border">
+                      <DropdownMenuContent align="end" className="bg-card border-gray-200 dark:border-gray-700">
                         <DropdownMenuItem className="text-foreground hover:bg-muted">
                           <Edit className="w-4 h-4 mr-2" />
                           {t("Modifier", "Edit")}
@@ -602,7 +605,7 @@ export default function ManagerContentPage() {
         <TabsContent value="videos">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {videos.map((video) => (
-              <Card key={video.id} className="bg-card border-border">
+              <Card key={video.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader className="p-0">
                   <div className="relative">
                     <img

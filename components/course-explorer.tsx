@@ -173,7 +173,7 @@ export default function CourseExplorer() {
 
                     {/* Continue Button */}
                     <button 
-                      className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg border border-border bg-background hover:bg-muted transition-all text-sm font-medium group-hover:border-opacity-80"
+                      className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-background hover:bg-muted transition-all text-sm font-medium group-hover:border-opacity-80"
                       style={{ borderColor: `${color}30` }}
                     >
                       <Clock className="h-4 w-4" style={{ color }} />

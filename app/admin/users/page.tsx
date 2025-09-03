@@ -111,7 +111,7 @@ export default function UsersManagement() {
       case "Pro+":
         return "bg-purple-500/10 text-purple-400 border-purple-500/20"
       default:
-        return "bg-muted/50 text-muted-foreground border-border"
+        return "bg-muted/50 text-muted-foreground border-gray-200 dark:border-gray-700"
     }
   }
 
@@ -124,7 +124,7 @@ export default function UsersManagement() {
       case "suspended":
         return "bg-red-500/10 text-red-400 border-red-500/20"
       default:
-        return "bg-muted/50 text-muted-foreground border-border"
+        return "bg-muted/50 text-muted-foreground border-gray-200 dark:border-gray-700"
     }
   }
 
@@ -145,7 +145,7 @@ export default function UsersManagement() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Utilisateurs Actifs</CardTitle>
             <Users className="h-4 w-4 text-green-400" />
@@ -161,7 +161,7 @@ export default function UsersManagement() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Abonnés Premium</CardTitle>
             <Crown className="h-4 w-4 text-orange-400" />
@@ -177,7 +177,7 @@ export default function UsersManagement() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Score Moyen</CardTitle>
             <CheckCircle className="h-4 w-4 text-blue-400" />
@@ -193,7 +193,7 @@ export default function UsersManagement() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Nouveaux ce mois</CardTitle>
             <Calendar className="h-4 w-4 text-purple-400" />
@@ -211,7 +211,7 @@ export default function UsersManagement() {
       </div>
 
       {/* Filters */}
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardHeader>
           <CardTitle className="text-foreground">Filtres et Recherche</CardTitle>
         </CardHeader>
@@ -224,15 +224,15 @@ export default function UsersManagement() {
                   placeholder="Rechercher par nom ou email..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 bg-input border-border text-foreground"
+                  className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground"
                 />
               </div>
             </div>
             <Select value={filterLevel} onValueChange={setFilterLevel}>
-              <SelectTrigger className="w-full md:w-40 bg-input border-border text-foreground">
+              <SelectTrigger className="w-full md:w-40 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                 <SelectValue placeholder="Niveau" />
               </SelectTrigger>
-              <SelectContent className="bg-card border-border">
+              <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                 <SelectItem value="all">Tous niveaux</SelectItem>
                 <SelectItem value="A1">A1</SelectItem>
                 <SelectItem value="A2">A2</SelectItem>
@@ -243,10 +243,10 @@ export default function UsersManagement() {
               </SelectContent>
             </Select>
             <Select value={filterSubscription} onValueChange={setFilterSubscription}>
-              <SelectTrigger className="w-full md:w-40 bg-input border-border text-foreground">
+              <SelectTrigger className="w-full md:w-40 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                 <SelectValue placeholder="Abonnement" />
               </SelectTrigger>
-              <SelectContent className="bg-card border-border">
+              <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                 <SelectItem value="all">Tous</SelectItem>
                 <SelectItem value="Gratuit">Gratuit</SelectItem>
                 <SelectItem value="Essentiel">Essentiel</SelectItem>
@@ -255,10 +255,10 @@ export default function UsersManagement() {
               </SelectContent>
             </Select>
             <Select value={filterStatus} onValueChange={setFilterStatus}>
-              <SelectTrigger className="w-full md:w-40 bg-input border-border text-foreground">
+              <SelectTrigger className="w-full md:w-40 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                 <SelectValue placeholder="Statut" />
               </SelectTrigger>
-              <SelectContent className="bg-card border-border">
+              <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                 <SelectItem value="all">Tous</SelectItem>
                 <SelectItem value="active">Actif</SelectItem>
                 <SelectItem value="inactive">Inactif</SelectItem>
@@ -270,7 +270,7 @@ export default function UsersManagement() {
       </Card>
 
       {/* Users Table */}
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardHeader>
           <CardTitle className="text-foreground">Liste des Utilisateurs</CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -281,7 +281,7 @@ export default function UsersManagement() {
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-border">
+                <TableRow className="border-gray-200 dark:border-gray-700">
                   <TableHead className="text-muted-foreground">Utilisateur</TableHead>
                   <TableHead className="text-muted-foreground">Niveau</TableHead>
                   <TableHead className="text-muted-foreground">Abonnement</TableHead>
@@ -294,7 +294,7 @@ export default function UsersManagement() {
               </TableHeader>
               <TableBody>
                 {filteredUsers.map((user) => (
-                  <TableRow key={user.id} className="border-border hover:bg-muted/50">
+                  <TableRow key={user.id} className="border-gray-200 dark:border-gray-700 hover:bg-muted/50">
                     <TableCell>
                       <div className="flex items-center space-x-3">
                         <img
@@ -309,7 +309,7 @@ export default function UsersManagement() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline" className="border-border text-foreground">
+                      <Badge variant="outline" className="border-gray-200 dark:border-gray-700 text-foreground">
                         {user.level}
                       </Badge>
                     </TableCell>
@@ -333,7 +333,7 @@ export default function UsersManagement() {
                             <MoreHorizontal className="w-4 h-4" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent className="bg-card border-border">
+                        <DropdownMenuContent className="bg-card border-gray-200 dark:border-gray-700">
                           <DropdownMenuItem className="text-foreground hover:bg-muted">
                             <Eye className="w-4 h-4 mr-2" />
                             Voir le profil

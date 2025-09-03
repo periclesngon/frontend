@@ -254,7 +254,7 @@ export default function ManagerSettings() {
       </div>
 
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-card border border-border">
+        <TabsList className="bg-card border border-gray-200 dark:border-gray-700">
           <TabsTrigger value="profile" className="data-[state=active]:bg-muted text-foreground">
             <User className="w-4 h-4 mr-2" />
             {t("Profil", "Profile")}
@@ -275,7 +275,7 @@ export default function ManagerSettings() {
 
         <TabsContent value="profile">
           <div className="space-y-6">
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="flex items-center text-foreground">
                   <RoleIcon className="w-5 h-5 mr-2" />
@@ -351,7 +351,7 @@ export default function ManagerSettings() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Informations du profil", "Profile Information")}</CardTitle>
                 <CardDescription className="text-muted-foreground">
@@ -384,7 +384,7 @@ export default function ManagerSettings() {
                       id="name"
                       value={profile.name}
                       onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                   <div className="space-y-2">
@@ -396,7 +396,7 @@ export default function ManagerSettings() {
                       type="email"
                       value={profile.email}
                       onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                   <div className="space-y-2">
@@ -407,7 +407,7 @@ export default function ManagerSettings() {
                       id="role"
                       value={profile.role}
                       disabled
-                      className="bg-input border-border text-muted-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-muted-foreground"
                     />
                   </div>
                   <div className="space-y-2">
@@ -418,7 +418,7 @@ export default function ManagerSettings() {
                       id="phone"
                       value={profile.phone}
                       onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                 </div>
@@ -432,7 +432,7 @@ export default function ManagerSettings() {
                     value={profile.bio}
                     onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
                     rows={4}
-                    className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground resize-none"
+                    className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground resize-none"
                     placeholder={t("Parlez-nous de vous...", "Tell us about yourself...")}
                   />
                 </div>
@@ -442,7 +442,7 @@ export default function ManagerSettings() {
         </TabsContent>
 
         <TabsContent value="notifications">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader>
               <CardTitle className="text-foreground">
                 {t("Préférences de notification", "Notification Preferences")}
@@ -650,7 +650,7 @@ export default function ManagerSettings() {
 
         <TabsContent value="security">
           <div className="space-y-6">
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Changer le mot de passe", "Change Password")}</CardTitle>
                 <CardDescription className="text-muted-foreground">
@@ -662,19 +662,19 @@ export default function ManagerSettings() {
                   <Label htmlFor="current-password" className="text-foreground">
                     {t("Mot de passe actuel", "Current Password")}
                   </Label>
-                  <Input id="current-password" type="password" className="bg-input border-border text-foreground" />
+                  <Input id="current-password" type="password" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="new-password" className="text-foreground">
                     {t("Nouveau mot de passe", "New Password")}
                   </Label>
-                  <Input id="new-password" type="password" className="bg-input border-border text-foreground" />
+                  <Input id="new-password" type="password" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="confirm-password" className="text-foreground">
                     {t("Confirmer le mot de passe", "Confirm Password")}
                   </Label>
-                  <Input id="confirm-password" type="password" className="bg-input border-border text-foreground" />
+                  <Input id="confirm-password" type="password" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                 </div>
                 <Button className="bg-blue-600 hover:bg-blue-700 text-white">
                   {t("Mettre à jour le mot de passe", "Update Password")}
@@ -682,7 +682,7 @@ export default function ManagerSettings() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">
                   {t("Authentification à deux facteurs", "Two-Factor Authentication")}
@@ -710,7 +710,7 @@ export default function ManagerSettings() {
 
         <TabsContent value="preferences">
           <div className="space-y-6">
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Préférences générales", "General Preferences")}</CardTitle>
                 <CardDescription className="text-muted-foreground">
@@ -727,7 +727,7 @@ export default function ManagerSettings() {
                       id="language"
                       value={preferences.language}
                       onChange={(e) => setPreferences({ ...preferences, language: e.target.value })}
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                     >
                       <option value="fr">Français</option>
                       <option value="en">English</option>
@@ -742,7 +742,7 @@ export default function ManagerSettings() {
                       id="timezone"
                       value={preferences.timezone}
                       onChange={(e) => setPreferences({ ...preferences, timezone: e.target.value })}
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                     >
                       <option value="Europe/Paris">Europe/Paris (UTC+1)</option>
                       <option value="Africa/Abidjan">Africa/Abidjan (UTC+0)</option>
@@ -761,7 +761,7 @@ export default function ManagerSettings() {
                       id="dateFormat"
                       value={preferences.dateFormat}
                       onChange={(e) => setPreferences({ ...preferences, dateFormat: e.target.value })}
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                     >
                       <option value="DD/MM/YYYY">DD/MM/YYYY (31/12/2024)</option>
                       <option value="MM/DD/YYYY">MM/DD/YYYY (12/31/2024)</option>
@@ -778,7 +778,7 @@ export default function ManagerSettings() {
                       id="currency"
                       value={preferences.currency}
                       onChange={(e) => setPreferences({ ...preferences, currency: e.target.value })}
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                     >
                       <option value="CFA">CFA Franc (XOF)</option>
                       <option value="EUR">Euro (EUR)</option>
@@ -791,7 +791,7 @@ export default function ManagerSettings() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">
                   {t("Préférences d'interface", "Interface Preferences")}
@@ -808,7 +808,7 @@ export default function ManagerSettings() {
                     </Label>
                     <select
                       id="theme"
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                       defaultValue="dark"
                     >
                       <option value="dark">{t("Sombre", "Dark")}</option>
@@ -822,7 +822,7 @@ export default function ManagerSettings() {
                     </Label>
                     <select
                       id="density"
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                       defaultValue="comfortable"
                     >
                       <option value="compact">{t("Compact", "Compact")}</option>
@@ -837,7 +837,7 @@ export default function ManagerSettings() {
                     </Label>
                     <select
                       id="sidebar"
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                       defaultValue="expanded"
                     >
                       <option value="expanded">{t("Étendue", "Expanded")}</option>
@@ -852,7 +852,7 @@ export default function ManagerSettings() {
                     </Label>
                     <select
                       id="animations"
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                       defaultValue="enabled"
                     >
                       <option value="enabled">{t("Activées", "Enabled")}</option>
@@ -864,7 +864,7 @@ export default function ManagerSettings() {
               </CardContent>
             </Card>
 
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Préférences de contenu", "Content Preferences")}</CardTitle>
                 <CardDescription className="text-muted-foreground">
@@ -882,7 +882,7 @@ export default function ManagerSettings() {
                     </Label>
                     <select
                       id="defaultLevel"
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                       defaultValue="A1"
                     >
                       {currentManager.levelRestrictions.map((level) => (
@@ -899,7 +899,7 @@ export default function ManagerSettings() {
                     </Label>
                     <select
                       id="defaultSubscription"
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                       defaultValue="Gratuit"
                     >
                       {currentManager.subscriptionRestrictions.map((sub) => (
@@ -916,7 +916,7 @@ export default function ManagerSettings() {
                     </Label>
                     <select
                       id="autoSave"
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                       defaultValue="5"
                     >
                       <option value="1">{t("Chaque minute", "Every minute")}</option>
@@ -932,7 +932,7 @@ export default function ManagerSettings() {
                     </Label>
                     <select
                       id="uploadQuality"
-                      className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground"
+                      className="w-full px-3 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-md text-foreground"
                       defaultValue="high"
                     >
                       <option value="original">{t("Originale", "Original")}</option>
@@ -982,7 +982,7 @@ export default function ManagerSettings() {
       </Tabs>
       {/* Saved dialog */}
       <Dialog open={showSavedDialog} onOpenChange={setShowSavedDialog}>
-        <DialogContent className="bg-card border-border">
+        <DialogContent className="bg-card border-gray-200 dark:border-gray-700">
           <DialogHeader>
             <DialogTitle className="text-foreground">{t("Modifications enregistrées", "Changes Saved")}</DialogTitle>
             <DialogDescription className="text-muted-foreground">

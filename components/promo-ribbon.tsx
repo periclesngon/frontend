@@ -22,7 +22,7 @@ export default function PromoRibbon() {
   if (!show) return null
 
   return (
-    <div className="border-b border-border bg-background">
+    <div className="border-b border-gray-200 dark:border-gray-700 bg-background">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
         <div className="text-sm">
           <span className="mr-3 inline-block h-2 w-2 rounded-full bg-[#2ECC71]" aria-hidden="true" />
@@ -33,7 +33,7 @@ export default function PromoRibbon() {
             {lang === "fr" ? "Valable jusqu'au 30 sept." : "Valid until Sept 30"}
           </span>
           {expired && (
-            <span className="ml-3 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
+            <span className="ml-3 rounded-full border border-gray-200 dark:border-gray-700 px-2 py-0.5 text-xs text-muted-foreground">
               {t("promo.expired")}
             </span>
           )}

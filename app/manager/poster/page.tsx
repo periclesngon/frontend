@@ -31,7 +31,7 @@ export default function ManagerCreatePostPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t("manager.poster.titlePlaceholder", "Titre du post")}
-            className="bg-input border-border text-foreground placeholder:text-muted-foreground"
+            className="bg-input border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground"
           />
         </div>
         <div className="space-y-1.5">
@@ -43,16 +43,16 @@ export default function ManagerCreatePostPage() {
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder={t("manager.poster.contentPlaceholder", "Écrivez votre contenu…")}
-            className="bg-input border-border text-foreground placeholder:text-muted-foreground"
+            className="bg-input border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground"
           />
         </div>
         <div className="space-y-1.5">
           <Label className="text-foreground">{t("manager.poster.visibility", "Visibilité")}</Label>
           <Select value={visibility} onValueChange={(v) => setVisibility(v as any)}>
-            <SelectTrigger className="w-full bg-input border-border text-foreground">
+            <SelectTrigger className="w-full bg-input border-gray-200 dark:border-gray-700 text-foreground">
               <SelectValue placeholder={t("manager.poster.choose", "Choisir…")} />
             </SelectTrigger>
-            <SelectContent className="bg-card border-border">
+            <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
               <SelectItem value="public" className="text-foreground hover:bg-muted">
                 {t("manager.poster.public", "Public")}
               </SelectItem>

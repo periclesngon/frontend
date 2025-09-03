@@ -90,7 +90,7 @@ ${t("Support", "Support")}: support@tcf-tef.com
 
         <div className="space-y-6">
           {/* Payment Details */}
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader>
               <CardTitle className="text-foreground">{t("Détails du paiement", "Payment Details")}</CardTitle>
             </CardHeader>
@@ -119,7 +119,7 @@ ${t("Support", "Support")}: support@tcf-tef.com
           </Card>
 
           {/* Subscription Details */}
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader>
               <CardTitle className="text-foreground flex items-center">
                 <Calendar className="w-5 h-5 mr-2" />
@@ -163,7 +163,7 @@ ${t("Support", "Support")}: support@tcf-tef.com
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader>
               <CardTitle className="text-foreground flex items-center">
                 <FileText className="w-5 h-5 mr-2" />
@@ -171,7 +171,7 @@ ${t("Support", "Support")}: support@tcf-tef.com
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="bg-background border border-border p-8 rounded-lg">
+              <div className="bg-background border border-gray-200 dark:border-gray-700 p-8 rounded-lg">
                 <div className="flex justify-between items-start mb-8">
                   <div>
                     <h3 className="text-2xl font-bold text-[#007BFF]">TCF-TEF Platform</h3>
@@ -191,20 +191,20 @@ ${t("Support", "Support")}: support@tcf-tef.com
                   <p className="text-foreground">{paymentData.cardHolder || t("Utilisateur", "User")}</p>
                 </div>
 
-                <div className="border-t border-border pt-6">
-                  <div className="flex justify-between py-3 border-b border-border">
+                <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
+                  <div className="flex justify-between py-3 border-b border-gray-200 dark:border-gray-700">
                     <span className="font-medium text-foreground">
                       {t("Abonnement", "Subscription")} {paymentData.plan.plan}
                     </span>
                     <span className="text-foreground">{paymentData.plan.price.toLocaleString()} CFA</span>
                   </div>
-                  <div className="flex justify-between py-3 border-b border-border">
+                  <div className="flex justify-between py-3 border-b border-gray-200 dark:border-gray-700">
                     <span className="text-foreground">{t("TVA (18%)", "Tax (18%)")}</span>
                     <span className="text-foreground">
                       {Math.round(paymentData.plan.price * 0.18).toLocaleString()} CFA
                     </span>
                   </div>
-                  <div className="flex justify-between py-4 font-bold text-lg border-t-2 border-border mt-4">
+                  <div className="flex justify-between py-4 font-bold text-lg border-t-2 border-gray-200 dark:border-gray-700 mt-4">
                     <span className="text-foreground">{t("TOTAL", "TOTAL")}</span>
                     <span className="text-foreground">
                       {Math.round(paymentData.plan.price * 1.18).toLocaleString()} CFA
@@ -212,7 +212,7 @@ ${t("Support", "Support")}: support@tcf-tef.com
                   </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-border text-center text-muted-foreground">
+                <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 text-center text-muted-foreground">
                   <p className="text-sm">{t("Merci pour votre confiance!", "Thank you for your trust!")}</p>
                   <p className="text-sm">Support: support@tcf-tef.com</p>
                 </div>
@@ -224,7 +224,7 @@ ${t("Support", "Support")}: support@tcf-tef.com
           <div className="flex flex-col sm:flex-row gap-4">
             <Button
               onClick={generatePDF}
-              className="flex-1 bg-card hover:bg-accent text-foreground border border-border"
+              className="flex-1 bg-card hover:bg-accent text-foreground border border-gray-200 dark:border-gray-700"
             >
               <Download className="w-4 h-4 mr-2" />
               {t("Télécharger la facture", "Download Invoice")}

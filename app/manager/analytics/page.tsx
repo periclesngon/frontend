@@ -63,7 +63,7 @@ export default function Analytics() {
           </p>
         </div>
         <div className="flex space-x-3">
-          <Button variant="outline" className="border-border text-muted-foreground bg-background">
+          <Button variant="outline" className="border-gray-200 dark:border-gray-700 text-muted-foreground bg-background">
             <Filter className="w-4 h-4 mr-2" />
             {t("Filtres", "Filters")}
           </Button>
@@ -85,7 +85,7 @@ export default function Analytics() {
             className={
               timeRange === range
                 ? "bg-primary hover:bg-primary/90"
-                : "border-border text-muted-foreground bg-background"
+                : "border-gray-200 dark:border-gray-700 text-muted-foreground bg-background"
             }
           >
             {range === "7d" && t("7 jours", "7 days")}
@@ -98,7 +98,7 @@ export default function Analytics() {
 
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Étudiants totaux", "Total Students")}
@@ -114,7 +114,7 @@ export default function Analytics() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Revenus totaux", "Total Revenue")}
@@ -130,7 +130,7 @@ export default function Analytics() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Cours actifs", "Active Courses")}
@@ -146,7 +146,7 @@ export default function Analytics() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Note moyenne", "Average Rating")}
@@ -165,7 +165,7 @@ export default function Analytics() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Performance mensuelle", "Monthly Performance")}</CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -195,7 +195,7 @@ export default function Analytics() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Distribution par niveau", "Level Distribution")}</CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -233,7 +233,7 @@ export default function Analytics() {
       </div>
 
       {/* Top Courses */}
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardHeader>
           <CardTitle className="text-foreground">{t("Cours les plus performants", "Top Performing Courses")}</CardTitle>
           <CardDescription className="text-muted-foreground">

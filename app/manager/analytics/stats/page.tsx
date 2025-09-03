@@ -73,10 +73,10 @@ export default function ManagerStatsPage() {
           </div>
           <div className="flex items-center space-x-3">
             <Select value={timeRange} onValueChange={setTimeRange}>
-              <SelectTrigger className="w-32 bg-input border-border text-foreground">
+              <SelectTrigger className="w-32 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-card border-border">
+              <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                 <SelectItem value="7d" className="text-foreground">
                   7 jours
                 </SelectItem>
@@ -100,7 +100,7 @@ export default function ManagerStatsPage() {
 
         {/* Overview Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center">
@@ -115,7 +115,7 @@ export default function ManagerStatsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center">
@@ -130,7 +130,7 @@ export default function ManagerStatsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center">
@@ -145,7 +145,7 @@ export default function ManagerStatsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-yellow-500/10 rounded-lg flex items-center justify-center">
@@ -160,7 +160,7 @@ export default function ManagerStatsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center">
@@ -174,7 +174,7 @@ export default function ManagerStatsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center">
@@ -190,7 +190,7 @@ export default function ManagerStatsPage() {
         </div>
 
         {/* Top Content */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Contenu le plus performant", "Top Performing Content")}</CardTitle>
           </CardHeader>

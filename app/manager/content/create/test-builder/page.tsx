@@ -296,7 +296,7 @@ export default function TestBuilderPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Test Settings */}
           <div className="lg:col-span-1 space-y-6">
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="flex items-center text-foreground">
                   <Settings className="w-5 h-5 mr-2" />
@@ -344,7 +344,7 @@ export default function TestBuilderPage() {
                             })
                           }
                           className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-                            active ? "bg-primary text-primary-foreground border-primary" : "bg-secondary border-border"
+                            active ? "bg-primary text-primary-foreground border-primary" : "bg-secondary border-gray-200 dark:border-gray-700"
                           }`}
                         >
                           {level}
@@ -466,7 +466,7 @@ export default function TestBuilderPage() {
             </Card>
 
             {/* Question Types */}
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="flex items-center text-foreground">
                   <Plus className="w-5 h-5 mr-2" />
@@ -483,8 +483,8 @@ export default function TestBuilderPage() {
                       className={cn(
                         "w-full justify-start text-left h-auto p-3",
                         type.available
-                          ? "border-border bg-muted/50 hover:bg-muted text-foreground"
-                          : "border-border bg-muted/20 text-muted-foreground cursor-not-allowed",
+                          ? "border-gray-200 dark:border-gray-700 bg-muted/50 hover:bg-muted text-foreground"
+                          : "border-gray-200 dark:border-gray-700 bg-muted/20 text-muted-foreground cursor-not-allowed",
                       )}
                       onClick={() => type.available && addQuestion(type.type)}
                       disabled={!type.available}
@@ -508,12 +508,12 @@ export default function TestBuilderPage() {
             </Card>
 
             {/* Actions */}
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardContent className="p-4 space-y-3">
                 <Button
                   onClick={previewTest}
                   variant="outline"
-                  className="w-full border-border bg-transparent text-foreground hover:bg-muted"
+                  className="w-full border-gray-200 dark:border-gray-700 bg-transparent text-foreground hover:bg-muted"
                   disabled={questions.length === 0}
                 >
                   <Eye className="w-4 h-4 mr-2" />
@@ -534,7 +534,7 @@ export default function TestBuilderPage() {
           {/* Questions List */}
           <div className="lg:col-span-3 space-y-6">
             {questions.length === 0 ? (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardContent className="p-12 text-center">
                   <FileText className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
                   <h3 className="text-xl font-semibold mb-2 text-foreground">
@@ -563,7 +563,7 @@ export default function TestBuilderPage() {
             ) : (
               <div className="space-y-4">
                 {questions.map((question, index) => (
-                  <Card key={question.id} className="bg-card border-border">
+                  <Card key={question.id} className="bg-card border-gray-200 dark:border-gray-700">
                     <CardHeader>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-3">

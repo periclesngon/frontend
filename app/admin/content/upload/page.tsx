@@ -271,13 +271,13 @@ export default function AdminBulkUploadPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             {/* Upload Area */}
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardContent className="p-6">
                 <div
                   className={cn(
                     "border-2 border-dashed rounded-lg text-center transition-colors relative overflow-hidden",
                     "p-24", // Version 48 design with larger padding
-                    isDragging ? "border-blue-500 bg-blue-500/5" : "border-border hover:border-muted-foreground",
+                    isDragging ? "border-blue-500 bg-blue-500/5" : "border-gray-200 dark:border-gray-700 hover:border-muted-foreground",
                   )}
                   onDrop={handleDrop}
                   onDragOver={handleDragOver}
@@ -323,7 +323,7 @@ export default function AdminBulkUploadPage() {
             </Card>
 
             {uploadedFiles.length > 0 && (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-foreground flex items-center">
@@ -334,7 +334,7 @@ export default function AdminBulkUploadPage() {
                       <Checkbox
                         checked={selectedFiles.length === uploadedFiles.length && uploadedFiles.length > 0}
                         onCheckedChange={handleSelectAll}
-                        className="border-border"
+                        className="border-gray-200 dark:border-gray-700"
                       />
                       <span className="text-sm text-foreground">{t("Tout sélectionner", "Select All")}</span>
                       {selectedFiles.length > 0 && (
@@ -354,14 +354,14 @@ export default function AdminBulkUploadPage() {
                         "flex items-center justify-between p-3 rounded-lg border transition-colors",
                         selectedFiles.includes(file.id)
                           ? "bg-blue-500/10 border-blue-500/30"
-                          : "bg-muted border-border hover:border-muted-foreground",
+                          : "bg-muted border-gray-200 dark:border-gray-700 hover:border-muted-foreground",
                       )}
                     >
                       <div className="flex items-center space-x-3">
                         <Checkbox
                           checked={selectedFiles.includes(file.id)}
                           onCheckedChange={(checked) => handleFileSelect(file.id, checked as boolean)}
-                          className="border-border"
+                          className="border-gray-200 dark:border-gray-700"
                         />
                         <div className="flex items-center space-x-3">
                           <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center">
@@ -383,7 +383,7 @@ export default function AdminBulkUploadPage() {
                                 <Input
                                   value={editingName}
                                   onChange={(e) => setEditingName(e.target.value)}
-                                  className="bg-input border-border text-foreground text-sm w-48"
+                                  className="bg-input border-gray-200 dark:border-gray-700 text-foreground text-sm w-48"
                                   onKeyDown={(e) => {
                                     if (e.key === "Enter") handleSaveFileName(file.id)
                                     if (e.key === "Escape") handleCancelEdit()
@@ -447,7 +447,7 @@ export default function AdminBulkUploadPage() {
           {/* Settings Panel */}
           <div className="space-y-6">
             {/* Paramètres en lot */}
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground flex items-center">
                   <Settings className="w-5 h-5 mr-2" />
@@ -464,7 +464,7 @@ export default function AdminBulkUploadPage() {
                     value={bulkSettings.title}
                     onChange={(e) => setBulkSettings((prev) => ({ ...prev, title: e.target.value }))}
                     placeholder={t("Titre pour tous les fichiers sélectionnés", "Title for all selected files")}
-                    className="bg-input border-border text-foreground"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   />
                 </div>
 
@@ -474,10 +474,10 @@ export default function AdminBulkUploadPage() {
                     value={bulkSettings.level}
                     onValueChange={(value) => setBulkSettings((prev) => ({ ...prev, level: value }))}
                   >
-                    <SelectTrigger className="bg-input border-border text-foreground">
+                    <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                       <SelectValue placeholder={t("Sélectionner un niveau", "Select a level")} />
                     </SelectTrigger>
-                    <SelectContent className="bg-card border-border">
+                    <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                       {adminLevelRestrictions.map((level) => (
                         <SelectItem key={level} value={level} className="text-foreground hover:bg-muted">
                           {level}
@@ -493,10 +493,10 @@ export default function AdminBulkUploadPage() {
                     value={bulkSettings.subscription}
                     onValueChange={(value) => setBulkSettings((prev) => ({ ...prev, subscription: value }))}
                   >
-                    <SelectTrigger className="bg-input border-border text-foreground">
+                    <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                       <SelectValue placeholder={t("Sélectionner un abonnement", "Select a subscription")} />
                     </SelectTrigger>
-                    <SelectContent className="bg-card border-border">
+                    <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                       {adminSubscriptionRestrictions.map((sub) => (
                         <SelectItem key={sub} value={sub} className="text-foreground hover:bg-muted">
                           {sub}
@@ -512,10 +512,10 @@ export default function AdminBulkUploadPage() {
                     value={bulkSettings.category}
                     onValueChange={(value) => setBulkSettings((prev) => ({ ...prev, category: value }))}
                   >
-                    <SelectTrigger className="bg-input border-border text-foreground">
+                    <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                       <SelectValue placeholder={t("Sélectionner une catégorie", "Select a category")} />
                     </SelectTrigger>
-                    <SelectContent className="bg-card border-border">
+                    <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                       <SelectItem value="Général" className="text-foreground hover:bg-muted">
                         {t("Général", "General")}
                       </SelectItem>
@@ -538,7 +538,7 @@ export default function AdminBulkUploadPage() {
             </Card>
 
             {/* Summary */}
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Résumé", "Summary")}</CardTitle>
               </CardHeader>

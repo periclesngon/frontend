@@ -141,7 +141,7 @@ export default function SubscriptionAccess({
         <div className="relative">
           <div className="absolute inset-0 bg-background/60 backdrop-blur-[1px] z-10 rounded-lg" />
           <div className="absolute inset-0 flex items-center justify-center z-20">
-            <div className="flex items-center gap-2 text-foreground text-sm bg-card/90 border border-border px-3 py-2 rounded-full shadow-lg">
+            <div className="flex items-center gap-2 text-foreground text-sm bg-card/90 border border-gray-200 dark:border-gray-700 px-3 py-2 rounded-full shadow-lg">
               <Lock className="h-4 w-4" />
               <span>{t("Contenu verrouillé", "Locked content")}</span>
             </div>

@@ -36,7 +36,7 @@ export default function CertificationWizardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             {step === 1 && (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center gap-2">
                     <Upload className="w-5 h-5" /> {t("Uploader vos fichiers", "Upload your files")}
@@ -56,7 +56,7 @@ export default function CertificationWizardPage() {
             )}
 
             {step === 2 && (
-              <Card className="bg-card border-border">
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-foreground flex items-center gap-2">
                     <Settings className="w-5 h-5" /> {t("Construction & Paramétrage", "Build & Setup")}
@@ -67,7 +67,7 @@ export default function CertificationWizardPage() {
                     {t("Editeur de sections (Lecture, Écoute, Grammaire/Vocabulaire, Écriture, Expression orale), minuteries, items, barème.", "Sections editor (Reading, Listening, Grammar/Vocab, Writing, Speaking), timers, items, rubric.")}
                   </div>
                   <div className="flex justify-end gap-2">
-                    <Button variant="outline" className="border-border">{t("Aperçu", "Preview")}</Button>
+                    <Button variant="outline" className="border-gray-200 dark:border-gray-700">{t("Aperçu", "Preview")}</Button>
                     <Button className="bg-green-600 hover:bg-green-700 text-white">{t("Publier", "Publish")}</Button>
                   </div>
                 </CardContent>
@@ -76,7 +76,7 @@ export default function CertificationWizardPage() {
           </div>
 
           <div className="space-y-6">
-            <Card className="bg-card border-border">
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <Hammer className="w-4 h-4" />

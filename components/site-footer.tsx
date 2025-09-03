@@ -32,7 +32,7 @@ export default function SiteFooter() {
   const themeDisplay = getThemeDisplay()
 
   return (
-    <footer className="border-t bg-muted/30">
+    <footer className="border-t border-gray-200/50 dark:border-gray-800/30 bg-muted/30">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm">
         <div>
           <div className="mb-3 font-medium text-foreground">{t("footer.product")}</div>
@@ -97,12 +97,13 @@ export default function SiteFooter() {
         <div>
           <div className="mb-3 font-medium text-foreground">Controls</div>
           <div className="flex flex-col gap-2">
-            <div className="flex items-center border rounded-full overflow-hidden bg-background">
+            <div className="flex items-center border border-[#2ECC71] rounded-full overflow-hidden bg-background">
               <button
                 onClick={() => setLang("fr")}
                 className={`px-3 py-2 text-xs transition-colors flex-1 flex items-center justify-center gap-1 ${
-                  lang === "fr" ? "bg-primary text-primary-foreground" : "hover:bg-accent text-foreground"
+                  lang === "fr" ? "bg-[#2ECC71] text-black dark:text-white font-medium" : "hover:bg-[#2ECC71]/10 text-black dark:text-white"
                 }`}
+                style={{ color: 'var(--foreground)' }}
               >
                 <Globe className="h-3 w-3" />
                 FR
@@ -110,8 +111,9 @@ export default function SiteFooter() {
               <button
                 onClick={() => setLang("en")}
                 className={`px-3 py-2 text-xs transition-colors flex-1 flex items-center justify-center gap-1 ${
-                  lang === "en" ? "bg-primary text-primary-foreground" : "hover:bg-accent text-foreground"
+                  lang === "en" ? "bg-[#2ECC71] text-black dark:text-white font-medium" : "hover:bg-[#2ECC71]/10 text-black dark:text-white"
                 }`}
+                style={{ color: 'var(--foreground)' }}
               >
                 <Globe className="h-3 w-3" />
                 EN
@@ -120,7 +122,7 @@ export default function SiteFooter() {
             {mounted && (
               <button
                 onClick={cycleTheme}
-                className="w-full rounded-lg border px-4 py-2.5 text-left hover:bg-accent transition-all duration-200 bg-background text-foreground font-medium flex items-center gap-2"
+                className="w-full rounded-lg border border-gray-200/50 dark:border-gray-800/30 px-4 py-2.5 text-left hover:bg-accent transition-all duration-200 bg-background text-foreground font-medium flex items-center gap-2 focus:outline-none focus:ring-1 focus:ring-[#2ECC71]/20 dark:focus:ring-[#2ECC71]/30"
               >
                 {themeDisplay.icon} {themeDisplay.label}
               </button>

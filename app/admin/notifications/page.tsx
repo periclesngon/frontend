@@ -196,7 +196,7 @@ export default function AdminNotificationsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
@@ -210,7 +210,7 @@ export default function AdminNotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center">
@@ -224,7 +224,7 @@ export default function AdminNotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
@@ -238,7 +238,7 @@ export default function AdminNotificationsPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-4">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
@@ -255,7 +255,7 @@ export default function AdminNotificationsPage() {
 
       {/* Create Notification Form */}
       {showCreateForm && (
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground flex items-center">
               <Plus className="w-5 h-5 mr-2" />
@@ -269,7 +269,7 @@ export default function AdminNotificationsPage() {
                 <Input
                   value={newNotification.title}
                   onChange={(e) => setNewNotification({ ...newNotification, title: e.target.value })}
-                  className="bg-input border-border text-foreground"
+                  className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   placeholder={t("Titre de la notification", "Notification title")}
                 />
               </div>
@@ -279,10 +279,10 @@ export default function AdminNotificationsPage() {
                   value={newNotification.type}
                   onValueChange={(value: any) => setNewNotification({ ...newNotification, type: value })}
                 >
-                  <SelectTrigger className="bg-input border-border text-foreground">
+                  <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="info" className="text-foreground">
                       {t("Information", "Information")}
                     </SelectItem>
@@ -305,7 +305,7 @@ export default function AdminNotificationsPage() {
               <Textarea
                 value={newNotification.message}
                 onChange={(e) => setNewNotification({ ...newNotification, message: e.target.value })}
-                className="bg-input border-border text-foreground"
+                className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                 placeholder={t("Contenu de la notification", "Notification content")}
                 rows={3}
               />
@@ -318,10 +318,10 @@ export default function AdminNotificationsPage() {
                   value={newNotification.priority}
                   onValueChange={(value: any) => setNewNotification({ ...newNotification, priority: value })}
                 >
-                  <SelectTrigger className="bg-input border-border text-foreground">
+                  <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="low" className="text-foreground">
                       {t("Faible", "Low")}
                     </SelectItem>
@@ -340,10 +340,10 @@ export default function AdminNotificationsPage() {
                   value={newNotification.target}
                   onValueChange={(value: any) => setNewNotification({ ...newNotification, target: value })}
                 >
-                  <SelectTrigger className="bg-input border-border text-foreground">
+                  <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="all" className="text-foreground">
                       {t("Tous les utilisateurs", "All Users")}
                     </SelectItem>
@@ -364,13 +364,13 @@ export default function AdminNotificationsPage() {
                   type="datetime-local"
                   value={newNotification.scheduledFor}
                   onChange={(e) => setNewNotification({ ...newNotification, scheduledFor: e.target.value })}
-                  className="bg-input border-border text-foreground"
+                  className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                 />
               </div>
             </div>
 
             <div className="flex items-center justify-end space-x-3 pt-4">
-              <Button variant="outline" onClick={() => setShowCreateForm(false)} className="border-border bg-transparent">
+              <Button variant="outline" onClick={() => setShowCreateForm(false)} className="border-gray-200 dark:border-gray-700 bg-transparent">
                 {t("Annuler", "Cancel")}
               </Button>
               <Button onClick={handleCreateNotification} className="bg-blue-600 hover:bg-blue-700 text-white">
@@ -388,10 +388,10 @@ export default function AdminNotificationsPage() {
           <span className="text-sm text-muted-foreground">{t("Filtrer par:", "Filter by:")}</span>
         </div>
         <Select value={filter} onValueChange={setFilter}>
-          <SelectTrigger className="w-48 bg-input border-border text-foreground">
+          <SelectTrigger className="w-48 bg-input border-gray-200 dark:border-gray-700 text-foreground">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="bg-card border-border">
+          <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
             <SelectItem value="all" className="text-foreground">
               {t("Toutes", "All")}
             </SelectItem>
@@ -411,7 +411,7 @@ export default function AdminNotificationsPage() {
       {/* Notifications List */}
       <div className="space-y-4">
         {filteredNotifications.map((notification) => (
-          <Card key={notification.id} className="bg-card border-border">
+          <Card key={notification.id} className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-start justify-between">
                 <div className="flex items-start space-x-4 flex-1">
@@ -485,7 +485,7 @@ export default function AdminNotificationsPage() {
       </div>
 
       {filteredNotifications.length === 0 && (
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-12 text-center">
             <Bell className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-foreground font-medium mb-2">{t("Aucune notification", "No notifications")}</h3>

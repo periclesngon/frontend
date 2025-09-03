@@ -113,7 +113,7 @@ function BulkMessagingPageInner() {
         </div>
 
         {/* Sender card */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Informations de l'expéditeur", "Sender Information")}</CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -134,7 +134,7 @@ function BulkMessagingPageInner() {
         </Card>
 
         {/* Filters */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Destinataires", "Recipients")}</CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -155,7 +155,7 @@ function BulkMessagingPageInner() {
                     className={`p-2 rounded-md border text-sm font-medium transition-colors ${
                       selectedLevels.includes(lvl)
                         ? "bg-blue-600 border-blue-500 text-white"
-                        : "bg-input border-border text-foreground hover:bg-muted"
+                        : "bg-input border-gray-200 dark:border-gray-700 text-foreground hover:bg-muted"
                     }`}
                   >
                     {lvl}
@@ -175,7 +175,7 @@ function BulkMessagingPageInner() {
                     className={`p-2 rounded-md border text-sm font-medium transition-colors ${
                       selectedSubscriptions.includes(sub)
                         ? "bg-green-600 border-green-500 text-white"
-                        : "bg-input border-border text-foreground hover:bg-muted"
+                        : "bg-input border-gray-200 dark:border-gray-700 text-foreground hover:bg-muted"
                     }`}
                   >
                     {sub}
@@ -202,7 +202,7 @@ function BulkMessagingPageInner() {
         </Card>
 
         {/* Composer */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">{t("Composer", "Compose")}</CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -214,14 +214,14 @@ function BulkMessagingPageInner() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder={t("Titre du message", "Message title")}
-              className="bg-input border-border text-foreground"
+              className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
             />
             <Textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t("Votre message...", "Your message...")}
               rows={6}
-              className="bg-input border-border text-foreground"
+              className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
             />
 
             <label className="flex items-center space-x-2 text-sm text-foreground">

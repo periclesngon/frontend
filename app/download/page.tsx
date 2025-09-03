@@ -246,7 +246,7 @@ export default function DownloadPage() {
             const hasAccess = canDownload(item.requiredTier)
 
             return (
-              <Card key={item.id} className="bg-card border-border overflow-hidden">
+              <Card key={item.id} className="bg-card border-gray-200 dark:border-gray-700 overflow-hidden">
                 <div className="relative">
                   <img src={item.image || "/placeholder.svg"} alt={item.title} className="w-full h-48 object-cover" />
                   <div className="absolute top-2 left-2">

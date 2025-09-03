@@ -80,13 +80,13 @@ export default function ManagerLoginPage() {
         {/* Theme Toggle */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" className="bg-card/80 backdrop-blur-sm border-border">
+            <Button variant="outline" size="sm" className="bg-card/80 backdrop-blur-sm border-gray-200 dark:border-gray-700">
               <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
               <span className="sr-only">Toggle theme</span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="bg-card border-border">
+          <DropdownMenuContent align="end" className="bg-card border-gray-200 dark:border-gray-700">
             <DropdownMenuItem onClick={() => setTheme("light")} className="text-foreground hover:bg-muted">
               {t("theme.light", "Light")}
             </DropdownMenuItem>
@@ -99,12 +99,12 @@ export default function ManagerLoginPage() {
         {/* Language Selector */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" className="bg-card/80 backdrop-blur-sm border-border">
+            <Button variant="outline" size="sm" className="bg-card/80 backdrop-blur-sm border-gray-200 dark:border-gray-700">
               <Globe className="w-4 h-4 mr-2" />
               <span className="text-xs font-medium">{(language || "fr").toUpperCase()}</span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="bg-card border-border">
+          <DropdownMenuContent align="end" className="bg-card border-gray-200 dark:border-gray-700">
             <DropdownMenuItem onClick={() => setLanguage("fr")} className="text-foreground hover:bg-muted">
               Français
             </DropdownMenuItem>
@@ -117,7 +117,7 @@ export default function ManagerLoginPage() {
 
       <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))] opacity-20" />
 
-      <Card className="w-full max-w-md bg-card/80 border-border backdrop-blur-sm relative z-10 shadow-lg">
+      <Card className="w-full max-w-md bg-card/80 border-gray-200 dark:border-gray-700 backdrop-blur-sm relative z-10 shadow-lg">
         <CardHeader className="text-center space-y-4">
           <div className="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
             <Shield className="w-8 h-8 text-white" />
@@ -145,7 +145,7 @@ export default function ManagerLoginPage() {
                 className={`p-4 rounded-lg border-2 transition-all duration-200 ${
                   selectedRole === "junior"
                     ? "border-green-500 bg-green-500/10"
-                    : "border-border bg-muted/50 hover:border-muted-foreground/50"
+                    : "border-gray-200 dark:border-gray-700 bg-muted/50 hover:border-muted-foreground/50"
                 }`}
               >
                 <User
@@ -163,7 +163,7 @@ export default function ManagerLoginPage() {
                 className={`p-4 rounded-lg border-2 transition-all duration-200 ${
                   selectedRole === "senior"
                     ? "border-purple-500 bg-purple-500/10"
-                    : "border-border bg-muted/50 hover:border-muted-foreground/50"
+                    : "border-gray-200 dark:border-gray-700 bg-muted/50 hover:border-muted-foreground/50"
                 }`}
               >
                 <Shield
@@ -194,7 +194,7 @@ export default function ManagerLoginPage() {
                   }
                 }}
                 placeholder={t("manager.login.usernamePlaceholder", "Entrez votre nom d'utilisateur")}
-                className={`bg-input border-border text-foreground placeholder:text-muted-foreground focus:border-ring ${
+                className={`bg-input border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground focus:border-ring ${
                   fieldErrors.username ? "border-destructive focus:border-destructive" : ""
                 }`}
               />
@@ -222,7 +222,7 @@ export default function ManagerLoginPage() {
                     }
                   }}
                   placeholder={t("manager.login.passwordPlaceholder", "Entrez votre mot de passe")}
-                  className={`bg-input border-border text-foreground placeholder:text-muted-foreground focus:border-ring pr-10 ${
+                  className={`bg-input border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground focus:border-ring pr-10 ${
                     fieldErrors.password ? "border-destructive focus:border-destructive" : ""
                   }`}
                 />

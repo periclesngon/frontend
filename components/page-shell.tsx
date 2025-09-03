@@ -7,7 +7,8 @@ import PromoRibbon from "@/components/promo-ribbon"
 
 // Dynamic import for footer (not critical for initial page load)
 const SiteFooter = dynamic(() => import("@/components/site-footer"), {
-  ssr: true,
+  ssr: false,
+  loading: () => <div className="h-32" />,
 })
 
 const PageShell = React.memo(function PageShell({ children }: { children: React.ReactNode }) {

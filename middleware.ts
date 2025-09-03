@@ -3,18 +3,26 @@ import { NextResponse, NextRequest } from "next/server"
 export function middleware(req: NextRequest) {
   const url = req.nextUrl
 
+  // Redirect root path to welcome page
   if (url.pathname === "/") {
-    // Public landing is /welcome
     url.pathname = "/welcome"
     return NextResponse.redirect(url)
   }
 
-  // Protect /home for authenticated users only (demo via localStorage is client-side; here we allow access to render shell)
-  // We can't read localStorage here, so we rely on client redirect if needed. Keep /home public at edge but hide content client-side if not logged in.
+  // Allow all other routes to pass through
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: ["/", "/home"],
+  matcher: [
+    /*
+     * Match all request paths except for the ones starting with:
+     * - api (API routes)
+     * - _next/static (static files)
+     * - _next/image (image optimization files)
+     * - favicon.ico (favicon file)
+     */
+    "/((?!api|_next/static|_next/image|favicon.ico).*)",
+  ],
 }
 

@@ -138,7 +138,7 @@ export default function SmartDashboard() {
                 <div className="p-2 bg-orange-500/10 rounded-lg">
                   <Target className="h-6 w-6 text-orange-500" />
                 </div>
-                <Badge variant="outline" className="text-xs border-orange-500/20 text-orange-600">
+                <Badge variant="outline" className="text-xs border-orange-200 dark:border-orange-800 text-orange-600 dark:text-orange-400">
                   {lang === "fr" ? "Actif" : "Active"}
                 </Badge>
               </div>
@@ -184,7 +184,7 @@ export default function SmartDashboard() {
                 <div className="p-2 bg-purple-500/10 rounded-lg">
                   <Clock className="h-6 w-6 text-purple-500" />
                 </div>
-                <Badge variant="outline" className="text-xs border-purple-500/20 text-purple-600">
+                <Badge variant="outline" className="text-xs border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400">
                   {lang === "fr" ? "Cette semaine" : "This week"}
                 </Badge>
               </div>
@@ -242,7 +242,7 @@ export default function SmartDashboard() {
                   {mockAnalytics.weakAreas.map((area, index) => (
                     <div key={index} className="flex items-center justify-between p-2 bg-orange-500/5 rounded-lg">
                       <span className="text-sm">{area}</span>
-                      <Badge variant="outline" className="text-xs border-orange-500/20 text-orange-500">
+                      <Badge variant="outline" className="text-xs border-orange-200 dark:border-orange-800 text-orange-500 dark:text-orange-400">
                         {lang === "fr" ? "Focus" : "Focus"}
                       </Badge>
                     </div>
@@ -310,7 +310,7 @@ export default function SmartDashboard() {
             <CardContent>
               <div className="grid gap-4">
                 {mockAnalytics.nextRecommendations.map((rec, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 bg-background rounded-lg border border-border">
+                  <div key={index} className="flex items-center justify-between p-4 bg-background rounded-lg border border-gray-200 dark:border-gray-700">
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-[#2ECC71]/10 rounded-lg">
                         {rec.type === 'test' ? <Zap className="h-4 w-4 text-[#2ECC71]" /> :
@@ -336,7 +336,7 @@ export default function SmartDashboard() {
                 ))}
               </div>
 
-              <div className="mt-6 p-4 bg-blue-500/5 border border-blue-500/20 rounded-lg">
+              <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg">
                 <div className="flex items-start gap-2">
                   <Star className="h-4 w-4 text-blue-500 mt-0.5" />
                   <div>

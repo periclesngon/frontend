@@ -196,7 +196,7 @@ export default function ChameleonFeed() {
         <a
           id="notifications"
           href="#notifications"
-          className="inline-flex items-center gap-3 rounded-full border border-border px-4 py-2 text-sm hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007BFF] transition-all duration-200 shadow-sm hover:shadow-md"
+          className="inline-flex items-center gap-3 rounded-full border border-gray-200 dark:border-gray-700 px-4 py-2 text-sm hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007BFF] transition-all duration-200 shadow-sm hover:shadow-md"
         >
           <span className="h-2.5 w-2.5 rounded-full bg-[#007BFF] animate-pulse" aria-hidden="true" />
           <span className="font-medium">3 {t("notif.pill")}</span>
@@ -216,14 +216,14 @@ export default function ChameleonFeed() {
           shown.map((p, idx) => (
             <article
               key={p.id}
-              className="rounded-2xl border border-border bg-card shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group hover:-translate-y-1"
+              className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-card shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group hover:-translate-y-1"
               style={{ animation: `fadeUp 220ms ease-out ${idx * 60}ms both` as any }}
               aria-labelledby={`post-${p.id}-title`}
             >
               <div className="p-6">
                 <header className="flex items-start gap-4 mb-5">
                   <div className="relative">
-                    <div className="h-14 w-14 rounded-full overflow-hidden border-2 border-border shadow-sm group-hover:shadow-md transition-shadow duration-200">
+                    <div className="h-14 w-14 rounded-full overflow-hidden border-2 border-gray-200 dark:border-gray-700 shadow-sm group-hover:shadow-md transition-shadow duration-200">
                       <Image
                         src={p.avatar || "/placeholder.svg?height=56&width=56&query=profile"}
                         alt={`${p.author} profile`}
@@ -280,7 +280,7 @@ export default function ChameleonFeed() {
                   </div>
 
                   {p.media && (
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border shadow-md hover:shadow-lg transition-all duration-300">
+                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-lg transition-all duration-300">
                       <Image
                         src={p.media || "/placeholder.svg"}
                         alt={lang === "fr" ? "Aperçu du média" : "Media preview"}
@@ -290,7 +290,7 @@ export default function ChameleonFeed() {
                       {!p.public && !subscribed && (
                         <div className="absolute inset-0 bg-background/80 backdrop-blur-sm grid place-items-center text-foreground">
                           <div className="flex flex-col items-center gap-4 text-center p-6">
-                            <div className="p-4 rounded-full bg-muted border border-border">
+                            <div className="p-4 rounded-full bg-muted border border-gray-200 dark:border-gray-700">
                               <Lock className="h-8 w-8" />
                             </div>
                             <div className="space-y-2">
@@ -307,7 +307,7 @@ export default function ChameleonFeed() {
                 </div>
               </div>
 
-              <div className="px-6 py-4 border-t border-border bg-muted/30">
+              <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-muted/30">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1">
                     <LikeButton
@@ -331,10 +331,10 @@ export default function ChameleonFeed() {
                 </div>
 
                 {expanded[p.id] && (
-                  <div className="mt-5 rounded-xl border border-border p-4 bg-card shadow-lg">
+                  <div className="mt-5 rounded-xl border border-gray-200 dark:border-gray-700 p-4 bg-card shadow-lg">
                     <Textarea
                       placeholder={t("feed.writeComment")}
-                      className="min-h-[100px] resize-none border-border focus:border-[#007BFF] focus:ring-2 focus:ring-[#007BFF]/20 transition-all duration-200"
+                      className="min-h-[100px] resize-none border-gray-200 dark:border-gray-700 focus:border-[#007BFF] focus:ring-2 focus:ring-[#007BFF]/20 transition-all duration-200"
                     />
                     <div className="mt-4 flex justify-end">
                       <Button className="h-10 px-6 bg-gradient-to-r from-[#007BFF] to-[#0056CC] hover:from-[#0056CC] hover:to-[#004499] font-semibold shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105">
@@ -402,7 +402,7 @@ function LikeButton({
       className={`inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-95 shadow-sm hover:shadow-md transform hover:scale-105 ${
         pressed
           ? "bg-gradient-to-r from-[#E74C3C]/10 to-[#FF6B6B]/10 text-[#E74C3C] hover:from-[#E74C3C]/20 hover:to-[#FF6B6B]/20 border border-[#E74C3C]/20 shadow-lg"
-          : "hover:bg-muted text-muted-foreground border border-transparent hover:border-border"
+          : "hover:bg-muted text-muted-foreground border border-transparent hover:border-gray-200 dark:border-gray-700"
       } disabled:opacity-50`}
     >
       <Heart
@@ -435,7 +435,7 @@ function CommentButton({
       aria-expanded={expanded}
       disabled={disabled}
       onClick={onToggle}
-      className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-muted text-muted-foreground disabled:opacity-50 transition-all duration-200 shadow-sm hover:shadow-md border border-transparent hover:border-border transform hover:scale-105"
+      className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-muted text-muted-foreground disabled:opacity-50 transition-all duration-200 shadow-sm hover:shadow-md border border-transparent hover:border-gray-200 dark:border-gray-700 transform hover:scale-105"
     >
       <MessageSquare className="h-4 w-4" />
       <span>{count}</span>
@@ -450,13 +450,13 @@ function ShareButton({ label, count, title }: { label: string; count: number; ti
         <button
           type="button"
           aria-label={`${label}: ${title}`}
-          className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-muted text-muted-foreground transition-all duration-200 shadow-sm hover:shadow-md border border-transparent hover:border-border transform hover:scale-105"
+          className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-muted text-muted-foreground transition-all duration-200 shadow-sm hover:shadow-md border border-transparent hover:border-gray-200 dark:border-gray-700 transform hover:scale-105"
         >
           <Share2 className="h-4 w-4" />
           <span>{count}</span>
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-56 shadow-xl border-border">
+      <PopoverContent align="start" className="w-56 shadow-xl border-gray-200 dark:border-gray-700">
         <div className="text-sm space-y-1">
           <button className="w-full text-left py-3 px-4 hover:bg-muted rounded-lg transition-colors duration-200 font-medium">
             Copier le lien
@@ -475,7 +475,7 @@ function ShareButton({ label, count, title }: { label: string; count: number; ti
 
 function SkeletonCard() {
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 animate-pulse shadow-sm">
+    <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-card p-6 animate-pulse shadow-sm">
       <div className="flex items-center gap-4 mb-4">
         <div className="h-14 w-14 rounded-full bg-muted" />
         <div className="space-y-2">
@@ -494,7 +494,7 @@ function SkeletonCard() {
 
 function EmptyState() {
   return (
-    <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground border-border">
+    <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground border-gray-200 dark:border-gray-700">
       Rien à afficher pour le moment.
     </div>
   )

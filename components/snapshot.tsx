@@ -152,52 +152,52 @@ export default function Snapshot() {
         {/* Weekly Stats Overview */}
         <div className="lg:col-span-3 mb-6">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <Card className="bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950/20 dark:to-cyan-950/20 border-blue-200/50 hover:shadow-lg transition-all duration-300">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300">
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center mb-2">
-                  <Timer className="h-6 w-6 text-[#007BFF]" />
+                  <Timer className="h-6 w-6 text-blue-500 dark:text-blue-400" />
                 </div>
-                <div className="text-2xl font-bold text-[#007BFF]">{Math.floor(weeklyStats.studyTime / 60)}h {weeklyStats.studyTime % 60}m</div>
+                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{Math.floor(weeklyStats.studyTime / 60)}h {weeklyStats.studyTime % 60}m</div>
                 <div className="text-xs text-muted-foreground">{lang === "fr" ? "Temps d'étude" : "Study time"}</div>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 border-green-200/50 hover:shadow-lg transition-all duration-300">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300">
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center mb-2">
-                  <CheckCircle className="h-6 w-6 text-[#2ECC71]" />
+                  <CheckCircle className="h-6 w-6 text-green-500 dark:text-green-400" />
                 </div>
-                <div className="text-2xl font-bold text-[#2ECC71]">{weeklyStats.testsCompleted}</div>
+                <div className="text-2xl font-bold text-green-600 dark:text-green-400">{weeklyStats.testsCompleted}</div>
                 <div className="text-xs text-muted-foreground">{lang === "fr" ? "Tests complétés" : "Tests completed"}</div>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-950/20 dark:to-violet-950/20 border-purple-200/50 hover:shadow-lg transition-all duration-300">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300">
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center mb-2">
-                  <BarChart3 className="h-6 w-6 text-[#8E44AD]" />
+                  <BarChart3 className="h-6 w-6 text-purple-500 dark:text-purple-400" />
                 </div>
-                <div className="text-2xl font-bold text-[#8E44AD]">{weeklyStats.averageScore}%</div>
+                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">{weeklyStats.averageScore}%</div>
                 <div className="text-xs text-muted-foreground">{lang === "fr" ? "Score moyen" : "Average score"}</div>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-950/20 dark:to-yellow-950/20 border-orange-200/50 hover:shadow-lg transition-all duration-300">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300">
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center mb-2">
-                  <Flame className="h-6 w-6 text-[#F39C12]" />
+                  <Flame className="h-6 w-6 text-orange-500 dark:text-orange-400" />
               </div>
-                <div className="text-2xl font-bold text-[#F39C12]">{weeklyStats.streak}</div>
+                <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">{weeklyStats.streak}</div>
                 <div className="text-xs text-muted-foreground">{lang === "fr" ? "Jours de suite" : "Day streak"}</div>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-pink-50 to-rose-50 dark:from-pink-950/20 dark:to-rose-950/20 border-pink-200/50 hover:shadow-lg transition-all duration-300">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300">
               <CardContent className="p-4 text-center">
                 <div className="flex items-center justify-center mb-2">
-                  <Star className="h-6 w-6 text-[#E74C3C]" />
+                  <Star className="h-6 w-6 text-pink-500 dark:text-pink-400" />
             </div>
-                <div className="text-2xl font-bold text-[#E74C3C]">{weeklyStats.xpEarned}</div>
+                <div className="text-2xl font-bold text-pink-600 dark:text-pink-400">{weeklyStats.xpEarned}</div>
                 <div className="text-xs text-muted-foreground">{lang === "fr" ? "XP gagnés" : "XP earned"}</div>
               </CardContent>
             </Card>
@@ -226,7 +226,7 @@ export default function Snapshot() {
                 return (
                   <div 
                     key={achievement.id} 
-                    className="group flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-muted/30 to-muted/10 hover:from-muted/50 hover:to-muted/30 transition-all duration-300 hover:scale-[1.02] border border-border/50"
+                    className="group flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-muted/30 to-muted/10 hover:from-muted/50 hover:to-muted/30 transition-all duration-300 hover:scale-[1.02] border border-gray-200/30 dark:border-gray-800/10"
                   >
                     <div 
                       className="p-3 rounded-xl shadow-sm"
@@ -253,7 +253,7 @@ export default function Snapshot() {
                 )
               })}
               
-              <div className="pt-4 border-t border-border">
+              <div className="pt-4 border-t border-gray-200/30 dark:border-gray-800/10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <TrendingUp className="h-4 w-4 text-[#2ECC71]" />
@@ -284,7 +284,7 @@ export default function Snapshot() {
               {upcomingEvents.map((event) => (
                 <div 
                   key={event.id} 
-                  className="p-4 rounded-xl border border-border/50 hover:shadow-md transition-all duration-300 hover:border-border"
+                  className="p-4 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:shadow-md transition-all duration-300 hover:border-gray-200 dark:border-gray-700"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-2">

@@ -205,10 +205,10 @@ export default function AIAssistant() {
         <div className="fixed inset-0 z-50 bg-background flex">
           {/* Sidebar */}
           <div
-            className={`${sidebarCollapsed ? "w-16" : "w-80"} bg-card border-r border-border flex flex-col transition-all duration-300`}
+            className={`${sidebarCollapsed ? "w-16" : "w-80"} bg-card border-r border-gray-200 dark:border-gray-700 flex flex-col transition-all duration-300`}
           >
             {/* Header */}
-            <div className="p-4 border-b border-border">
+            <div className="p-4 border-b border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between">
                 {!sidebarCollapsed && (
                   <div className="flex items-center gap-2">
@@ -250,7 +250,7 @@ export default function AIAssistant() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t("Rechercher...", "Search...")}
-                      className="pl-10 bg-input border-border"
+                      className="pl-10 bg-input border-gray-200 dark:border-gray-700"
                     />
                   </div>
                 </div>
@@ -302,7 +302,7 @@ export default function AIAssistant() {
                 </div>
 
                 {/* Bottom Controls */}
-                <div className="p-4 border-t border-border space-y-2">
+                <div className="p-4 border-t border-gray-200 dark:border-gray-700 space-y-2">
                   {/* Language Selector */}
                   <Button
                     variant="ghost"
@@ -329,7 +329,7 @@ export default function AIAssistant() {
           {/* Main Content */}
           <div className="flex-1 flex flex-col">
             {/* Header */}
-            <div className="p-4 border-b border-border flex items-center justify-between">
+            <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 {currentChat && (
                   <>
@@ -371,7 +371,7 @@ export default function AIAssistant() {
                           key={index}
                           variant="outline"
                           onClick={() => setInputValue(suggestion)}
-                          className="text-left justify-start h-auto p-4 border-border"
+                          className="text-left justify-start h-auto p-4 border-gray-200 dark:border-gray-700"
                         >
                           {suggestion}
                         </Button>
@@ -449,7 +449,7 @@ export default function AIAssistant() {
             </div>
 
             {/* Input Area */}
-            <div className="p-6 border-t border-border">
+            <div className="p-6 border-t border-gray-200 dark:border-gray-700">
               <div className="max-w-4xl mx-auto">
                 <div className="flex gap-3 items-end">
                   <div className="flex-1 relative">
@@ -458,7 +458,7 @@ export default function AIAssistant() {
                       onChange={(e) => setInputValue(e.target.value)}
                       onKeyPress={(e) => e.key === "Enter" && !e.shiftKey && handleSendMessage()}
                       placeholder={t("Posez votre question...", "Ask anything...")}
-                      className="bg-input border-border rounded-xl py-4 px-4 pr-20 text-base resize-none min-h-[56px]"
+                      className="bg-input border-gray-200 dark:border-gray-700 rounded-xl py-4 px-4 pr-20 text-base resize-none min-h-[56px]"
                     />
                     <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex gap-1">
                       <Button

@@ -27,9 +27,7 @@ const LiveSessions = dynamic(() => import("@/components/live-sessions"), {
   loading: () => <Skeleton className="h-40 w-full" />,
 })
 
-const ChameleonFeed = dynamic(() => import("@/components/chameleon-feed"), {
-  loading: () => <Skeleton className="h-96 w-full" />,
-})
+
 
 const Upsell = dynamic(() => import("@/components/upsell"), {
   loading: () => <Skeleton className="h-32 w-full" />,
@@ -46,23 +44,23 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variabl
 // Background images for the rotating effect
 const backgroundImages = [
   {
-    url: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1920&h=1080&fit=crop&q=80", // French classroom
+    url: "/images/home/bg1.jpg", // French classroom
     gradient: "from-blue-100/30 via-purple-50/20 to-pink-100/30"
   },
   {
-    url: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1920&h=1080&fit=crop&q=80", // French cafe
+    url: "/images/home/bg2.jpg", // French cafe
     gradient: "from-green-100/30 via-blue-50/20 to-cyan-100/30"
   },
   {
-    url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&h=1080&fit=crop&q=80", // French library
+    url: "/images/home/bg3.jpg", // French library
     gradient: "from-purple-100/30 via-pink-50/20 to-red-100/30"
   },
   {
-    url: "https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=1920&h=1080&fit=crop&q=80", // French landscape
+    url: "/images/home/bg4.jpg", // French landscape
     gradient: "from-yellow-100/30 via-orange-50/20 to-red-100/30"
   },
   {
-    url: "https://images.unsplash.com/photo-1549144511-f099e773c147?w=1920&h=1080&fit=crop&q=80", // French architecture
+    url: "/images/home/bg5.jpg", // French architecture
     gradient: "from-cyan-100/30 via-teal-50/20 to-green-100/30"
   }
 ]
@@ -140,7 +138,6 @@ export default function Page() {
               <CourseExplorer />
               <TestsPanel />
               <LiveSessions />
-              <ChameleonFeed />
               <Upsell />
             </div>
           </div>

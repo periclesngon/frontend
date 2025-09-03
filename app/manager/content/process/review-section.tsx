@@ -46,7 +46,7 @@ export default function ReviewSection() {
   }
 
   return (
-    <Card className="bg-card border-border">
+    <Card className="bg-card border-gray-200 dark:border-gray-700">
       <CardHeader>
         <CardTitle className="text-foreground">
           {t("Fichiers à traiter", "Files to process")} <Badge variant="outline">{contentType}</Badge>

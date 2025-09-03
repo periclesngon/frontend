@@ -243,7 +243,7 @@ export default function SubscriptionBilling() {
               {t("Nouveau plan", "New Plan")}
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-card border-border text-foreground max-w-4xl">
+          <DialogContent className="bg-card border-gray-200 dark:border-gray-700 text-foreground max-w-4xl">
             <DialogHeader>
               <DialogTitle>{t("Créer un nouveau plan d'abonnement", "Create New Subscription Plan")}</DialogTitle>
               <DialogDescription className="text-muted-foreground">
@@ -256,12 +256,12 @@ export default function SubscriptionBilling() {
                   <Label className="text-foreground">{t("Nom du plan", "Plan Name")}</Label>
                   <Input
                     placeholder={t("Ex: Premium Plus", "Ex: Premium Plus")}
-                    className="bg-input border-border text-foreground"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-foreground">{t("Prix (CFA)", "Price (CFA)")}</Label>
-                  <Input type="number" placeholder="9500" className="bg-input border-border text-foreground" />
+                  <Input type="number" placeholder="9500" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                 </div>
               </div>
 
@@ -269,7 +269,7 @@ export default function SubscriptionBilling() {
                 <Label className="text-foreground">{t("Description", "Description")}</Label>
                 <Textarea
                   placeholder={t("Décrivez les avantages de ce plan...", "Describe the benefits of this plan...")}
-                  className="bg-input border-border text-foreground"
+                  className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                 />
               </div>
 
@@ -277,10 +277,10 @@ export default function SubscriptionBilling() {
                 <div className="space-y-2">
                   <Label className="text-foreground">{t("Durée", "Duration")}</Label>
                   <Select>
-                    <SelectTrigger className="bg-input border-border text-foreground">
+                    <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                       <SelectValue placeholder={t("Sélectionner la durée", "Select duration")} />
                     </SelectTrigger>
-                    <SelectContent className="bg-card border-border">
+                    <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                       <SelectItem value="monthly">{t("Mensuel", "Monthly")}</SelectItem>
                       <SelectItem value="quarterly">{t("Trimestriel", "Quarterly")}</SelectItem>
                       <SelectItem value="yearly">{t("Annuel", "Yearly")}</SelectItem>
@@ -291,10 +291,10 @@ export default function SubscriptionBilling() {
                 <div className="space-y-2">
                   <Label className="text-foreground">{t("Couleur du badge", "Badge Color")}</Label>
                   <Select>
-                    <SelectTrigger className="bg-input border-border text-foreground">
+                    <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                       <SelectValue placeholder={t("Choisir une couleur", "Choose color")} />
                     </SelectTrigger>
-                    <SelectContent className="bg-card border-border">
+                    <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                       <SelectItem value="green">🟢 {t("Vert", "Green")}</SelectItem>
                       <SelectItem value="blue">🔵 {t("Bleu", "Blue")}</SelectItem>
                       <SelectItem value="orange">🟠 {t("Orange", "Orange")}</SelectItem>
@@ -313,7 +313,7 @@ export default function SubscriptionBilling() {
                 <div className="grid grid-cols-3 gap-3">
                   {["A1", "A2", "B1", "B2", "C1", "C2"].map((level) => (
                     <div key={level} className="flex items-center space-x-2">
-                      <Checkbox id={`level-${level}`} className="border-border" />
+                      <Checkbox id={`level-${level}`} className="border-gray-200 dark:border-gray-700" />
                       <Label htmlFor={`level-${level}`} className="text-foreground">
                         {level} -{" "}
                         {level === "A1"
@@ -339,7 +339,7 @@ export default function SubscriptionBilling() {
                   <Input
                     type="number"
                     placeholder={t("100 (ou -1 pour illimité)", "100 (or -1 for unlimited)")}
-                    className="bg-input border-border text-foreground"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   />
                 </div>
                 <div className="space-y-2">
@@ -347,7 +347,7 @@ export default function SubscriptionBilling() {
                   <Input
                     type="number"
                     placeholder={t("8 (ou -1 pour illimité)", "8 (or -1 for unlimited)")}
-                    className="bg-input border-border text-foreground"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   />
                 </div>
               </div>
@@ -355,10 +355,10 @@ export default function SubscriptionBilling() {
               <div className="space-y-2">
                 <Label className="text-foreground">{t("Niveau de support", "Support Level")}</Label>
                 <Select>
-                  <SelectTrigger className="bg-input border-border text-foreground">
+                  <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue placeholder={t("Sélectionner le niveau", "Select level")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="community">
                       <div className="flex items-center">
                         <MessageSquare className="w-4 h-4 mr-2" />
@@ -394,25 +394,25 @@ export default function SubscriptionBilling() {
                 </Label>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="flex items-center space-x-2">
-                    <Checkbox id="certificates" className="border-border" />
+                    <Checkbox id="certificates" className="border-gray-200 dark:border-gray-700" />
                     <Label htmlFor="certificates" className="text-foreground">
                       {t("Certificats inclus", "Certificates Included")}
                     </Label>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Checkbox id="ai-simulations" className="border-border" />
+                    <Checkbox id="ai-simulations" className="border-gray-200 dark:border-gray-700" />
                     <Label htmlFor="ai-simulations" className="text-foreground">
                       {t("Simulations IA", "AI Simulations")}
                     </Label>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Checkbox id="personalized-feedback" className="border-border" />
+                    <Checkbox id="personalized-feedback" className="border-gray-200 dark:border-gray-700" />
                     <Label htmlFor="personalized-feedback" className="text-foreground">
                       {t("Feedback personnalisé", "Personalized Feedback")}
                     </Label>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Checkbox id="live-sessions" className="border-border" />
+                    <Checkbox id="live-sessions" className="border-gray-200 dark:border-gray-700" />
                     <Label htmlFor="live-sessions" className="text-foreground">
                       {t("Sessions live", "Live Sessions")}
                     </Label>
@@ -421,7 +421,7 @@ export default function SubscriptionBilling() {
               </div>
 
               <div className="flex justify-end space-x-2 pt-4">
-                <Button variant="outline" onClick={() => setIsCreatePlanOpen(false)} className="border-border">
+                <Button variant="outline" onClick={() => setIsCreatePlanOpen(false)} className="border-gray-200 dark:border-gray-700">
                   {t("Annuler", "Cancel")}
                 </Button>
                 <Button className="bg-blue-600 hover:bg-blue-700 text-white">
@@ -433,7 +433,7 @@ export default function SubscriptionBilling() {
         </Dialog>
 
         <Dialog open={isEditPlanOpen} onOpenChange={setIsEditPlanOpen}>
-          <DialogContent className="bg-card border-border text-foreground max-w-4xl">
+          <DialogContent className="bg-card border-gray-200 dark:border-gray-700 text-foreground max-w-4xl">
             <DialogHeader>
               <DialogTitle>
                 {t("Modifier le plan", "Edit Plan")}: {selectedPlan?.name}
@@ -447,14 +447,14 @@ export default function SubscriptionBilling() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label className="text-foreground">{t("Nom du plan", "Plan Name")}</Label>
-                    <Input defaultValue={selectedPlan.name} className="bg-input border-border text-foreground" />
+                    <Input defaultValue={selectedPlan.name} className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                   </div>
                   <div className="space-y-2">
                     <Label className="text-foreground">{t("Prix (CFA)", "Price (CFA)")}</Label>
                     <Input
                       type="number"
                       defaultValue={selectedPlan.price}
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                 </div>
@@ -463,7 +463,7 @@ export default function SubscriptionBilling() {
                   <Label className="text-foreground">{t("Description", "Description")}</Label>
                   <Textarea
                     defaultValue={selectedPlan.description}
-                    className="bg-input border-border text-foreground"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   />
                 </div>
 
@@ -478,7 +478,7 @@ export default function SubscriptionBilling() {
                         <Checkbox
                           id={`edit-level-${level}`}
                           defaultChecked={selectedPlan.eligibleLevels?.includes(level)}
-                          className="border-border"
+                          className="border-gray-200 dark:border-gray-700"
                         />
                         <Label htmlFor={`edit-level-${level}`} className="text-foreground">
                           {level}
@@ -495,7 +495,7 @@ export default function SubscriptionBilling() {
                       type="number"
                       defaultValue={selectedPlan.maxTests === -1 ? "" : selectedPlan.maxTests}
                       placeholder={t("Illimité si vide", "Unlimited if empty")}
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                   <div className="space-y-2">
@@ -504,13 +504,13 @@ export default function SubscriptionBilling() {
                       type="number"
                       defaultValue={selectedPlan.maxLiveSessions === -1 ? "" : selectedPlan.maxLiveSessions}
                       placeholder={t("Illimité si vide", "Unlimited if empty")}
-                      className="bg-input border-border text-foreground"
+                      className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                 </div>
 
                 <div className="flex justify-end space-x-2 pt-4">
-                  <Button variant="outline" onClick={() => setIsEditPlanOpen(false)} className="border-border">
+                  <Button variant="outline" onClick={() => setIsEditPlanOpen(false)} className="border-gray-200 dark:border-gray-700">
                     {t("Annuler", "Cancel")}
                   </Button>
                   <Button className="bg-blue-600 hover:bg-blue-700 text-white">
@@ -525,7 +525,7 @@ export default function SubscriptionBilling() {
 
       {/* Revenue Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-card border-border shadow-sm">
+        <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Revenus Totaux", "Total Revenue")}
@@ -543,7 +543,7 @@ export default function SubscriptionBilling() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border shadow-sm">
+        <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Abonnés Actifs", "Active Subscribers")}
@@ -561,7 +561,7 @@ export default function SubscriptionBilling() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border shadow-sm">
+        <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("ARPU Moyen", "Average ARPU")}
@@ -579,7 +579,7 @@ export default function SubscriptionBilling() {
           </CardContent>
         </Card>
 
-        <Card className="bg-card border-border shadow-sm">
+        <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
               {t("Taux de Désabonnement", "Churn Rate")}
@@ -598,7 +598,7 @@ export default function SubscriptionBilling() {
 
       {/* Subscription Management Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="bg-card border border-border">
+        <TabsList className="bg-card border border-gray-200 dark:border-gray-700">
           <TabsTrigger
             value="overview"
             className="data-[state=active]:bg-muted text-muted-foreground data-[state=active]:text-foreground"
@@ -625,7 +625,7 @@ export default function SubscriptionBilling() {
         <TabsContent value="overview">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Subscription Plans Overview */}
-            <Card className="bg-card border-border shadow-sm">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
               <CardHeader>
                 <CardTitle className="text-foreground">
                   {t("Répartition des Abonnements", "Subscription Distribution")}
@@ -639,7 +639,7 @@ export default function SubscriptionBilling() {
                   {subscriptionPlans.map((plan) => (
                     <div
                       key={plan.id}
-                      className="flex items-center justify-between p-4 bg-muted rounded-lg border border-border"
+                      className="flex items-center justify-between p-4 bg-muted rounded-lg border border-gray-200 dark:border-gray-700"
                     >
                       <div className="flex items-center space-x-3">
                         <Badge variant="outline" className={getPlanColor(plan.color)}>
@@ -667,7 +667,7 @@ export default function SubscriptionBilling() {
             </Card>
 
             {/* Recent Activity */}
-            <Card className="bg-card border-border shadow-sm">
+            <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
               <CardHeader>
                 <CardTitle className="text-foreground">{t("Activité Récente", "Recent Activity")}</CardTitle>
                 <CardDescription className="text-muted-foreground">
@@ -679,7 +679,7 @@ export default function SubscriptionBilling() {
                   {recentTransactions.slice(0, 5).map((transaction) => (
                     <div
                       key={transaction.id}
-                      className="flex items-center justify-between p-3 bg-muted/50 rounded-lg border border-border/50"
+                      className="flex items-center justify-between p-3 bg-muted/50 rounded-lg border border-gray-200 dark:border-gray-700/50"
                     >
                       <div className="flex items-center space-x-3">
                         <div
@@ -717,7 +717,7 @@ export default function SubscriptionBilling() {
         </TabsContent>
 
         <TabsContent value="plans">
-          <Card className="bg-card border-border shadow-sm">
+          <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
             <CardHeader>
               <CardTitle className="text-foreground">{t("Plans d'Abonnement", "Subscription Plans")}</CardTitle>
               <CardDescription className="text-muted-foreground">
@@ -727,7 +727,7 @@ export default function SubscriptionBilling() {
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {subscriptionPlans.map((plan) => (
-                  <Card key={plan.id} className="bg-muted border-border shadow-sm">
+                  <Card key={plan.id} className="bg-muted border-gray-200 dark:border-gray-700 shadow-sm">
                     <CardHeader>
                       <div className="flex items-center justify-between">
                         <Badge variant="outline" className={getPlanColor(plan.color)}>
@@ -739,7 +739,7 @@ export default function SubscriptionBilling() {
                               <MoreHorizontal className="w-4 h-4" />
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent className="bg-card border-border">
+                          <DropdownMenuContent className="bg-card border-gray-200 dark:border-gray-700">
                             <DropdownMenuItem
                               className="text-foreground hover:bg-muted"
                               onClick={() => handleEditPlan(plan)}
@@ -812,7 +812,7 @@ export default function SubscriptionBilling() {
         </TabsContent>
 
         <TabsContent value="transactions">
-          <Card className="bg-card border-border shadow-sm">
+          <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
             <CardHeader>
               <CardTitle className="text-foreground">
                 {t("Historique des Transactions", "Transaction History")}
@@ -831,15 +831,15 @@ export default function SubscriptionBilling() {
                       placeholder={t("Rechercher une transaction...", "Search transaction...")}
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 bg-input border-border text-foreground"
+                      className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground"
                     />
                   </div>
                 </div>
                 <Select value={filterPlan} onValueChange={setFilterPlan}>
-                  <SelectTrigger className="w-full md:w-40 bg-input border-border text-foreground">
+                  <SelectTrigger className="w-full md:w-40 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue placeholder={t("Plan", "Plan")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="all">{t("Tous les plans", "All plans")}</SelectItem>
                     <SelectItem value="Essentiel">Essentiel</SelectItem>
                     <SelectItem value="Premium">Premium</SelectItem>
@@ -847,10 +847,10 @@ export default function SubscriptionBilling() {
                   </SelectContent>
                 </Select>
                 <Select value={filterStatus} onValueChange={setFilterStatus}>
-                  <SelectTrigger className="w-full md:w-40 bg-input border-border text-foreground">
+                  <SelectTrigger className="w-full md:w-40 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue placeholder={t("Statut", "Status")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="all">{t("Tous", "All")}</SelectItem>
                     <SelectItem value="completed">{t("Complété", "Completed")}</SelectItem>
                     <SelectItem value="pending">{t("En attente", "Pending")}</SelectItem>
@@ -862,7 +862,7 @@ export default function SubscriptionBilling() {
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="border-border">
+                    <TableRow className="border-gray-200 dark:border-gray-700">
                       <TableHead className="text-foreground">{t("Transaction", "Transaction")}</TableHead>
                       <TableHead className="text-foreground">{t("Utilisateur", "User")}</TableHead>
                       <TableHead className="text-foreground">{t("Plan", "Plan")}</TableHead>
@@ -875,7 +875,7 @@ export default function SubscriptionBilling() {
                   </TableHeader>
                   <TableBody>
                     {recentTransactions.map((transaction) => (
-                      <TableRow key={transaction.id} className="border-border hover:bg-muted/50">
+                      <TableRow key={transaction.id} className="border-gray-200 dark:border-gray-700 hover:bg-muted/50">
                         <TableCell className="font-mono text-sm text-foreground">{transaction.transactionId}</TableCell>
                         <TableCell className="text-foreground">{transaction.user}</TableCell>
                         <TableCell>
@@ -909,7 +909,7 @@ export default function SubscriptionBilling() {
                                 <MoreHorizontal className="w-4 h-4" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent className="bg-card border-border">
+                            <DropdownMenuContent className="bg-card border-gray-200 dark:border-gray-700">
                               <DropdownMenuItem className="text-foreground hover:bg-muted">
                                 <Eye className="w-4 h-4 mr-2" />
                                 {t("Voir détails", "View Details")}

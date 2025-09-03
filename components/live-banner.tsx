@@ -9,7 +9,7 @@ export default function LiveBanner() {
   const { t } = useLang()
   return (
     <section id="live" aria-labelledby="live-title" className="py-8">
-      <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
+      <div className="relative overflow-hidden rounded-3xl border border-gray-200 dark:border-gray-700 bg-card shadow-xl">
         {/* Social media style gradient top bar */}
         <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#007BFF] via-[#8E44AD] to-[#E74C3C]" />
 
@@ -67,7 +67,7 @@ export default function LiveBanner() {
 
                 {/* Session details with improved styling */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                  <div className="flex items-center gap-3 p-4 rounded-2xl bg-card border border-border hover:shadow-md transition-all duration-200">
+                  <div className="flex items-center gap-3 p-4 rounded-2xl bg-card border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all duration-200">
                     <div className="p-3 rounded-xl bg-blue-500/10">
                       <Calendar className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                     </div>
@@ -77,7 +77,7 @@ export default function LiveBanner() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 p-4 rounded-2xl bg-card border border-border hover:shadow-md transition-all duration-200">
+                  <div className="flex items-center gap-3 p-4 rounded-2xl bg-card border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all duration-200">
                     <div className="p-3 rounded-xl bg-purple-500/10">
                       <Clock className="h-5 w-5 text-purple-600 dark:text-purple-400" />
                     </div>
@@ -87,7 +87,7 @@ export default function LiveBanner() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 p-4 rounded-2xl bg-card border border-border hover:shadow-md transition-all duration-200">
+                  <div className="flex items-center gap-3 p-4 rounded-2xl bg-card border border-gray-200 dark:border-gray-700 hover:shadow-md transition-all duration-200">
                     <div className="p-3 rounded-xl bg-green-500/10">
                       <Users className="h-5 w-5 text-green-600 dark:text-green-400" />
                     </div>
@@ -110,7 +110,7 @@ export default function LiveBanner() {
               <Link href="/live">
                 <Button
                   variant="outline"
-                  className="w-full px-8 py-4 h-auto font-semibold text-base border-2 border-border hover:bg-secondary bg-card rounded-2xl transition-all duration-300"
+                  className="w-full px-8 py-4 h-auto font-semibold text-base border-2 border-gray-200 dark:border-gray-700 hover:bg-secondary bg-card rounded-2xl transition-all duration-300"
                 >
                   Voir le programme
                 </Button>

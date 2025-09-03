@@ -6,7 +6,9 @@ import { useLang } from "@/components/language-provider"
 import { useTheme } from "@/components/theme-provider"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Globe, Star, Shield, Info, Briefcase, Sun, Moon, ArrowRight, Users, Award, BookOpen, Brain, Play, CheckCircle2, Zap, Target, TrendingUp } from "lucide-react"
+import { Globe, Star, Shield, Sun, Moon, ArrowRight, Users, Award, BookOpen, Brain, Play, CheckCircle2, Zap, Target, TrendingUp, GraduationCap, Clock, Headphones, BarChart3, Smartphone, Monitor, Tablet } from "lucide-react"
+import Image from "next/image"
+import RedirectIfAuthenticated from "@/components/redirect-if-authenticated"
 
 export default function WelcomePage() {
   const { lang, setLang } = useLang()
@@ -34,13 +36,33 @@ export default function WelcomePage() {
     else setTheme("dark")
   }
 
-  // Enhanced image carousel with better transitions
+  // Enhanced image carousel with optimized high-quality images
   const images = [
-    "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1400&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1523246191871-5f2e9c1e44bb?q=80&w=1400&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1400&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1400&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1400&auto=format&fit=crop",
+    {
+      src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3",
+      alt: "Students collaborating on language learning with modern technology",
+      webp: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&fm=webp"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3",
+      alt: "Modern classroom with digital learning tools and interactive displays",
+      webp: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&fm=webp"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3",
+      alt: "Professional language assessment and testing environment",
+      webp: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&fm=webp"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3",
+      alt: "AI-powered language learning interface with adaptive feedback",
+      webp: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&fm=webp"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3",
+      alt: "Diverse group of students preparing for French language certification",
+      webp: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&fm=webp"
+    }
   ]
   const [idx, setIdx] = useState(0)
   useEffect(() => {
@@ -50,7 +72,7 @@ export default function WelcomePage() {
 
   const features = [
     {
-      icon: <Target className="h-6 w-6" />,
+      icon: <Clock className="h-6 w-6" />,
       title: t("Simulations réalistes", "Realistic simulations"),
       description: t("Épreuves chronométrées avec conditions d'examen officielles", "Timed tests with official exam conditions"),
       color: "from-blue-500/10 to-blue-600/10 border-blue-500/20"
@@ -62,13 +84,13 @@ export default function WelcomePage() {
       color: "from-purple-500/10 to-purple-600/10 border-purple-500/20"
     },
     {
-      icon: <Users className="h-6 w-6" />,
+      icon: <Headphones className="h-6 w-6" />,
       title: t("Sessions live", "Live sessions"),
       description: t("Ateliers interactifs avec experts certifiés", "Interactive workshops with certified experts"),
       color: "from-green-500/10 to-green-600/10 border-green-500/20"
     },
     {
-      icon: <TrendingUp className="h-6 w-6" />,
+      icon: <BarChart3 className="h-6 w-6" />,
       title: t("Suivi progressif", "Progress tracking"),
       description: t("Analyse détaillée de vos performances", "Detailed performance analytics"),
       color: "from-orange-500/10 to-orange-600/10 border-orange-500/20"
@@ -83,40 +105,38 @@ export default function WelcomePage() {
   ]
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <RedirectIfAuthenticated>
+      <main className="min-h-screen bg-background text-foreground">
       {/* Enhanced Navigation */}
-      <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <nav className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-700/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 max-w-screen-2xl items-center justify-between px-4 md:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#2ECC71] to-[#27c066] flex items-center justify-center">
-                <Star className="h-4 w-4 text-white" />
+                <GraduationCap className="h-4 w-4 text-white" />
               </div>
               <span className="font-bold text-xl cursor-default">
-                TCF•TEF
+                TCF/TEF
               </span>
             </div>
           </div>
           
           <div className="hidden md:flex items-center gap-1">
-            <Link href="/policies" className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm hover:bg-accent transition-colors">
-              <Shield className="h-4 w-4" /> {t("Politiques", "Policies")}
+            <Link href="/privacy" aria-label={t("Confidentialité", "Privacy")} prefetch className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-all duration-200 focus:outline-none">
+              <Shield className="h-4 w-4" /> {t("Confidentialité", "Privacy")}
             </Link>
-            <Link href="/cgu" className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm hover:bg-accent transition-colors">
-              <Info className="h-4 w-4" /> {t("CGU", "Terms")}
+            <Link href="/terms" aria-label={t("Conditions générales", "Terms and Conditions")} prefetch className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-all duration-200 focus:outline-none">
+              <BookOpen className="h-4 w-4" /> {t("Conditions générales", "Terms and Conditions")}
             </Link>
-            <Link href="/careers" className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm hover:bg-accent transition-colors">
-              <Briefcase className="h-4 w-4" /> {t("Carrières", "Careers")}
-            </Link>
-            <Link href="/about" className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm hover:bg-accent transition-colors">
-              <Info className="h-4 w-4" /> {t("À propos", "About")}
+            <Link href="/about" aria-label={t("À propos", "About")} prefetch className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-all duration-200 focus:outline-none">
+              <Award className="h-4 w-4" /> {t("À propos", "About")}
             </Link>
           </div>
           
           <div className="flex items-center gap-2">
             <button
               aria-label="Language"
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm border border-border hover:bg-accent transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm border border-gray-200 dark:border-gray-700 hover:bg-accent transition-colors"
               onClick={() => setLang?.(lang === "fr" ? "en" : "fr")}
             >
               <Globe className="h-4 w-4" /> {lang.toUpperCase()}
@@ -124,7 +144,7 @@ export default function WelcomePage() {
             <button
               aria-label={`Switch theme (current: ${theme})`}
               onClick={cycleTheme}
-              className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-border hover:bg-accent transition-colors"
+              className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-gray-200 dark:border-gray-700 hover:bg-accent transition-colors"
             >
               {mounted && (theme === "light" ? (
                 <Sun className="h-4 w-4" />
@@ -134,7 +154,7 @@ export default function WelcomePage() {
             </button>
             <Link href="/inscription">
               <Button className="rounded-full bg-[#2ECC71] hover:bg-[#27c066] text-black font-medium">
-                {t("Inscription", "Sign up")}
+              {t("Inscription", "Sign up")}
               </Button>
             </Link>
           </div>
@@ -145,7 +165,7 @@ export default function WelcomePage() {
       <section className="relative overflow-hidden">
         {/* Dynamic Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted/30" />
-        <div 
+        <div
           className="absolute inset-0 opacity-[0.02] dark:opacity-[0.05]"
           style={{
             backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)",
@@ -161,17 +181,45 @@ export default function WelcomePage() {
 
                 
                 <h1 className="font-bold text-4xl md:text-5xl xl:text-6xl leading-tight">
-                  {t("Préparez votre", "Prepare your")}
+                  {t(" Reussissez votre", "Prepare your")}
                   <span className="block text-[#2ECC71]">TCF/TEF</span>
                   {t("avec assurance", "with confidence")}
-                </h1>
+            </h1>
                 
                 <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-                  {t(
-                    "Plateforme d'entraînement TCF/TEF innovante créée par Dr. Jean Merlin Mfondo, expert reconnu en didactique du français langue étrangère. Notre approche pédagogique combine la rigueur académique avec les dernières technologies d'intelligence artificielle pour vous offrir une préparation optimale. Bénéficiez de simulations d'examens ultra-réalistes, d'un feedback personnalisé instantané, de sessions live interactives avec des formateurs certifiés, et d'un suivi détaillé de vos progrès pour maximiser vos chances de réussite.",
+              {t(
+                    "Plateforme d'entraînement TCF/TEF innovante créer par Dr. Jean Merlin Mfondo, expert reconnu en didactique du français langue étrangère. Notre approche pédagogique combine la rigueur académique avec les dernières technologies d'intelligence artificielle pour vous offrir une préparation optimale. Bénéficiez de simulations d'examens ultra-réalistes, d'un feedback personnalisé instantané, de sessions live interactives avec des formateurs certifiés, et d'un suivi détaillé de vos progrès pour maximiser vos chances de réussite.",
                     "Innovative TCF/TEF training platform created by Dr. Jean Merlin Mfondo, renowned expert in French as a foreign language teaching. Our pedagogical approach combines academic rigor with the latest artificial intelligence technologies to provide you with optimal preparation. Benefit from ultra-realistic exam simulations, instant personalized feedback, interactive live sessions with certified trainers, and detailed progress tracking to maximize your chances of success.",
-                  )}
-                </p>
+              )}
+            </p>
+                
+                {/* Platform Benefits */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50 border border-gray-200 dark:border-gray-700">
+                    <div className="h-8 w-8 rounded-lg bg-[#2ECC71]/20 flex items-center justify-center">
+                      <Clock className="h-4 w-4 text-[#2ECC71]" />
+                    </div>
+                    <span className="text-sm font-medium">{t("Préparation intensive", "Intensive preparation")}</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50 border border-gray-200 dark:border-gray-700">
+                    <div className="h-8 w-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                      <Headphones className="h-4 w-4 text-blue-500" />
+                    </div>
+                    <span className="text-sm font-medium">{t("Sessions live", "Live sessions")}</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50 border border-gray-200 dark:border-gray-700">
+                    <div className="h-8 w-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                      <BarChart3 className="h-4 w-4 text-purple-500" />
+                    </div>
+                    <span className="text-sm font-medium">{t("Suivi détaillé", "Detailed tracking")}</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50 border border-gray-200 dark:border-gray-700">
+                    <div className="h-8 w-8 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                      <Smartphone className="h-4 w-4 text-orange-500" />
+                    </div>
+                    <span className="text-sm font-medium">{t("Accessible mobile (bientôt)", "Mobile accessible (soon)")}</span>
+                  </div>
+                </div>
               </div>
 
               <div className="flex justify-center">
@@ -180,7 +228,7 @@ export default function WelcomePage() {
                     {t("Commencer maintenant", "Start now")}
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
-                </Link>
+              </Link>
               </div>
 
               <div className="flex items-center gap-6 text-sm text-muted-foreground">
@@ -202,25 +250,30 @@ export default function WelcomePage() {
             {/* Right Visual */}
             <div className="relative">
               <div className="relative h-[500px] md:h-[600px] rounded-3xl overflow-hidden shadow-2xl ring-1 ring-border bg-card">
-                {images.map((src, i) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt="Platform showcase"
-                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-3000 ${
-                      i === idx ? "opacity-100 scale-100" : "opacity-0 scale-105"
-                    }`}
-                  />
+                {images.map((image, i) => (
+                  <div key={image.src} className={`absolute inset-0 transition-all duration-3000 ${
+                    i === idx ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                  }`}>
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      priority={i === 0}
+                      quality={85}
+                    />
+          </div>
                 ))}
                 
                 {/* Overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
                 
                 {/* Floating elements */}
-                <div className="absolute top-6 left-6 bg-background/90 backdrop-blur rounded-xl p-4 shadow-lg border border-border">
+                <div className="absolute top-6 left-6 bg-background/90 backdrop-blur rounded-xl p-4 shadow-lg border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-lg bg-[#2ECC71] flex items-center justify-center">
-                      <Users className="h-5 w-5 text-white" />
+                      <GraduationCap className="h-5 w-5 text-white" />
                     </div>
                     <div>
                       <div className="font-semibold text-sm">1000+</div>
@@ -229,10 +282,10 @@ export default function WelcomePage() {
                   </div>
                 </div>
                 
-                <div className="absolute bottom-6 right-6 bg-background/90 backdrop-blur rounded-xl p-4 shadow-lg border border-border">
+                <div className="absolute bottom-6 right-6 bg-background/90 backdrop-blur rounded-xl p-4 shadow-lg border border-gray-200 dark:border-gray-700">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-lg bg-blue-500 flex items-center justify-center">
-                      <TrendingUp className="h-5 w-5 text-white" />
+                      <Award className="h-5 w-5 text-white" />
                     </div>
                     <div>
                       <div className="font-semibold text-sm">92%</div>
@@ -251,7 +304,7 @@ export default function WelcomePage() {
       </section>
 
       {/* Stats Section */}
-      <section className="border-t border-border bg-muted/30">
+      <section className="border-t border-gray-200 dark:border-gray-700 bg-muted/30">
         <div className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -268,11 +321,11 @@ export default function WelcomePage() {
         </div>
       </section>
 
-      {/* Features Section */}
+            {/* Features Section */}
       <section className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16 md:py-24">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted border border-border text-sm font-medium mb-6">
-            <Zap className="h-4 w-4" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted border border-gray-200 dark:border-gray-700 text-sm font-medium mb-6">
+            <Award className="h-4 w-4" />
             {t("Fonctionnalités", "Features")}
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -287,7 +340,7 @@ export default function WelcomePage() {
           {features.map((feature, index) => (
             <div key={index} className={`relative rounded-2xl border bg-gradient-to-br ${feature.color} p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1`}>
               <div className="mb-4">
-                <div className="h-12 w-12 rounded-xl bg-background border border-border flex items-center justify-center text-foreground">
+                <div className="h-12 w-12 rounded-xl bg-background border border-gray-200 dark:border-gray-700 flex items-center justify-center text-foreground">
                   {feature.icon}
                 </div>
               </div>
@@ -297,13 +350,306 @@ export default function WelcomePage() {
               <p className="text-muted-foreground text-sm leading-relaxed">
                 {feature.description}
               </p>
+              </div>
+            ))}
+        </div>
+      </section>
+
+      {/* Platform Comparison Section */}
+      <section className="border-t border-gray-200 dark:border-gray-700 bg-muted/30">
+        <div className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16 md:py-24">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted border border-gray-200 dark:border-gray-700 text-sm font-medium mb-6">
+              <BarChart3 className="h-4 w-4" />
+              {t("Comparaison", "Comparison")}
             </div>
-          ))}
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              {t("Notre plateforme vs. Autres solutions", "Our platform vs. Other solutions")}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {t("Découvrez pourquoi nous sommes le choix numéro 1 pour la préparation TCF/TEF", "Discover why we are the #1 choice for TCF/TEF preparation")}
+            </p>
+          </div>
+
+          {/* Enhanced Feature Comparison Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="border-b border-gray-200 dark:border-gray-700">
+                  <th className="text-left p-4 font-semibold text-lg">
+                    {t("Fonctionnalités", "Features")}
+                  </th>
+                  <th className="text-center p-4 font-semibold text-lg text-[#2ECC71]">
+                    {t("AURA", "AURA")}
+                  </th>
+                  <th className="text-center p-4 font-semibold text-lg text-muted-foreground">
+                    {t("Concurrents", "Competitors")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {/* Explainable AI with RAG */}
+                <tr className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <Brain className="h-5 w-5 text-purple-500" />
+                      <div>
+                        <div className="font-medium">{t("IA Explicable avec RAG", "Explainable AI with RAG")}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {t("Feedback détaillé avec citations et exemples", "Detailed feedback with citations and examples")}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-[#2ECC71] mx-auto" />
+                  </td>
+                  <td className="p-4 text-center">
+                    <div className="h-6 w-6 text-red-500 mx-auto">✗</div>
+                  </td>
+                </tr>
+
+                {/* Psychometric Adaptivity */}
+                <tr className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <Target className="h-5 w-5 text-blue-500" />
+                      <div>
+                        <div className="font-medium">{t("Adaptativité Psychométrique", "Psychometric Adaptivity")}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {t("Cartographie CEFR avec bandes d'incertitude", "CEFR mapping with uncertainty bands")}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-[#2ECC71] mx-auto" />
+                  </td>
+                  <td className="p-4 text-center">
+                    <div className="h-6 w-6 text-red-500 mx-auto">✗</div>
+                  </td>
+                </tr>
+
+                {/* Human Moderation */}
+                <tr className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <Users className="h-5 w-5 text-green-500" />
+                      <div>
+                        <div className="font-medium">{t("Modération Humaine", "Human Moderation")}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {t("Pipeline intégré avec intervention humaine", "Integrated pipeline with human intervention")}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-[#2ECC71] mx-auto" />
+                  </td>
+                  <td className="p-4 text-center">
+                    <div className="h-6 w-6 text-red-500 mx-auto">✗</div>
+                  </td>
+                </tr>
+
+                {/* Tutor Marketplace */}
+                <tr className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <Globe className="h-5 w-5 text-orange-500" />
+                      <div>
+                        <div className="font-medium">{t("Marché des Tuteurs", "Tutor Marketplace")}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {t("Place de marché micro-tuteurs avec triage IA", "Micro-tutor marketplace with AI triage")}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-[#2ECC71] mx-auto" />
+                  </td>
+                  <td className="p-4 text-center">
+                    <div className="h-6 w-6 text-red-500 mx-auto">✗</div>
+                  </td>
+                </tr>
+
+                {/* Offline Exam Pack */}
+                <tr className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <Shield className="h-5 w-5 text-red-500" />
+                      <div>
+                        <div className="font-medium">{t("Pack Examen Hors-ligne", "Offline Exam Pack")}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {t("Contenu téléchargeable avec vérifications d'intégrité", "Downloadable content with integrity checks")}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-[#2ECC71] mx-auto" />
+                  </td>
+                  <td className="p-4 text-center">
+                    <div className="h-6 w-6 text-red-500 mx-auto">✗</div>
+                  </td>
+                </tr>
+
+                {/* Immigration Eligibility Simulator */}
+                <tr className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <BarChart3 className="h-5 w-5 text-indigo-500" />
+                      <div>
+                        <div className="font-medium">{t("Simulateur d'Éligibilité", "Eligibility Simulator")}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {t("Évaluation des chances d'immigration", "Immigration eligibility assessment")}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-[#2ECC71] mx-auto" />
+                  </td>
+                  <td className="p-4 text-center">
+                    <div className="h-6 w-6 text-red-500 mx-auto">✗</div>
+                  </td>
+                </tr>
+
+                {/* Basic Features */}
+                <tr className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <BookOpen className="h-5 w-5 text-gray-500" />
+                      <div>
+                        <div className="font-medium">{t("Tests et Exercices", "Tests and Exercises")}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {t("Contenu pédagogique de base", "Basic educational content")}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-[#2ECC71] mx-auto" />
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-muted-foreground mx-auto" />
+                  </td>
+                </tr>
+
+                {/* Live Sessions */}
+                <tr className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4">
+                    <div className="flex items-center gap-3">
+                      <Users className="h-5 w-5 text-gray-500" />
+                      <div>
+                        <div className="font-medium">{t("Sessions Live", "Live Sessions")}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {t("Interaction en temps réel", "Real-time interaction")}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="p-4 text-center">
+                    <CheckCircle2 className="h-6 w-6 text-[#2ECC71] mx-auto" />
+                  </td>
+                  <td className="p-4 text-center">
+                    <div className="h-6 w-6 text-red-500 mx-auto">✗</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Summary Cards */}
+          <div className="grid md:grid-cols-3 gap-8 mt-16">
+            {/* AURA Advantages */}
+            <div className="relative rounded-2xl border-2 border-[#2ECC71] bg-gradient-to-br from-[#2ECC71]/5 to-[#2ECC71]/10 p-8 text-center">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2ECC71] text-white text-sm font-medium">
+                  <Star className="h-4 w-4" />
+                  {t("Recommandé", "Recommended")}
+                </div>
+              </div>
+              <div className="h-16 w-16 rounded-2xl bg-[#2ECC71] flex items-center justify-center mx-auto mb-6">
+                <GraduationCap className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold mb-4">{t("AURA - Leader", "AURA - Leader")}</h3>
+              <div className="text-3xl font-bold text-[#2ECC71] mb-2">6</div>
+              <p className="text-sm text-muted-foreground mb-4">
+                {t("Fonctionnalités uniques", "Unique features")}
+              </p>
+              <ul className="space-y-2 text-left text-sm">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#2ECC71] flex-shrink-0" />
+                  <span>{t("IA Explicable", "Explainable AI")}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#2ECC71] flex-shrink-0" />
+                  <span>{t("Adaptativité", "Adaptivity")}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#2ECC71] flex-shrink-0" />
+                  <span>{t("Modération", "Moderation")}</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Competitors */}
+            <div className="relative rounded-2xl border border-gray-200 dark:border-gray-700 bg-card p-8 text-center">
+              <div className="h-16 w-16 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-6">
+                <Monitor className="h-8 w-8 text-muted-foreground" />
+              </div>
+              <h3 className="text-xl font-bold mb-4">{t("Concurrents", "Competitors")}</h3>
+              <div className="text-3xl font-bold text-muted-foreground mb-2">0</div>
+              <p className="text-sm text-muted-foreground mb-4">
+                {t("Fonctionnalités uniques", "Unique features")}
+              </p>
+              <ul className="space-y-2 text-left text-sm">
+                <li className="flex items-center gap-2">
+                  <div className="h-4 w-4 text-red-500 flex-shrink-0">✗</div>
+                  <span className="text-muted-foreground">{t("IA Basique", "Basic AI")}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="h-4 w-4 text-red-500 flex-shrink-0">✗</div>
+                  <span className="text-muted-foreground">{t("Pas d'adaptativité", "No adaptivity")}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="h-4 w-4 text-red-500 flex-shrink-0">✗</div>
+                  <span className="text-muted-foreground">{t("Feedback limité", "Limited feedback")}</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Traditional Methods */}
+            <div className="relative rounded-2xl border border-gray-200 dark:border-gray-700 bg-card p-8 text-center">
+              <div className="h-16 w-16 rounded-2xl bg-muted flex items-center justify-center mx-auto mb-6">
+                <BookOpen className="h-8 w-8 text-muted-foreground" />
+              </div>
+              <h3 className="text-xl font-bold mb-4">{t("Méthodes Traditionnelles", "Traditional Methods")}</h3>
+              <div className="text-3xl font-bold text-muted-foreground mb-2">0</div>
+              <p className="text-sm text-muted-foreground mb-4">
+                {t("Fonctionnalités uniques", "Unique features")}
+              </p>
+              <ul className="space-y-2 text-left text-sm">
+                <li className="flex items-center gap-2">
+                  <div className="h-4 w-4 text-red-500 flex-shrink-0">✗</div>
+                  <span className="text-muted-foreground">{t("Pas d'IA", "No AI")}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="h-4 w-4 text-red-500 flex-shrink-0">✗</div>
+                  <span className="text-muted-foreground">{t("Pas de personnalisation", "No personalization")}</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="h-4 w-4 text-red-500 flex-shrink-0">✗</div>
+                  <span className="text-muted-foreground">{t("Pas de suivi", "No tracking")}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="border-t border-border bg-muted/50">
+      <section className="border-t border-gray-200 dark:border-gray-700 bg-muted/50">
         <div className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16 md:py-24">
           <div className="text-center max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
@@ -318,21 +664,21 @@ export default function WelcomePage() {
                   {t("Créer un compte gratuit", "Create free account")}
                 </Button>
               </Link>
-            </div>
+          </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-background">
+      <footer className="border-t border-gray-200 dark:border-gray-700 bg-background">
         <div className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <div className="h-6 w-6 rounded bg-[#2ECC71] flex items-center justify-center">
-                <Star className="h-3 w-3 text-white" />
+                <GraduationCap className="h-3 w-3 text-white" />
               </div>
-              <span className="font-semibold">TCF•TEF</span>
-              <span className="text-muted-foreground">by AURA</span>
+                                              <span className="font-semibold">TCF/TEF</span>
+                <span className="text-muted-foreground">by TCF/TEF</span>
             </div>
             <div className="text-sm text-muted-foreground">
               © 2024 {t("Tous droits réservés", "All rights reserved")}
@@ -341,5 +687,6 @@ export default function WelcomePage() {
         </div>
       </footer>
     </main>
+    </RedirectIfAuthenticated>
   )
 }

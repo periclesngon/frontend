@@ -329,7 +329,7 @@ export default function LiveModerationPage() {
     return (
       <div className="min-h-screen p-6 bg-background">
         <div className="max-w-4xl mx-auto">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-12 text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-red-500/10 rounded-full flex items-center justify-center">
                 <Shield className="w-8 h-8 text-red-500" />
@@ -374,7 +374,7 @@ export default function LiveModerationPage() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center">
@@ -388,7 +388,7 @@ export default function LiveModerationPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center">
@@ -402,7 +402,7 @@ export default function LiveModerationPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center">
@@ -416,7 +416,7 @@ export default function LiveModerationPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center space-x-3">
                 <div className="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center">
@@ -432,7 +432,7 @@ export default function LiveModerationPage() {
         </div>
 
         {/* Enhanced Filters */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-6 space-y-4">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
@@ -442,15 +442,15 @@ export default function LiveModerationPage() {
                     placeholder={t("Rechercher une session...", "Search session...")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 bg-input border-border text-foreground"
+                    className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground"
                   />
                 </div>
               </div>
               <Select value={filterStatus} onValueChange={setFilterStatus}>
-                <SelectTrigger className="w-full md:w-48 bg-input border-border text-foreground">
+                <SelectTrigger className="w-full md:w-48 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-card border-border">
+                <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                   <SelectItem value="all" className="text-foreground">
                     {t("Tous les statuts", "All Status")}
                   </SelectItem>
@@ -478,7 +478,7 @@ export default function LiveModerationPage() {
                     className={`p-2 rounded-md border text-sm font-medium transition-colors ${
                       selectedLevels.includes(level)
                         ? "bg-blue-600 border-blue-500 text-white"
-                        : "bg-input border-border text-foreground hover:bg-muted"
+                        : "bg-input border-gray-200 dark:border-gray-700 text-foreground hover:bg-muted"
                     }`}
                   >
                     {level}
@@ -501,7 +501,7 @@ export default function LiveModerationPage() {
         {/* Sessions List */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredSessions.map((session) => (
-            <Card key={session.id} className="bg-card border-border">
+            <Card key={session.id} className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
@@ -561,7 +561,7 @@ export default function LiveModerationPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => setSelectedSession(session)}
-                      className="border-border bg-transparent"
+                      className="border-gray-200 dark:border-gray-700 bg-transparent"
                     >
                       <Eye className="w-4 h-4 mr-2" />
                       {t("Surveiller", "Monitor")}
@@ -574,7 +574,7 @@ export default function LiveModerationPage() {
                             {t("Modérer", "Moderate")}
                           </Button>
                         </DialogTrigger>
-                        <DialogContent className="max-w-4xl bg-card border-border">
+                        <DialogContent className="max-w-4xl bg-card border-gray-200 dark:border-gray-700">
                           <DialogHeader>
                             <DialogTitle className="text-foreground">{session.title}</DialogTitle>
                             <DialogDescription className="text-muted-foreground">
@@ -651,7 +651,7 @@ export default function LiveModerationPage() {
                                             <MoreHorizontal className="w-4 h-4" />
                                           </Button>
                                         </DropdownMenuTrigger>
-                                        <DropdownMenuContent className="bg-card border-border">
+                                        <DropdownMenuContent className="bg-card border-gray-200 dark:border-gray-700">
                                           <DropdownMenuItem
                                             onClick={() =>
                                               handleModerationAction(participant.id, "mute", "Disrupting session")

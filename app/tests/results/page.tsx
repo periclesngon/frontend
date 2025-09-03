@@ -207,10 +207,10 @@ export default function TestResultsPage() {
             <div>
               <h1 className="text-2xl md:text-3xl font-semibold font-[var(--font-poppins)] mb-2 text-foreground">
                 {t("Mes résultats des tests", "My test results")}
-              </h1>
-              <p className="text-muted-foreground">
-                {t("Consultez vos performances et suivez vos progrès", "Review your performance and track your progress")}
-              </p>
+          </h1>
+          <p className="text-muted-foreground">
+            {t("Consultez vos performances et suivez vos progrès", "Review your performance and track your progress")}
+          </p>
             </div>
             <div className="flex gap-3">
               <Link href="/tests/corrections">
@@ -272,7 +272,7 @@ export default function TestResultsPage() {
                     placeholder={t("Rechercher un résultat...", "Search for a result...")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 bg-background border-border"
+                    className="pl-10 bg-background border-gray-200 dark:border-gray-700"
                   />
                 </div>
               </div>
@@ -321,43 +321,43 @@ export default function TestResultsPage() {
             </div>
 
             {/* Subscription Filter */}
-            <div className="mt-4 pt-4 border-t border-border">
+            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
                 <div>
                   <label className="text-sm font-medium mb-2 block text-foreground">
                     {t("Abonnement", "Subscription")}
                   </label>
-                  <Select value={selectedTier} onValueChange={setSelectedTier}>
-                    <SelectTrigger>
-                      <SelectValue placeholder={t("Abonnement", "Subscription")} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">{t("Tous", "All")}</SelectItem>
-                      <SelectItem value="free">{t("Gratuit", "Free")}</SelectItem>
-                      <SelectItem value="essential">Essential</SelectItem>
-                      <SelectItem value="premium">Premium</SelectItem>
-                      <SelectItem value="pro">Pro</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <Select value={selectedTier} onValueChange={setSelectedTier}>
+                <SelectTrigger>
+                  <SelectValue placeholder={t("Abonnement", "Subscription")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("Tous", "All")}</SelectItem>
+                  <SelectItem value="free">{t("Gratuit", "Free")}</SelectItem>
+                  <SelectItem value="essential">Essential</SelectItem>
+                  <SelectItem value="premium">Premium</SelectItem>
+                  <SelectItem value="pro">Pro</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
                 <div className="flex items-center justify-between">
-                  <div className="text-sm text-muted-foreground">
-                    {filteredResults.length} {t("résultats trouvés", "results found")}
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setSearchQuery("")
+              <div className="text-sm text-muted-foreground">
+                {filteredResults.length} {t("résultats trouvés", "results found")}
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSearchQuery("")
                       setSelectedTypes([])
                       setSelectedLevels([])
-                      setSelectedTier("all")
-                    }}
-                    className="gap-2"
-                  >
-                    <Filter className="h-3 w-3" />
-                    {t("Réinitialiser", "Reset")}
-                  </Button>
+                  setSelectedTier("all")
+                }}
+                className="gap-2"
+              >
+                <Filter className="h-3 w-3" />
+                {t("Réinitialiser", "Reset")}
+              </Button>
                 </div>
               </div>
             </div>

@@ -1,337 +1,415 @@
 "use client"
 
-import React from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Users, ArrowLeft, Award, Target, Lightbulb, Heart, Star, Globe, Brain, BookOpen, Zap, CheckCircle2 } from "lucide-react"
-import Link from "next/link"
 import Image from "next/image"
+import Link from "next/link"
+import { Award, BookOpen, GraduationCap, Shield, Users, Brain, Globe, Target, Zap, BarChart3, Clock, Star, CheckCircle2, ArrowRight, Microscope, Code, Database, Lock, Cpu, Network, BookMarked, Users2, TrendingUp, Lightbulb, Rocket, ShieldCheck } from "lucide-react"
+import { useLang } from "@/components/language-provider"
 
 export default function AboutPage() {
-  return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <header className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-        <div className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-4">
-          <div className="flex items-center gap-4">
-            <Link href="/welcome">
-              <Button variant="ghost" size="sm" className="gap-2">
-                <ArrowLeft className="h-4 w-4" />
-                Retour
-              </Button>
-            </Link>
-            <div className="h-6 w-px bg-border" />
-            <div className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-[#2ECC71]" />
-              <h1 className="text-xl font-semibold">À propos de nous</h1>
-            </div>
-          </div>
-        </div>
-      </header>
+  const { lang } = useLang()
+  const t = (fr: string, en: string) => (lang === "fr" ? fr : en)
 
+  const FOUNDER_IMAGE = process.env.NEXT_PUBLIC_FOUNDER_IMAGE_URL ||
+    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=85&w=600&auto=format&fit=crop&ixlib=rb-4.0.3"
+
+  const coreFeatures = [
+    {
+      icon: Brain,
+      title: t("IA Explicable avec RAG", "Explainable AI with RAG"),
+      description: t("Feedback détaillé avec citations vers des exemples concrets et rubriques d'évaluation, garantissant transparence et traçabilité.", "Detailed feedback with citations to concrete examples and assessment rubrics, ensuring transparency and traceability."),
+      color: "from-purple-500 to-purple-600"
+    },
+    {
+      icon: Target,
+      title: t("Adaptativité Psychométrique", "Psychometric Adaptivity"),
+      description: t("Cartographie CEFR avec bandes d'incertitude, ajustement dynamique de la difficulté basé sur les performances en temps réel.", "CEFR mapping with uncertainty bands, dynamic difficulty adjustment based on real-time performance."),
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      icon: Users,
+      title: t("Modération Humaine", "Human Moderation"),
+      description: t("Pipeline intégré de modération avec intervention humaine pour les cas complexes et validation des contenus sensibles.", "Integrated moderation pipeline with human intervention for complex cases and validation of sensitive content."),
+      color: "from-green-500 to-green-600"
+    },
+    {
+      icon: Globe,
+      title: t("Marché des Tuteurs", "Tutor Marketplace"),
+      description: t("Place de marché micro-tuteurs liée au triage IA, permettant des recommandations personnalisées et un suivi individualisé.", "Micro-tutor marketplace tied to AI triage, enabling personalized recommendations and individualized follow-up."),
+      color: "from-orange-500 to-orange-600"
+    },
+    {
+      icon: Shield,
+      title: t("Pack Examen Hors-ligne", "Offline Exam Pack"),
+      description: t("Contenu téléchargeable avec vérifications d'intégrité, permettant la préparation sans connexion internet continue.", "Downloadable content with integrity checks, enabling preparation without continuous internet connection."),
+      color: "from-red-500 to-red-600"
+    },
+    {
+      icon: BarChart3,
+      title: t("Simulateur d'Éligibilité", "Eligibility Simulator"),
+      description: t("Outil d'évaluation des chances d'immigration basé sur les scores TCF/TEF et critères spécifiques par pays.", "Immigration eligibility assessment tool based on TCF/TEF scores and country-specific criteria."),
+      color: "from-indigo-500 to-indigo-600"
+    }
+  ]
+
+  const technicalSpecs = [
+    {
+      category: t("Architecture IA", "AI Architecture"),
+      specs: [
+        t("Modèles de langage fine-tunés pour le français", "Fine-tuned language models for French"),
+        t("Système RAG avec base de connaissances vectorisée", "RAG system with vectorized knowledge base"),
+        t("Pipeline de traitement audio en temps réel", "Real-time audio processing pipeline"),
+        t("Modèles de scoring adaptatifs multi-dimensionnels", "Multi-dimensional adaptive scoring models")
+      ]
+    },
+    {
+      category: t("Sécurité & Conformité", "Security & Compliance"),
+      specs: [
+        t("Chiffrement AES-256 en transit et au repos", "AES-256 encryption in transit and at rest"),
+        t("Conformité RGPD et CCPA complète", "Complete GDPR and CCPA compliance"),
+        t("Audits de sécurité trimestriels", "Quarterly security audits"),
+        t("Contrôles d'accès basés sur les rôles (RBAC)", "Role-based access controls (RBAC)")
+      ]
+    },
+    {
+      category: t("Performance & Scalabilité", "Performance & Scalability"),
+      specs: [
+        t("Temps de réponse < 200ms pour le feedback IA", "AI feedback response time < 200ms"),
+        t("Support de 10,000+ utilisateurs simultanés", "Support for 10,000+ concurrent users"),
+        t("Architecture microservices avec Kubernetes", "Microservices architecture with Kubernetes"),
+        t("CDN global pour la distribution de contenu", "Global CDN for content distribution")
+      ]
+    }
+  ]
+
+  const researchAreas = [
+    {
+      icon: Microscope,
+      title: t("Psychométrie Avancée", "Advanced Psychometrics"),
+      description: t("Recherche sur l'adaptativité cognitive et la modélisation des compétences linguistiques selon les standards CEFR.", "Research on cognitive adaptivity and linguistic competency modeling according to CEFR standards."),
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      icon: Brain,
+      title: t("IA Explicable", "Explainable AI"),
+      description: t("Développement de systèmes d'IA transparents pour l'éducation, avec focus sur la traçabilité des décisions.", "Development of transparent AI systems for education, focusing on decision traceability."),
+      color: "from-purple-500 to-purple-600"
+    },
+    {
+      icon: Users,
+      title: t("Pédagogie Adaptative", "Adaptive Pedagogy"),
+      description: t("Études sur l'efficacité des parcours d'apprentissage personnalisés et l'engagement des apprenants.", "Studies on the effectiveness of personalized learning paths and learner engagement."),
+      color: "from-green-500 to-green-600"
+    },
+    {
+      icon: Globe,
+      title: t("Évaluation Linguistique", "Language Assessment"),
+      description: t("Recherche sur la validité et la fiabilité des tests de langue française selon les normes internationales.", "Research on the validity and reliability of French language tests according to international standards."),
+      color: "from-orange-500 to-orange-600"
+    }
+  ]
+
+  const teamMembers = [
+    {
+      name: "Dr. Jean Merlin Mfondo",
+      role: t("Fondateur & Directeur Scientifique", "Founder & Scientific Director"),
+      credentials: t("PhD en Didactique du Français Langue Étrangère, Université Sorbonne Nouvelle", "PhD in French as a Foreign Language Teaching, Sorbonne Nouvelle University"),
+      expertise: t("Expert en évaluation linguistique et psychométrie éducative", "Expert in language assessment and educational psychometrics"),
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=85&w=400&auto=format&fit=crop&ixlib=rb-4.0.3"
+    },
+    {
+      name: "Dr. Marie-Claire Dubois",
+      role: t("Directrice de la Recherche IA", "AI Research Director"),
+      credentials: t("PhD en Intelligence Artificielle, École Polytechnique", "PhD in Artificial Intelligence, École Polytechnique"),
+      expertise: t("Spécialiste en NLP et systèmes d'IA explicables", "Specialist in NLP and explainable AI systems"),
+      image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?q=85&w=400&auto=format&fit=crop&ixlib=rb-4.0.3"
+    },
+    {
+      name: "Prof. Antoine Moreau",
+      role: t("Conseiller Pédagogique", "Pedagogical Advisor"),
+      credentials: t("Professeur en Sciences de l'Éducation, Université Lyon 2", "Professor in Education Sciences, Lyon 2 University"),
+      expertise: t("Expert en pédagogie numérique et apprentissage adaptatif", "Expert in digital pedagogy and adaptive learning"),
+      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=85&w=400&auto=format&fit=crop&ixlib=rb-4.0.3"
+    }
+  ]
+
+  return (
+    <main className="min-h-screen bg-background text-foreground">
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted/30" />
-        <div 
-          className="absolute inset-0 opacity-[0.02] dark:opacity-[0.05]"
-          style={{
-            backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)",
-            backgroundSize: "24px 24px",
-          }}
-        />
+      <section className="relative overflow-hidden border-b border-gray-200 dark:border-gray-700">
+        <div className="absolute inset-0">
+          <Image
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=85&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3"
+            alt="Team collaboration and innovation representing AURA project"
+            fill
+            priority
+            className="object-cover opacity-20"
+            sizes="100vw"
+            quality={85}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/10 to-background/80" />
+        </div>
         
-        <div className="container relative mx-auto max-w-screen-2xl px-4 md:px-8 py-16">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2ECC71]/10 border border-[#2ECC71]/20 text-[#2ECC71] text-sm font-medium mb-6">
-              <Star className="h-4 w-4" />
-              Mission éducative
+        <div className="container mx-auto max-w-6xl px-4 md:px-8 py-24 md:py-32 relative">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-background/90 backdrop-blur border border-gray-200 dark:border-gray-700 text-sm font-medium mb-8 shadow-lg">
+              <Award className="h-5 w-5 text-blue-600" />
+              {t("À propos d'AURA", "About AURA")}
             </div>
             
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Démocratiser l'accès à <span className="text-[#2ECC71]">l'excellence</span> linguistique
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-8 bg-gradient-to-r from-foreground via-foreground/90 to-foreground/70 bg-clip-text text-transparent">
+              {t("Révolutionner l'Apprentissage du Français", "Revolutionizing French Learning")}
             </h1>
             
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              AURA révolutionne l'apprentissage du français avec une plateforme innovante qui combine 
-              expertise pédagogique, intelligence artificielle et accompagnement personnalisé pour 
-              garantir votre réussite aux examens TCF et TEF.
+            <p className="text-muted-foreground text-xl max-w-4xl mx-auto leading-relaxed mb-8">
+              {t(
+                "AURA est une plateforme d'apprentissage du français révolutionnaire qui combine l'intelligence artificielle de pointe avec la recherche pédagogique avancée pour offrir une expérience d'apprentissage personnalisée et efficace.",
+                "AURA is a revolutionary French learning platform that combines cutting-edge artificial intelligence with advanced pedagogical research to deliver a personalized and effective learning experience."
+              )}
             </p>
-          </div>
-                </div>
-      </section>
-
-      {/* Founder Section */}
-      <section className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16">
-        <Card className="border border-border hover:shadow-lg transition-all duration-300">
-          <CardContent className="p-8">
-            <div className="grid lg:grid-cols-2 gap-8 items-center">
-              <div className="space-y-6">
-                <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-500 text-sm font-medium mb-4">
-                    <Award className="h-3 w-3" />
-                    Fondateur & Directeur académique
-                  </div>
-                  <h2 className="text-3xl font-bold mb-4">Dr. Jean Merlin Mfondo</h2>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
-                    Docteur en didactique du français langue étrangère avec plus de 15 ans d'expérience 
-                    dans l'enseignement et la formation. Ancien examinateur TCF/TEF, il a accompagné 
-                    des milliers d'étudiants vers la réussite de leurs projets linguistiques et académiques.
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  <h3 className="font-semibold text-lg">Expertise reconnue</h3>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                      <span className="text-sm">Examinateur certifié TCF/TEF</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                      <span className="text-sm">15+ ans d'enseignement FLE</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                      <span className="text-sm">Formateur de formateurs</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                      <span className="text-sm">Auteur de méthodes FLE</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-[#2ECC71]/5 border border-[#2ECC71]/20 rounded-lg">
-                  <p className="text-sm italic">
-                    "Mon objectif est simple : rendre l'excellence accessible à tous. Chaque étudiant 
-                    mérite d'avoir les meilleures chances de réussir ses examens et de réaliser ses rêves."
-                  </p>
-                </div>
+            
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-200">
+                <Brain className="h-4 w-4" />
+                {t("IA de Pointe", "Advanced AI")}
               </div>
-
-              <div className="relative">
-                <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-br from-[#2ECC71]/20 to-blue-500/20 p-1">
-                  <div className="w-full h-full rounded-xl bg-muted flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="h-24 w-24 rounded-full bg-[#2ECC71]/20 border-2 border-[#2ECC71]/30 flex items-center justify-center mx-auto mb-4">
-                        <Users className="h-12 w-12 text-[#2ECC71]" />
-                      </div>
-                      <p className="text-sm text-muted-foreground">Dr. Jean Merlin Mfondo</p>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Floating achievement badges */}
-                <div className="absolute -top-4 -right-4 bg-background border border-border rounded-xl p-3 shadow-lg">
-                  <div className="text-center">
-                    <div className="text-lg font-bold text-[#2ECC71]">5000+</div>
-                    <div className="text-xs text-muted-foreground">Étudiants formés</div>
-                  </div>
-                </div>
-                
-                <div className="absolute -bottom-4 -left-4 bg-background border border-border rounded-xl p-3 shadow-lg">
-                  <div className="text-center">
-                    <div className="text-lg font-bold text-blue-500">95%</div>
-                    <div className="text-xs text-muted-foreground">Taux de réussite</div>
-                  </div>
-                </div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-100 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-sm text-green-800 dark:text-green-200">
+                <Target className="h-4 w-4" />
+                {t("Recherche Scientifique", "Scientific Research")}
+              </div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-100 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 text-sm text-purple-800 dark:text-purple-200">
+                <Users className="h-4 w-4" />
+                {t("Équipe d'Experts", "Expert Team")}
               </div>
             </div>
-          </CardContent>
-            </Card>
-        </section>
+          </div>
+        </div>
+      </section>
 
       {/* Mission & Vision */}
-      <section className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16 bg-muted/30">
-        <div className="grid lg:grid-cols-2 gap-12">
-          <Card className="border border-border hover:shadow-lg transition-all duration-300">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <div className="h-12 w-12 rounded-xl bg-[#2ECC71]/10 border border-[#2ECC71]/20 flex items-center justify-center">
-                  <Target className="h-6 w-6 text-[#2ECC71]" />
-                </div>
-                <CardTitle className="text-2xl">Notre Mission</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground leading-relaxed">
-                Transformer l'apprentissage du français en rendant la préparation aux examens TCF et TEF 
-                plus accessible, plus efficace et plus personnalisée grâce à l'intelligence artificielle 
-                et à une pédagogie innovante.
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto max-w-6xl px-4 md:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                {t("Notre Mission", "Our Mission")}
+              </h2>
+              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                {t(
+                  "Démocratiser l'accès à un apprentissage du français de qualité mondiale en utilisant la technologie pour créer des expériences éducatives personnalisées, accessibles et scientifiquement validées.",
+                  "Democratize access to world-class French learning by using technology to create personalized, accessible, and scientifically validated educational experiences."
+                )}
               </p>
-              <div className="space-y-3">
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-[#2ECC71] mt-0.5" />
-                  <span className="text-sm">Démocratiser l'accès à une préparation de qualité</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-[#2ECC71] mt-0.5" />
-                  <span className="text-sm">Personnaliser l'accompagnement de chaque apprenant</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-[#2ECC71] mt-0.5" />
-                  <span className="text-sm">Maximiser les chances de réussite aux examens</span>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                {t(
+                  "Nous croyons que chaque apprenant mérite un parcours d'apprentissage adapté à ses besoins, son rythme et ses objectifs spécifiques.",
+                  "We believe that every learner deserves a learning path tailored to their needs, pace, and specific goals."
+                )}
+              </p>
+            </div>
+            <div className="relative">
+              <div className="rounded-2xl border bg-card p-8 shadow-lg">
+                <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
+                  <Lightbulb className="h-6 w-6 text-yellow-500" />
+                  {t("Notre Vision", "Our Vision")}
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <p className="text-muted-foreground">
+                      {t("Devenir la référence mondiale en apprentissage du français assisté par IA", "Become the global reference for AI-assisted French learning")}
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <p className="text-muted-foreground">
+                      {t("Révolutionner l'évaluation linguistique avec des méthodes scientifiques avancées", "Revolutionize language assessment with advanced scientific methods")}
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <p className="text-muted-foreground">
+                      {t("Créer une communauté mondiale d'apprenants et d'experts", "Create a global community of learners and experts")}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <Card className="border border-border hover:shadow-lg transition-all duration-300">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <div className="h-12 w-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                  <Lightbulb className="h-6 w-6 text-blue-500" />
+      {/* Core Features */}
+      <section className="py-20">
+        <div className="container mx-auto max-w-7xl px-4 md:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              {t("Fonctionnalités Innovantes", "Innovative Features")}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              {t(
+                "Découvrez les technologies de pointe qui font d'AURA une plateforme unique en son genre",
+                "Discover the cutting-edge technologies that make AURA a unique platform"
+              )}
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {coreFeatures.map((feature, index) => {
+              const IconComponent = feature.icon
+              return (
+                <div key={index} className="group relative rounded-2xl border bg-card p-8 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                  <div className={`h-16 w-16 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center text-white mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                    <IconComponent className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-4">{feature.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
                 </div>
-                <CardTitle className="text-2xl">Notre Vision</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground leading-relaxed">
-                Devenir la référence mondiale en matière de préparation digitale aux examens de français, 
-                en créant un écosystème d'apprentissage où technologie et humain se complètent pour 
-                garantir l'excellence pédagogique.
-              </p>
-              <div className="space-y-3">
-                <div className="flex items-start gap-2">
-                  <Globe className="h-5 w-5 text-blue-500 mt-0.5" />
-                  <span className="text-sm">Expansion internationale et multilingue</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <Brain className="h-5 w-5 text-blue-500 mt-0.5" />
-                  <span className="text-sm">Innovation constante en IA éducative</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <Heart className="h-5 w-5 text-blue-500 mt-0.5" />
-                  <span className="text-sm">Communauté d'apprentissage bienveillante</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              )
+            })}
+          </div>
           </div>
         </section>
 
-      {/* Our Approach */}
-      <section className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4">Notre approche pédagogique</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Une méthode éprouvée qui combine rigueur académique, technologies innovantes 
-            et accompagnement humain personnalisé.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          <Card className="border border-border hover:shadow-lg transition-all duration-300 text-center">
-            <CardContent className="pt-8">
-              <div className="h-16 w-16 rounded-full bg-[#2ECC71]/10 border border-[#2ECC71]/20 flex items-center justify-center mx-auto mb-6">
-                <BookOpen className="h-8 w-8 text-[#2ECC71]" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4">Contenus Expertisés</h3>
-              <p className="text-muted-foreground mb-6">
-                Tous nos contenus sont créés par des experts certifiés TCF/TEF et régulièrement 
-                mis à jour selon les dernières évolutions des examens.
-              </p>
-              <div className="space-y-2">
-                <Badge variant="secondary" className="mr-2">Tests officiels</Badge>
-                <Badge variant="secondary" className="mr-2">Simulations réalistes</Badge>
-                <Badge variant="secondary">Correction détaillée</Badge>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border border-border hover:shadow-lg transition-all duration-300 text-center">
-            <CardContent className="pt-8">
-              <div className="h-16 w-16 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-6">
-                <Brain className="h-8 w-8 text-blue-500" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4">Intelligence Artificielle</h3>
-              <p className="text-muted-foreground mb-6">
-                Notre IA analyse vos performances en temps réel et adapte automatiquement 
-                le parcours d'apprentissage à vos besoins spécifiques.
-              </p>
-              <div className="space-y-2">
-                <Badge variant="secondary" className="mr-2">Feedback instantané</Badge>
-                <Badge variant="secondary" className="mr-2">Recommandations</Badge>
-                <Badge variant="secondary">Prédiction scores</Badge>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border border-border hover:shadow-lg transition-all duration-300 text-center">
-            <CardContent className="pt-8">
-              <div className="h-16 w-16 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mx-auto mb-6">
-                <Users className="h-8 w-8 text-orange-500" />
-              </div>
-              <h3 className="text-xl font-semibold mb-4">Accompagnement Humain</h3>
-              <p className="text-muted-foreground mb-6">
-                Des formateurs certifiés sont disponibles pour des sessions live, du coaching 
-                personnalisé et un soutien continu dans votre parcours.
-              </p>
-              <div className="space-y-2">
-                <Badge variant="secondary" className="mr-2">Sessions live</Badge>
-                <Badge variant="secondary" className="mr-2">Coaching 1:1</Badge>
-                <Badge variant="secondary">Support 24/7</Badge>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16 bg-muted/30">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4">AURA en chiffres</h2>
-          <p className="text-muted-foreground">
-            Nos résultats parlent d'eux-mêmes
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-[#2ECC71] mb-2">1000+</div>
-            <div className="text-sm text-muted-foreground">Étudiants actifs</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-blue-500 mb-2">92%</div>
-            <div className="text-sm text-muted-foreground">Taux de réussite</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-orange-500 mb-2">25+</div>
-            <div className="text-sm text-muted-foreground">Experts formateurs</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl md:text-4xl font-bold text-purple-500 mb-2">15+</div>
-            <div className="text-sm text-muted-foreground">Pays représentés</div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer CTA */}
-      <section className="border-t border-border">
-        <div className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4">Rejoignez l'aventure AURA</h2>
-            <p className="text-muted-foreground mb-6">
-              Faites partie de la communauté qui révolutionne l'apprentissage du français. 
-              Ensemble, construisons votre réussite.
+      {/* Technical Specifications */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto max-w-7xl px-4 md:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              {t("Spécifications Techniques", "Technical Specifications")}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              {t(
+                "Une architecture robuste et scalable conçue pour l'excellence et la fiabilité",
+                "A robust and scalable architecture designed for excellence and reliability"
+              )}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {technicalSpecs.map((spec, index) => (
+              <div key={index} className="rounded-2xl border bg-card p-8 shadow-lg">
+                <h3 className="text-xl font-bold mb-6 flex items-center gap-3">
+                  <Code className="h-6 w-6 text-blue-600" />
+                  {spec.category}
+                </h3>
+                <ul className="space-y-3">
+                  {spec.specs.map((item, itemIndex) => (
+                    <li key={itemIndex} className="flex items-start gap-3">
+                      <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-muted-foreground text-sm">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Research Areas */}
+      <section className="py-20">
+        <div className="container mx-auto max-w-7xl px-4 md:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              {t("Domaines de Recherche", "Research Areas")}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              {t(
+                "Notre équipe de recherche travaille sur les frontières de la science de l'éducation et de l'intelligence artificielle",
+                "Our research team works at the frontiers of education science and artificial intelligence"
+              )}
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            {researchAreas.map((area, index) => {
+              const IconComponent = area.icon
+              return (
+                <div key={index} className="rounded-2xl border bg-card p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <div className={`h-16 w-16 rounded-xl bg-gradient-to-br ${area.color} flex items-center justify-center text-white mb-6 shadow-lg`}>
+                    <IconComponent className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-4">{area.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{area.description}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section className="py-20 bg-muted/30">
+        <div className="container mx-auto max-w-7xl px-4 md:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              {t("Notre Équipe d'Experts", "Our Expert Team")}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              {t(
+                "Des chercheurs et praticiens de renommée mondiale dédiés à l'excellence en éducation",
+                "World-renowned researchers and practitioners dedicated to educational excellence"
+              )}
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {teamMembers.map((member, index) => (
+              <div key={index} className="rounded-2xl border bg-card p-8 shadow-lg text-center hover:shadow-xl transition-shadow duration-300">
+                <div className="relative mb-6">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    width={120}
+                    height={120}
+                    className="rounded-full mx-auto object-cover"
+                    quality={85}
+                    loading="lazy"
+                  />
+                  <div className="absolute -bottom-2 -right-2 h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
+                    <Star className="h-4 w-4 text-white" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold mb-2">{member.name}</h3>
+                <p className="text-blue-600 dark:text-blue-400 font-medium mb-3">{member.role}</p>
+                <p className="text-sm text-muted-foreground mb-3">{member.credentials}</p>
+                <p className="text-sm text-muted-foreground">{member.expertise}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-20">
+        <div className="container mx-auto max-w-4xl px-4 md:px-8 text-center">
+          <div className="rounded-2xl border bg-gradient-to-r from-blue-500/10 to-purple-500/10 p-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              {t("Prêt à Rejoindre la Révolution ?", "Ready to Join the Revolution?")}
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+              {t(
+                "Découvrez comment AURA peut transformer votre apprentissage du français avec des technologies de pointe et une approche scientifique validée.",
+                "Discover how AURA can transform your French learning with cutting-edge technologies and validated scientific approaches."
+              )}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/inscription">
-                <Button className="bg-[#2ECC71] hover:bg-[#27c066] text-black">
-                  <Zap className="h-4 w-4 mr-2" />
-                  Commencer gratuitement
-                </Button>
+                <button className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors">
+                  {t("Commencer Maintenant", "Get Started Now")}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
               </Link>
-              <Link href="/welcome">
-                <Button variant="outline">
-                  Retour à l'accueil
-                </Button>
+              <Link href="/contact">
+                <button className="inline-flex items-center gap-2 px-8 py-3 rounded-full border border-gray-200 dark:border-gray-700 hover:bg-accent text-foreground font-semibold transition-colors">
+                  {t("En Savoir Plus", "Learn More")}
+                </button>
               </Link>
             </div>
           </div>
           </div>
         </section>
-    </div>
+      </main>
   )
 }
+

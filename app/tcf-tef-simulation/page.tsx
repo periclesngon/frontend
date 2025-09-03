@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   Brain,
   Clock,
@@ -188,7 +189,8 @@ export default function TCFTEFSimulationPage() {
   const { userTier, canAccess, canAccessTCFTEF } = useSubscriptionAccess()
   const [selectedSimulation, setSelectedSimulation] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
-  const [filterLevel, setFilterLevel] = useState("all")
+  // Default level filter starts from B1 as requested
+  const [filterLevel, setFilterLevel] = useState("B1")
   const [filterSubscription, setFilterSubscription] = useState("all")
   const [filterType, setFilterType] = useState("all")
   const t = (fr: string, en: string) => (lang === "fr" ? fr : en)
@@ -206,7 +208,9 @@ export default function TCFTEFSimulationPage() {
     const matchesSubscription =
       filterSubscription === "all" ||
       (filterSubscription === "free" && (simulation.price === "Gratuit" || simulation.price === "Free")) ||
-      (filterSubscription === "premium" && simulation.price !== "Gratuit" && simulation.price !== "Free")
+      (filterSubscription === "essential" && simulation.requiredTier === "essential") ||
+      (filterSubscription === "premium" && simulation.requiredTier === "premium") ||
+      (filterSubscription === "pro" && simulation.requiredTier === "pro")
 
     const matchesType = filterType === "all" || simulation.type === filterType
 
@@ -247,13 +251,26 @@ export default function TCFTEFSimulationPage() {
     <PageShell>
       <main className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-10">
         {/* Hero Section */}
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#007BFF]/10 to-[#2ECC71]/10 rounded-full px-4 py-2 mb-6">
-            <Brain className="h-5 w-5 text-[#007BFF]" />
-            <span className="text-sm font-medium text-[#007BFF]">
-              {t("Propulsé par IA GPT-5", "Powered by AI GPT-5")}
-            </span>
+        <section className="relative text-center mb-12 overflow-hidden rounded-2xl">
+          {/* Background Image */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#007BFF]/5 via-[#2ECC71]/5 to-[#F39C12]/5">
+            <div 
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-60"
+              style={{
+                backgroundImage: "url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&h=600&fit=crop&crop=center')"
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/60 to-background/70" />
           </div>
+          
+          {/* Content */}
+          <div className="relative z-10 py-16 px-8">
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-[#007BFF]/10 to-[#2ECC71]/10 rounded-full px-4 py-2 mb-6 backdrop-blur-sm">
+              <Brain className="h-5 w-5 text-[#007BFF]" />
+              <span className="text-sm font-medium text-[#007BFF]">
+                {t("Propulsé par IA GPT-5", "Powered by AI GPT-5")}
+              </span>
+            </div>
 
           <h1 className="text-3xl md:text-4xl font-bold font-[var(--font-poppins)] mb-4 bg-gradient-to-r from-[#007BFF] to-[#2ECC71] bg-clip-text text-transparent">
             {t(
@@ -269,79 +286,124 @@ export default function TCFTEFSimulationPage() {
             )}
           </p>
 
-          <div className="mb-8 p-4 bg-gradient-to-r from-orange-500/10 to-purple-500/10 rounded-xl border border-orange-500/20">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Crown className="h-5 w-5 text-orange-500" />
-              <span className="font-semibold text-orange-500">
-                {t("Accès par niveau d'abonnement", "Access by subscription level")}
+          {/* Dynamic animated text based on user choices */}
+          <div className="mb-8 text-center">
+            <div className="inline-block">
+              <span className="text-lg text-muted-foreground">
+                {filterLevel === "all" ? (
+                  <span className="animate-pulse">
+                    {t("Choisissez votre niveau pour voir les simulations disponibles", "Choose your level to see available simulations")}
+                  </span>
+                ) : filterLevel === "B1" ? (
+                  <span className="text-blue-600 dark:text-blue-400 font-medium">
+                    {t("Niveau B1 - Parfait pour débuter votre parcours TCF/TEF", "B1 Level - Perfect to start your TCF/TEF journey")}
+                  </span>
+                ) : filterLevel === "B2" ? (
+                  <span className="text-green-600 dark:text-green-400 font-medium">
+                    {t("Niveau B2 - Simulations avancées avec feedback détaillé", "B2 Level - Advanced simulations with detailed feedback")}
+                  </span>
+                ) : filterLevel === "C1" ? (
+                  <span className="text-orange-600 dark:text-orange-400 font-medium">
+                    {t("Niveau C1 - Maîtrise experte avec évaluation complète", "C1 Level - Expert mastery with complete evaluation")}
+                  </span>
+                ) : filterLevel === "C2" ? (
+                  <span className="text-purple-600 dark:text-purple-400 font-medium">
+                    {t("Niveau C2 - Excellence native avec certification", "C2 Level - Native excellence with certification")}
+                  </span>
+                ) : (
+                  <span className="animate-bounce">
+                    {t("Sélectionnez un niveau pour commencer", "Select a level to begin")}
+                  </span>
+                )}
               </span>
-            </div>
-            <div className="text-sm text-muted-foreground space-y-1">
-              <div>• A1-A2: {t("Gratuit", "Free")} | B1: Essential | B2-C2: Premium/Pro+</div>
-              <div>
-                {t("Votre abonnement actuel", "Your current subscription")}:
-                <Badge className={`ml-2 ${getTierBadgeStyle(userTier)}`}>
-                  {userTier === "free" ? t("Gratuit", "Free") : userTier}
-                </Badge>
-              </div>
             </div>
           </div>
 
-          {/* AI Features Showcase */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-            <div className="bg-gradient-to-br from-[#007BFF]/5 to-[#007BFF]/10 rounded-xl p-4 border border-[#007BFF]/20">
-              <Brain className="h-8 w-8 text-[#007BFF] mx-auto mb-2" />
-              <div className="text-sm font-medium">{t("IA GPT-5", "AI GPT-5")}</div>
-              <div className="text-xs text-muted-foreground">
-                {t("Technologie de pointe", "Cutting-edge technology")}
-              </div>
+          {/* Dynamic Learning Features Based on User Selection */}
+          <div className="mb-8 text-center">
+            <div className="inline-block">
+              <span className="text-lg text-muted-foreground">
+                {filterSubscription === "all" ? (
+                  <span className="animate-pulse">
+                    {t("Sélectionnez votre abonnement pour découvrir les fonctionnalités", "Select your subscription to discover features")}
+                  </span>
+                ) : filterSubscription === "essential" ? (
+                  <span className="text-blue-600 dark:text-blue-400 font-medium">
+                    {t("Essential - Accès aux tests de base avec feedback IA", "Essential - Access to basic tests with AI feedback")}
+                  </span>
+                ) : filterSubscription === "premium" ? (
+                  <span className="text-orange-600 dark:text-orange-400 font-medium">
+                    {t("Premium - Tests avancés avec analyse détaillée", "Premium - Advanced tests with detailed analysis")}
+                  </span>
+                ) : filterSubscription === "pro" ? (
+                  <span className="text-purple-600 dark:text-purple-400 font-medium">
+                    {t("Pro+ - Accès complet avec suivi personnalisé", "Pro+ - Full access with personalized tracking")}
+                  </span>
+                ) : (
+                  <span className="animate-bounce">
+                    {t("Choisissez votre plan pour commencer", "Choose your plan to begin")}
+                  </span>
+                )}
+              </span>
             </div>
-            <div className="bg-gradient-to-br from-[#2ECC71]/5 to-[#2ECC71]/10 rounded-xl p-4 border border-[#2ECC71]/20">
-              <Zap className="h-8 w-8 text-[#2ECC71] mx-auto mb-2" />
-              <div className="text-sm font-medium">{t("Instantané", "Instant")}</div>
-              <div className="text-xs text-muted-foreground">{t("Résultats immédiats", "Immediate results")}</div>
-            </div>
-            <div className="bg-gradient-to-br from-[#F39C12]/5 to-[#F39C12]/10 rounded-xl p-4 border border-[#F39C12]/20">
-              <Target className="h-8 w-8 text-[#F39C12] mx-auto mb-2" />
-              <div className="text-sm font-medium">{t("Personnalisé", "Personalized")}</div>
-              <div className="text-xs text-muted-foreground">{t("Adapté à votre niveau", "Adapted to your level")}</div>
-            </div>
-            <div className="bg-gradient-to-br from-[#8E44AD]/5 to-[#8E44AD]/10 rounded-xl p-4 border border-[#8E44AD]/20">
-              <Award className="h-8 w-8 text-[#8E44AD] mx-auto mb-2" />
-              <div className="text-sm font-medium">{t("Certifié", "Certified")}</div>
-              <div className="text-xs text-muted-foreground">
-                {t("Reconnaissance officielle", "Official recognition")}
-              </div>
-            </div>
+          </div>
           </div>
         </section>
 
-        {/* Statistics */}
+        {/* Dynamic Content Based on User Selection */}
         <section className="mb-12">
-          <div className="bg-gradient-to-r from-[#007BFF]/5 via-[#2ECC71]/5 to-[#F39C12]/5 rounded-2xl p-8 border border-border">
-            <h2 className="text-xl font-semibold font-[var(--font-poppins)] text-center mb-6">
-              {t("Performances de notre IA", "Our AI Performance")}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#007BFF] mb-2">
-                  {mockStats.totalSimulations.toLocaleString()}
-                </div>
-                <div className="text-sm text-muted-foreground">
-                  {t("Simulations complétées", "Simulations completed")}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#2ECC71] mb-2">{mockStats.averageScore}%</div>
-                <div className="text-sm text-muted-foreground">{t("Score moyen", "Average score")}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#F39C12] mb-2">{mockStats.successRate}%</div>
-                <div className="text-sm text-muted-foreground">{t("Taux de réussite", "Success rate")}</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#8E44AD] mb-2">{mockStats.aiAccuracy}%</div>
-                <div className="text-sm text-muted-foreground">{t("Précision de l'IA", "AI accuracy")}</div>
+          <div className="bg-gradient-to-r from-[#007BFF]/5 via-[#2ECC71]/5 to-[#F39C12]/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
+            <div className="text-center mb-6">
+              <h2 className="text-xl font-semibold font-[var(--font-poppins)] mb-4">
+                {filterType === "all" ? (
+                  <span className="text-[#007BFF]">
+                    {t("Choisissez votre type de test", "Choose your test type")}
+                  </span>
+                ) : filterType === "TCF" ? (
+                  <span className="text-[#007BFF]">
+                    {t("Test de Connaissance du Français (TCF)", "Test de Connaissance du Français (TCF)")}
+                  </span>
+                ) : filterType === "TEF" ? (
+                  <span className="text-[#2ECC71]">
+                    {t("Test d'Évaluation de Français (TEF)", "Test d'Évaluation de Français (TEF)")}
+                  </span>
+                ) : (
+                  <span className="text-[#F39C12]">
+                    {t("Préparez-vous à l'excellence", "Prepare for excellence")}
+                  </span>
+                )}
+              </h2>
+              
+              <div className="max-w-3xl mx-auto">
+                {filterType === "all" ? (
+                  <p className="text-muted-foreground leading-relaxed">
+                    {t(
+                      "Découvrez nos deux types de simulations : TCF pour l'évaluation générale et TEF pour l'immigration. Chaque test est adapté à votre niveau et vos objectifs.",
+                      "Discover our two types of simulations: TCF for general assessment and TEF for immigration. Each test is adapted to your level and goals."
+                    )}
+                  </p>
+                ) : filterType === "TCF" ? (
+                  <p className="text-muted-foreground leading-relaxed">
+                    {t(
+                      "Le TCF évalue vos compétences en français dans un contexte général. Parfait pour les études, le travail ou l'immigration au Canada. Notre IA analyse votre compréhension orale, écrite et votre maîtrise de la langue.",
+                      "The TCF evaluates your French skills in a general context. Perfect for studies, work or immigration to Canada. Our AI analyzes your listening, reading and language mastery."
+                    )}
+                  </p>
+                ) : filterType === "TEF" ? (
+                  <p className="text-muted-foreground leading-relaxed">
+                    {t(
+                      "Le TEF est spécialement conçu pour l'immigration au Canada et au Québec. Il évalue vos compétences pratiques en français avec des situations réelles. Notre IA vous prépare aux défis spécifiques de l'immigration.",
+                      "The TEF is specially designed for immigration to Canada and Quebec. It evaluates your practical French skills with real situations. Our AI prepares you for the specific challenges of immigration."
+                    )}
+                  </p>
+                ) : (
+                  <p className="text-muted-foreground leading-relaxed">
+                    {t(
+                      "Que vous visiez l'immigration, les études ou le travail, nos simulations IA vous donnent l'avantage. Feedback instantané, progression personnalisée et suivi de votre évolution.",
+                      "Whether you're aiming for immigration, studies or work, our AI simulations give you the advantage. Instant feedback, personalized progress and tracking of your evolution."
+                    )}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -349,15 +411,24 @@ export default function TCFTEFSimulationPage() {
 
         {/* Search and Filter Section */}
         <section className="mb-8">
-          <div className="bg-card border border-border rounded-xl p-6">
-            <div className="flex items-center gap-2 mb-4">
+          <div className="bg-card border border-gray-200 dark:border-gray-700 rounded-2xl p-6 md:p-8">
+            <div className="flex items-center gap-2 mb-6">
               <Filter className="h-5 w-5 text-[#007BFF]" />
               <h2 className="text-lg font-semibold text-foreground">
                 {t("Rechercher et filtrer", "Search and filter")}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Segmented control for type (Coursera-like) */}
+            <Tabs value={filterType} onValueChange={setFilterType} className="mb-6">
+              <TabsList className="w-full md:w-auto grid grid-cols-3 md:inline-grid">
+                <TabsTrigger value="all" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">{t("Tous", "All")}</TabsTrigger>
+                <TabsTrigger value="TCF" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">TCF</TabsTrigger>
+                <TabsTrigger value="TEF" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">TEF</TabsTrigger>
+              </TabsList>
+            </Tabs>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
@@ -365,46 +436,36 @@ export default function TCFTEFSimulationPage() {
                   placeholder={t("Rechercher une simulation...", "Search simulation...")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-input border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#007BFF] focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2 bg-input border border-gray-200 dark:border-gray-700 rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#007BFF] focus:border-transparent"
                 />
               </div>
 
               <Select value={filterLevel} onValueChange={setFilterLevel}>
-                <SelectTrigger className="bg-input border-border">
+                <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700">
                   <SelectValue placeholder={t("Niveau", "Level")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">{t("Tous les niveaux", "All levels")}</SelectItem>
-                  <SelectItem value="A1">A1</SelectItem>
-                  <SelectItem value="A2">A2</SelectItem>
+                  {/* Only B1, B2, C1, C2 are eligible for TCF/TEF simulations */}
                   <SelectItem value="B1">B1</SelectItem>
                   <SelectItem value="B2">B2</SelectItem>
                   <SelectItem value="C1">C1</SelectItem>
                   <SelectItem value="C2">C2</SelectItem>
+                  <SelectItem value="all">{t("Tous les niveaux", "All levels")}</SelectItem>
                 </SelectContent>
               </Select>
 
               <Select value={filterSubscription} onValueChange={setFilterSubscription}>
-                <SelectTrigger className="bg-input border-border">
+                <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700">
                   <SelectValue placeholder={t("Abonnement", "Subscription")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">{t("Tous les abonnements", "All subscriptions")}</SelectItem>
-                  <SelectItem value="free">{t("Gratuit", "Free")}</SelectItem>
+                  <SelectItem value="essential">{t("Essentiel", "Essential")}</SelectItem>
                   <SelectItem value="premium">{t("Premium", "Premium")}</SelectItem>
+                  <SelectItem value="pro">{t("Pro+", "Pro+")}</SelectItem>
+                  <SelectItem value="all">{t("Tous les abonnements", "All subscriptions")}</SelectItem>
                 </SelectContent>
               </Select>
-
-              <Select value={filterType} onValueChange={setFilterType}>
-                <SelectTrigger className="bg-input border-border">
-                  <SelectValue placeholder={t("Type", "Type")} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t("Tous les types", "All types")}</SelectItem>
-                  <SelectItem value="TCF">TCF</SelectItem>
-                  <SelectItem value="TEF">TEF</SelectItem>
-                </SelectContent>
-              </Select>
+              {/* Removed old Type select in favor of segmented control above */}
             </div>
 
             {/* Results Counter */}
@@ -589,7 +650,7 @@ export default function TCFTEFSimulationPage() {
                           </div>
 
                           {selectedSimulation === simulation.id && (
-                            <div className="mt-4 pt-4 border-t border-border">
+                            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
                               <h4 className="font-semibold text-sm mb-3">
                                 {t("Toutes les fonctionnalités:", "All features:")}
                               </h4>
@@ -613,18 +674,18 @@ export default function TCFTEFSimulationPage() {
           )}
         </section>
 
-        {/* AI Technology Showcase */}
+        {/* Learning Progress Section */}
         <section className="mb-12">
-          <div className="bg-gradient-to-br from-[#007BFF]/5 via-[#2ECC71]/5 to-[#8E44AD]/5 rounded-2xl p-8 border border-border">
+          <div className="bg-gradient-to-br from-[#007BFF]/5 via-[#2ECC71]/5 to-[#8E44AD]/5 rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
             <div className="text-center mb-8">
               <Brain className="h-16 w-16 text-[#007BFF] mx-auto mb-4" />
               <h2 className="text-2xl font-bold font-[var(--font-poppins)] mb-4">
-                {t("Technologie IA de Pointe", "Cutting-Edge AI Technology")}
+                {t("Apprentissage Personnalisé", "Personalized Learning")}
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
                 {t(
-                  "Notre intelligence artificielle GPT-5 analyse vos réponses en temps réel et fournit un feedback personnalisé pour maximiser vos chances de réussite.",
-                  "Our GPT-5 artificial intelligence analyzes your responses in real-time and provides personalized feedback to maximize your chances of success.",
+                  "Notre intelligence artificielle GPT-5 analyse vos réponses en temps réel et fournit un feedback personnalisé pour améliorer votre niveau de français.",
+                  "Our GPT-5 artificial intelligence analyzes your responses in real-time and provides personalized feedback to improve your French level.",
                 )}
               </p>
             </div>
@@ -656,12 +717,12 @@ export default function TCFTEFSimulationPage() {
               </div>
               <div className="text-center">
                 <div className="bg-card rounded-xl p-6 shadow-sm">
-                  <Award className="h-12 w-12 text-[#F39C12] mx-auto mb-4" />
-                  <h3 className="font-semibold mb-2">{t("Certification IA", "AI Certification")}</h3>
+                  <Target className="h-12 w-12 text-[#F39C12] mx-auto mb-4" />
+                  <h3 className="font-semibold mb-2">{t("Progression Continue", "Continuous Progress")}</h3>
                   <p className="text-sm text-muted-foreground">
                     {t(
-                      "Certificats reconnus basés sur l'évaluation IA",
-                      "Recognized certificates based on AI evaluation",
+                      "Suivi de votre évolution et recommandations personnalisées",
+                      "Tracking your progress and personalized recommendations",
                     )}
                   </p>
                 </div>
@@ -678,8 +739,8 @@ export default function TCFTEFSimulationPage() {
             </h2>
             <p className="text-white/90 mb-6 max-w-2xl mx-auto">
               {t(
-                "Rejoignez des milliers d'étudiants qui ont déjà amélioré leurs scores grâce à notre IA. Commencez votre simulation gratuite dès maintenant.",
-                "Join thousands of students who have already improved their scores thanks to our AI. Start your free simulation now.",
+                "Rejoignez des milliers d'étudiants qui ont déjà amélioré leur niveau de français grâce à notre IA. Commencez votre apprentissage personnalisé dès maintenant.",
+                "Join thousands of students who have already improved their French level thanks to our AI. Start your personalized learning now.",
               )}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

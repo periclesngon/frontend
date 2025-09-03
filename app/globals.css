@@ -19,7 +19,7 @@
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.9 0 0);
+  --border: oklch(0.85 0 0);
   --input: oklch(0.96 0 0);
   --ring: oklch(0.5 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -55,7 +55,7 @@
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
+  --border: oklch(0.15 0 0);
   --input: oklch(0.269 0 0);
   --ring: oklch(0.439 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
@@ -114,7 +114,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-gray-200/50 dark:border-gray-800/10;
   }
   body {
     @apply bg-background text-foreground transition-colors duration-300;
@@ -124,7 +124,7 @@
   .light {
     --background: oklch(0.99 0 0);
     --card: oklch(1 0 0);
-    --border: oklch(0.9 0 0);
+    --border: oklch(0.85 0 0);
     /* Changed muted-foreground to black for maximum visibility */
     --muted-foreground: oklch(0.15 0 0);
   }
@@ -151,6 +151,14 @@
 
   .light .text-gray-500 {
     color: oklch(0.15 0 0);
+  }
+
+  /* Subtle focus for dark mode across interactive elements */
+  .dark :is(a, button, [role="button"], input, select, textarea) {
+    outline: none;
+  }
+  .dark :is(a, button, [role="button"], input, select, textarea):focus-visible {
+    box-shadow: 0 0 0 1px hsl(var(--ring) / 0.08);
   }
 
   .light .text-gray-600 {
@@ -190,11 +198,210 @@
   }
 
   .dark .border-border {
-    border-color: oklch(0.269 0 0);
+    border-color: oklch(0.15 0 0);
   }
 
   /* Improve button text visibility in dark mode */
   .dark .text-foreground {
     color: oklch(0.985 0 0) !important;
   }
+
+  /* Make borders more subtle in dark mode for common components */
+  .dark .bg-card {
+    border-color: oklch(0.15 0 0) !important;
+  }
+
+  .dark input, .dark select, .dark textarea {
+    border-color: oklch(0.15 0 0) !important;
+  }
+
+  .dark .border-gray-200 {
+    border-color: oklch(0.15 0 0) !important;
+  }
+
+  .dark .border-gray-300 {
+    border-color: oklch(0.18 0 0) !important;
+  }
+
+  .dark .border-gray-400 {
+    border-color: oklch(0.2 0 0) !important;
+  }
+
+  .dark .border-gray-700 {
+    border-color: oklch(0.15 0 0) !important;
+  }
+
+  .dark .border-gray-800 {
+    border-color: oklch(0.12 0 0) !important;
+  }
+
+  /* Force extremely subtle borders for all elements in dark mode */
+  .dark * {
+    border-color: oklch(0.12 0 0) !important;
+  }
+
+  /* Override any remaining pronounced borders */
+  .dark .border {
+    border-color: oklch(0.12 0 0) !important;
+  }
+
+  .dark .border-t {
+    border-top-color: oklch(0.12 0 0) !important;
+  }
+
+  .dark .border-b {
+    border-bottom-color: oklch(0.12 0 0) !important;
+  }
+
+  .dark .border-l {
+    border-left-color: oklch(0.12 0 0) !important;
+  }
+
+  .dark .border-r {
+    border-right-color: oklch(0.12 0 0) !important;
+  }
+
+  /* LIGHT MODE BORDER FIXES - Make borders more subtle in light mode */
+  .light .bg-card {
+    border-color: oklch(0.85 0 0) !important;
+  }
+
+  .light input, .light select, .light textarea {
+    border-color: oklch(0.85 0 0) !important;
+  }
+
+  .light .border-gray-200 {
+    border-color: oklch(0.85 0 0) !important;
+  }
+
+  .light .border-gray-300 {
+    border-color: oklch(0.8 0 0) !important;
+  }
+
+  .light .border-gray-400 {
+    border-color: oklch(0.75 0 0) !important;
+  }
+
+  .light .border-gray-700 {
+    border-color: oklch(0.85 0 0) !important;
+  }
+
+  .light .border-gray-800 {
+    border-color: oklch(0.8 0 0) !important;
+  }
+
+  /* Force subtle borders for all elements in light mode */
+  .light * {
+    border-color: oklch(0.85 0 0) !important;
+  }
+
+  /* Override any remaining pronounced borders in light mode */
+  .light .border {
+    border-color: oklch(0.85 0 0) !important;
+  }
+
+  .light .border-t {
+    border-top-color: oklch(0.85 0 0) !important;
+  }
+
+  .light .border-b {
+    border-bottom-color: oklch(0.85 0 0) !important;
+  }
+
+  .light .border-l {
+    border-left-color: oklch(0.85 0 0) !important;
+  }
+
+  .light .border-r {
+    border-right-color: oklch(0.85 0 0) !important;
+  }
+
+  /* Subtle focus for light mode across interactive elements */
+  .light :is(a, button, [role="button"], input, select, textarea) {
+    outline: none;
+  }
+  .light :is(a, button, [role="button"], input, select, textarea):focus-visible {
+    box-shadow: 0 0 0 1px hsl(var(--ring) / 0.15);
+  }
 }
+
+/* Enhanced theme-aware color utilities */
+.theme-card {
+  @apply bg-card border-border;
+}
+
+.theme-card-blue {
+  @apply bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800;
+}
+
+.theme-card-green {
+  @apply bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800;
+}
+
+.theme-card-purple {
+  @apply bg-purple-50 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800;
+}
+
+.theme-card-orange {
+  @apply bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-800;
+}
+
+.theme-card-pink {
+  @apply bg-pink-50 dark:bg-pink-950/30 border-pink-200 dark:border-pink-800;
+}
+
+/* Course type explorer active states - DARK MODE DIMMED 90% */
+.course-active-purple {
+  @apply border-purple-500 bg-purple-100 dark:bg-purple-900/10 dark:text-white;
+}
+
+.course-active-blue {
+  @apply border-blue-500 bg-blue-100 dark:bg-blue-900/10 dark:text-white;
+}
+
+.course-active-emerald {
+  @apply border-emerald-500 bg-emerald-100 dark:bg-emerald-900/10 dark:text-white;
+}
+
+.course-active-green {
+  @apply border-green-500 bg-green-100 dark:bg-green-900/10 dark:text-white;
+}
+
+.course-active-orange {
+  @apply border-orange-500 bg-orange-100 dark:bg-orange-900/10 dark:text-white;
+}
+
+.course-active-red {
+  @apply border-red-500 bg-red-100 dark:bg-red-900/10 dark:text-white;
+}
+
+.course-active-gray {
+  @apply border-gray-500 bg-gray-100 dark:bg-gray-800/10 dark:text-white;
+}
+
+/* Enhanced gradient backgrounds */
+.theme-gradient-multi {
+  @apply bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-blue-950/30 dark:via-background dark:to-purple-950/30;
+}
+
+.theme-gradient-blue {
+  @apply bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30;
+}
+
+.theme-gradient-green {
+  @apply bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30;
+}
+
+.theme-gradient-purple {
+  @apply bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-950/30 dark:to-violet-950/30;
+}
+
+.theme-gradient-orange {
+  @apply bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-950/30 dark:to-yellow-950/30;
+}
+
+.theme-gradient-pink {
+  @apply bg-gradient-to-br from-pink-50 to-rose-50 dark:from-pink-950/30 dark:to-rose-950/30;
+}
+
+

@@ -106,7 +106,7 @@ export default function TestCorrectionsPage() {
           </div>
 
           {/* Search and Filters */}
-          <div className="bg-card border border-border rounded-xl p-6">
+          <div className="bg-card border border-gray-200 dark:border-gray-700 rounded-xl p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
               <div className="lg:col-span-2">
                 <div className="relative">
@@ -115,7 +115,7 @@ export default function TestCorrectionsPage() {
                     placeholder={t("Rechercher une correction...", "Search for a correction...")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 bg-background border-border"
+                    className="pl-10 bg-background border-gray-200 dark:border-gray-700"
                   />
                 </div>
               </div>
@@ -178,7 +178,7 @@ export default function TestCorrectionsPage() {
               </Select>
             </div>
 
-            <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+            <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
               <div className="text-sm text-muted-foreground">
                 {filteredTests.length} {t("corrections disponibles", "corrections available")}
               </div>
@@ -293,7 +293,7 @@ function CorrectionsGrid({ tests, userTier }: { tests: any[]; userTier: Subscrip
         return (
           <div
             key={test.id}
-            className="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-lg transition-shadow duration-200"
+            className="group rounded-xl border border-gray-200 dark:border-gray-700 bg-card overflow-hidden hover:shadow-lg transition-shadow duration-200"
           >
             <div className="relative aspect-video overflow-hidden">
               <Image

@@ -93,20 +93,20 @@ export default function AllTestsPage() {
               <Link href="/tests/results">
                 <Button className="gap-2 bg-[#007BFF] hover:bg-[#007BFF]/90">
                   <TrendingUp className="h-4 w-4" />
-                  {t("Voir les résultats de mes tests", "View my test results")}
+                  {t("Voir mes résultats", "View my test results")}
                 </Button>
               </Link>
               <Link href="/tests/corrections">
                 <Button variant="outline" className="gap-2">
                   <FileText className="h-4 w-4" />
-                  {t("Voir les corrections des tests", "View test corrections")}
+                  {t("Voir les corrigés des tests", "View test corrections")}
                 </Button>
               </Link>
             </div>
           </div>
 
           {/* Search and Filters */}
-          <div className="bg-card border border-border rounded-xl p-6">
+          <div className="bg-card border border-gray-200 dark:border-gray-700 rounded-xl p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
               <div className="lg:col-span-2">
                 <div className="relative">
@@ -115,7 +115,7 @@ export default function AllTestsPage() {
                     placeholder={t("Rechercher un test...", "Search for a test...")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 bg-background border-border"
+                    className="pl-10 bg-background border-gray-200 dark:border-gray-700"
                   />
                 </div>
               </div>
@@ -174,7 +174,7 @@ export default function AllTestsPage() {
               </Select>
             </div>
 
-            <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+            <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
               <div className="text-sm text-muted-foreground">
                 {filteredTests.length} {t("tests trouvés", "tests found")}
               </div>
@@ -296,7 +296,7 @@ function TestGrid({ tests, userTier }: { tests: any[]; userTier: SubscriptionTie
         return (
           <div
             key={test.id}
-            className="group rounded-xl border border-border bg-card overflow-hidden hover:shadow-lg transition-shadow duration-200"
+            className="group rounded-xl border border-gray-200 dark:border-gray-700 bg-card overflow-hidden hover:shadow-lg transition-shadow duration-200"
           >
             <div className="relative aspect-video overflow-hidden">
               <Image

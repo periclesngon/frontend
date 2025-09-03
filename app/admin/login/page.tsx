@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
               <span className="text-xs font-medium">{(language || "fr").toUpperCase()}</span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="bg-popover border-border">
+          <DropdownMenuContent align="end" className="bg-popover border-gray-200 dark:border-gray-700">
             <DropdownMenuItem
               onClick={() => setLanguage("fr")}
               className="cursor-pointer text-popover-foreground hover:bg-accent hover:text-accent-foreground"
@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
       </div>
 
       <div className="w-full max-w-md">
-        <div className="bg-card rounded-2xl border border-border p-8 shadow-2xl">
+        <div className="bg-card rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-2xl">
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mb-6">
               <Shield className="w-8 h-8 text-white" />
@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
                 placeholder={t("Entrez votre nom d'utilisateur", "Enter your username")}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full bg-input border-border text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20"
+                className="w-full bg-input border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20"
                 required
               />
             </div>
@@ -104,7 +104,7 @@ export default function AdminLoginPage() {
                   placeholder={t("Entrez votre mot de passe", "Enter your password")}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-input border-border text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 pr-12"
+                  className="w-full bg-input border-gray-200 dark:border-gray-700 text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 pr-12"
                   required
                 />
                 <button

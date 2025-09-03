@@ -1,269 +1,138 @@
 "use client"
 
-import React from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Shield, Lock, Cookie, ArrowLeft, CheckCircle2, Eye, FileText } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
+import { Shield, Lock, FileText, ChevronRight, CheckCircle2 } from "lucide-react"
+import { useLang } from "@/components/language-provider"
 
 export default function PoliciesPage() {
+  const { lang } = useLang()
+  const t = (fr: string, en: string) => (lang === "fr" ? fr : en)
+  const sections = [
+    {
+      id: "overview",
+      title: t("Aperçu", "Overview"),
+      content:
+        t("Ces politiques décrivent comment AURA protège la vie privée, sécurise les données et régit l'utilisation de la plateforme. Elles complètent nos Conditions générales et notre Politique de confidentialité.",
+          "These Policies outline how AURA protects user privacy, secures data, and governs platform usage. They complement our Terms & Conditions and Privacy Policy."),
+    },
+    {
+      id: "privacy",
+      title: t("Principes de confidentialité", "Privacy Principles"),
+      content:
+        t("Nous appliquons la protection des données dès la conception : minimisation des données, limitation des finalités, chiffrement en transit et au repos, et contrôles d'accès basés sur les rôles. La pseudonymisation est utilisée lorsque pertinent.",
+          "We apply privacy‑by‑design: data minimization, purpose limitation, encryption in transit and at rest, and role‑based access controls. Pseudonymization is used where feasible."),
+    },
+    {
+      id: "security",
+      title: t("Mesures de sécurité", "Security Measures"),
+      content:
+        t("Nous appliquons le principe du moindre privilège, l'authentification multifacteur pour les administrateurs, la mise à jour régulière des dépendances, des revues de sécurité du SDLC et une surveillance continue. Les procédures de réponse aux incidents sont testées régulièrement.",
+          "We implement least privilege, MFA for administrators, regular dependency patching, secure SDLC reviews, and continuous monitoring. Incident response procedures are regularly tested."),
+    },
+    {
+      id: "data-processing",
+      title: t("Traitement des données & Sous‑traitants", "Data Processing & Sub‑processors"),
+      content:
+        t("Nous utilisons des fournisseurs cloud réputés avec des options de résidence des données. Les sous‑traitants sont évalués pour leur conformité. Des accords de traitement des données et des clauses contractuelles types sont maintenus lorsque requis.",
+          "We use reputable cloud providers with data residency options. Sub‑processors are vetted for compliance. Data processing agreements and SCCs are maintained where applicable."),
+    },
+    {
+      id: "retention",
+      title: t("Conservation & Suppression", "Retention & Deletion"),
+      content:
+        t("Les données des utilisateurs sont conservées uniquement aussi longtemps que nécessaire pour les fonctionnalités d'apprentissage, la conformité et la prévention de la fraude. Les utilisateurs peuvent demander la suppression ; les sauvegardes sont purgées selon un calendrier roulant.",
+          "User data is retained only as long as necessary for learning features, compliance, and fraud prevention. Users may request deletion; backups are purged on a rolling schedule."),
+    },
+    {
+      id: "ai",
+      title: t("IA responsable", "Responsible AI"),
+      content:
+        t("Le feedback IA inclut des indicateurs de confiance et une escalade avec intervention humaine pour les cas à faible confiance. Nous surveillons les biais et offrons des voies de recours pour les résultats contestés.",
+          "AI feedback includes confidence indicators and human‑in‑the‑loop escalation for low‑confidence cases. We monitor for bias and provide appeal pathways for contested results."),
+    },
+    {
+      id: "contact",
+      title: t("Contact & Demandes", "Contact & Requests"),
+      content:
+        t("Pour les demandes de confidentialité ou de sécurité, contactez privacy@aura‑prep.com ou security@aura‑prep.com. Nous répondons dans les délais légaux.",
+          "For privacy or security requests, contact privacy@aura‑prep.com or security@aura‑prep.com. We aim to respond within statutory timelines."),
+    },
+  ]
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <header className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-        <div className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-4">
-          <div className="flex items-center gap-4">
-            <Link href="/welcome">
-              <Button variant="ghost" size="sm" className="gap-2">
-                <ArrowLeft className="h-4 w-4" />
-                Retour
-              </Button>
-            </Link>
-            <div className="h-6 w-px bg-border" />
-            <div className="flex items-center gap-2">
-              <Shield className="h-5 w-5 text-[#2ECC71]" />
-              <h1 className="text-xl font-semibold">Politiques de confidentialité</h1>
-            </div>
-          </div>
+    <main className="min-h-screen bg-background text-foreground">
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-gray-200 dark:border-gray-700">
+        <div className="absolute inset-0" aria-hidden>
+          <Image
+            src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=85&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3"
+            alt="Abstract secure network and data protection"
+            fill
+            priority
+            className="object-cover opacity-30"
+            sizes="100vw"
+            quality={85}
+          />
         </div>
-      </header>
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted/30" />
-        <div 
-          className="absolute inset-0 opacity-[0.02] dark:opacity-[0.05]"
-          style={{
-            backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        
-        <div className="container relative mx-auto max-w-screen-2xl px-4 md:px-8 py-16">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2ECC71]/10 border border-[#2ECC71]/20 text-[#2ECC71] text-sm font-medium mb-6">
-              <Shield className="h-4 w-4" />
-              Sécurité et confidentialité
-            </div>
-            
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Vos données sont en <span className="text-[#2ECC71]">sécurité</span>
-            </h1>
-            
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Nous nous engageons à protéger vos données personnelles avec la plus haute vigilance. 
-              Cette politique explique en détail nos pratiques de collecte, d'utilisation et de protection 
-              de vos informations.
-            </p>
+        <div className="container mx-auto max-w-5xl px-4 md:px-8 py-20 relative">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/80 backdrop-blur border border-gray-200 dark:border-gray-700 text-sm font-medium mb-6">
+            <Shield className="h-4 w-4" /> {t("Politiques", "Policies")}
           </div>
-          </div>
-        </section>
-
-      {/* Content Sections */}
-      <section className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16">
-        <div className="max-w-4xl mx-auto space-y-8">
-          
-          {/* Data Collection */}
-          <Card className="border border-border hover:shadow-lg transition-all duration-300">
-            <CardHeader className="pb-6">
-              <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-[#2ECC71]/10 border border-[#2ECC71]/20 flex items-center justify-center">
-                  <Shield className="h-6 w-6 text-[#2ECC71]" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl mb-2">Quelles données collectons-nous ?</CardTitle>
-                  <p className="text-muted-foreground">Transparence totale sur nos pratiques de collecte</p>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-3">
-                  <h4 className="font-semibold flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                    Données d'identification
-                  </h4>
-                  <ul className="text-sm text-muted-foreground space-y-1 ml-6">
-                    <li>• Nom complet et prénom</li>
-                    <li>• Adresse email</li>
-                    <li>• Photo de profil (optionnelle)</li>
-                    <li>• Préférences de langue</li>
-                  </ul>
-                </div>
-                <div className="space-y-3">
-                  <h4 className="font-semibold flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                    Données d'usage
-                  </h4>
-                  <ul className="text-sm text-muted-foreground space-y-1 ml-6">
-                    <li>• Pages consultées et temps passé</li>
-                    <li>• Résultats aux tests et évaluations</li>
-                    <li>• Progression dans les cours</li>
-                    <li>• Actions réalisées sur la plateforme</li>
-                  </ul>
-                </div>
-              </div>
-              <div className="mt-6 p-4 bg-muted/50 rounded-lg">
-                <p className="text-sm text-muted-foreground">
-                  <strong>Note importante :</strong> Nous ne stockons jamais vos informations de paiement. 
-                  Toutes les transactions sont traitées par des prestataires certifiés PCI DSS.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Data Usage */}
-          <Card className="border border-border hover:shadow-lg transition-all duration-300">
-            <CardHeader className="pb-6">
-              <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                  <Eye className="h-6 w-6 text-blue-500" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl mb-2">Comment utilisons-nous vos données ?</CardTitle>
-                  <p className="text-muted-foreground">Utilisation responsable et ciblée de vos informations</p>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid md:grid-cols-3 gap-6">
-                <div className="space-y-2">
-                  <h4 className="font-semibold text-[#2ECC71]">Service principal</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Fournir l'accès aux cours, tests, simulations et toutes les fonctionnalités de la plateforme.
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <h4 className="font-semibold text-blue-500">Personnalisation</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Adapter le contenu et les recommandations à votre niveau et vos objectifs d'apprentissage.
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <h4 className="font-semibold text-orange-500">Amélioration</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Analyser l'usage pour améliorer nos services et développer de nouvelles fonctionnalités.
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Cookies */}
-          <Card className="border border-border hover:shadow-lg transition-all duration-300">
-            <CardHeader className="pb-6">
-              <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                  <Cookie className="h-6 w-6 text-orange-500" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl mb-2">Cookies et stockage local</CardTitle>
-                  <p className="text-muted-foreground">Technologies utilisées pour améliorer votre expérience</p>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-[#2ECC71] mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold">Cookies essentiels</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Nécessaires pour l'authentification, la sécurité et le maintien de vos préférences.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-[#2ECC71] mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold">Cookies d'analyse</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Collecte anonymisée pour comprendre l'utilisation et améliorer la plateforme.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* User Rights */}
-          <Card className="border border-border hover:shadow-lg transition-all duration-300">
-            <CardHeader className="pb-6">
-              <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
-                  <FileText className="h-6 w-6 text-purple-500" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl mb-2">Vos droits et contrôles</CardTitle>
-                  <p className="text-muted-foreground">Vous gardez le contrôle total sur vos données</p>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                    <span className="font-medium">Droit d'accès</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                    <span className="font-medium">Droit de rectification</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                    <span className="font-medium">Droit à l'effacement</span>
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                    <span className="font-medium">Droit à la portabilité</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                    <span className="font-medium">Droit d'opposition</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#2ECC71]" />
-                    <span className="font-medium">Droit de limitation</span>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-6 p-4 bg-[#2ECC71]/5 border border-[#2ECC71]/20 rounded-lg">
-                <p className="text-sm">
-                  <strong>Contact :</strong> Pour exercer vos droits ou toute question sur la confidentialité, 
-                  contactez-nous à <a href="mailto:privacy@reussir-tcf-tef.com" className="text-[#2ECC71] hover:underline">privacy@reussir-tcf-tef.com</a>
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mb-4">
+            {t("Politiques de la plateforme", "Platform Policies")}
+          </h1>
+          <p className="text-muted-foreground text-lg max-w-3xl">
+            {t(
+              "Nos pratiques de confidentialité, de sécurité et de gouvernance conçues pour une plateforme d'apprentissage et d'évaluation de niveau entreprise.",
+              "Our privacy, security, and governance practices designed for an enterprise‑grade learning and assessment platform."
+            )}
+          </p>
+          <p className="mt-4 text-xs text-muted-foreground">
+            {t("Crédit image : Unsplash.", "Image credit: Unsplash.")}
+          </p>
         </div>
       </section>
 
-      {/* Footer CTA */}
-      <section className="border-t border-border bg-muted/30">
-        <div className="container mx-auto max-w-screen-2xl px-4 md:px-8 py-16">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4">Des questions sur nos pratiques ?</h2>
-            <p className="text-muted-foreground mb-6">
-              Notre équipe est à votre disposition pour répondre à toutes vos questions sur la confidentialité 
-              et la sécurité de vos données.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button className="bg-[#2ECC71] hover:bg-[#27c066] text-black">
-                Nous contacter
-              </Button>
-              <Link href="/welcome">
-                <Button variant="outline">
-                  Retour à l'accueil
-                </Button>
-              </Link>
+      {/* Content */}
+      <section className="container mx-auto max-w-5xl px-4 md:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-10">
+          {/* TOC */}
+          <aside className="md:sticky md:top-24 h-max">
+            <nav className="space-y-1" aria-label="Section navigation">
+              {sections.map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className="group flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-accent hover:shadow-sm transition-all duration-200 focus:outline-none"
+                >
+                  <span>{s.title}</span>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
+                </a>
+              ))}
+            </nav>
+            <div className="mt-6 rounded-md border p-3 text-xs text-muted-foreground">
+              {t("Liens : ", "Related: ")}
+              <Link className="underline" href="/privacy">{t("Politique de confidentialité", "Privacy Policy")}</Link> • <Link className="underline" href="/terms">{t("Conditions générales", "Terms & Conditions")}</Link>
             </div>
-          </div>
+          </aside>
+
+          {/* Body */}
+          <article className="prose prose-slate dark:prose-invert max-w-none">
+            {sections.map((s) => (
+              <section key={s.id} id={s.id} className="scroll-mt-24">
+                <h2 className="text-2xl font-semibold tracking-tight mb-3">{s.title}</h2>
+                <p className="text-muted-foreground leading-relaxed">{s.content}</p>
+              </section>
+            ))}
+
+            <div className="mt-10 flex items-center gap-2 text-sm text-muted-foreground">
+              <CheckCircle2 className="h-4 w-4" /> {t("Dernière mise à jour : 2025‑08‑01", "Last updated: 2025‑08‑01")}
+            </div>
+          </article>
         </div>
-        </section>
-    </div>
+      </section>
+    </main>
   )
 }
+

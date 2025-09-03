@@ -163,7 +163,7 @@ export default function ManagerProcessPage() {
         </div>
 
         {/* Progress Section */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="flex items-center text-foreground">
               <Brain className="w-5 h-5 mr-2 text-blue-400" />
@@ -194,7 +194,7 @@ export default function ManagerProcessPage() {
                       ? "bg-green-500/10 border border-green-500/20"
                       : index === currentStep
                         ? "bg-blue-500/10 border border-blue-500/20"
-                        : "bg-muted/50 border border-border"
+                        : "bg-muted/50 border border-gray-200 dark:border-gray-700"
                   }`}
                 >
                   {index < currentStep ? (
@@ -232,7 +232,7 @@ export default function ManagerProcessPage() {
         </Card>
 
         {/* Files Being Processed */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader>
             <CardTitle className="text-foreground">
               {t("Fichiers en traitement", "Files Being Processed")} ({uploadedFiles.length})
@@ -245,7 +245,7 @@ export default function ManagerProcessPage() {
                 return (
                   <div
                     key={file.id}
-                    className="flex items-center space-x-3 p-3 rounded-lg bg-muted/50 border border-border"
+                    className="flex items-center space-x-3 p-3 rounded-lg bg-muted/50 border border-gray-200 dark:border-gray-700"
                   >
                     <div className="w-10 h-10 rounded flex items-center justify-center bg-muted">
                       <FileIcon className="w-5 h-5 text-muted-foreground" />
@@ -276,7 +276,7 @@ export default function ManagerProcessPage() {
 
         {/* AI Analysis Insights */}
         {currentStep >= 1 && (
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-gray-200 dark:border-gray-700">
             <CardHeader>
               <CardTitle className="flex items-center text-foreground">
                 <Zap className="w-5 h-5 mr-2 text-yellow-400" />
@@ -325,7 +325,7 @@ export default function ManagerProcessPage() {
         )}
 
         {/* Processing Status */}
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardContent className="p-4">
             <div className="flex items-center justify-center space-x-3">
               <Loader2 className="w-5 h-5 text-blue-400 animate-spin" />

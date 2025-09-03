@@ -44,7 +44,7 @@ export default function EnhancedFooter() {
   }
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 z-50 bg-white/10 dark:bg-black/10 backdrop-blur-xl border-t border-white/20 dark:border-white/10 shadow-lg">
+    <footer className="fixed bottom-0 left-0 right-0 z-50 bg-white/10 dark:bg-black/10 backdrop-blur-xl border-t border-white/10 dark:border-white/5 shadow-lg">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-14">
           {/* Left side - Brand and Navigation */}

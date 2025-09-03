@@ -73,7 +73,7 @@ export default function AdminCreatePostPage() {
       </div>
 
       {/* Create Post Card */}
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardHeader>
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-full flex items-center justify-center">
@@ -86,10 +86,10 @@ export default function AdminCreatePostPage() {
               </CardTitle>
               <div className="flex items-center space-x-2">
                 <Select value={privacy} onValueChange={setPrivacy}>
-                  <SelectTrigger className="w-32 h-8 bg-input border-border text-foreground">
+                  <SelectTrigger className="w-32 h-8 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="public" className="text-foreground">
                       <div className="flex items-center space-x-2">
                         <Globe className="w-4 h-4" />
@@ -165,7 +165,7 @@ export default function AdminCreatePostPage() {
           )}
 
           {/* Media Actions */}
-          <div className="flex items-center justify-between pt-4 border-t border-border">
+          <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
             <div className="flex items-center space-x-4">
               <Button
                 variant="ghost"

@@ -12,7 +12,7 @@ export default function Loading() {
           <Skeleton className="h-10 w-32" />
         </div>
         
-        <div className="bg-card border border-border rounded-xl p-6">
+        <div className="bg-card border border-gray-200 dark:border-gray-700 rounded-xl p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
             <div className="lg:col-span-2">
               <Skeleton className="h-10 w-full" />
@@ -23,7 +23,7 @@ export default function Loading() {
             <Skeleton className="h-10 w-full" />
           </div>
           
-          <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+          <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
             <Skeleton className="h-4 w-32" />
             <Skeleton className="h-8 w-24" />
           </div>

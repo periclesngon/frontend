@@ -76,7 +76,7 @@ export default function CreatePostPage() {
       </div>
 
       {/* Create Post Card */}
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardHeader>
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
@@ -86,10 +86,10 @@ export default function CreatePostPage() {
               <CardTitle className="text-foreground text-lg">Manager</CardTitle>
               <div className="flex items-center space-x-2">
                 <Select value={privacy} onValueChange={setPrivacy}>
-                  <SelectTrigger className="w-32 h-8 bg-input border-border text-foreground">
+                  <SelectTrigger className="w-32 h-8 bg-input border-gray-200 dark:border-gray-700 text-foreground">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-card border-border">
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                     <SelectItem value="public" className="text-foreground">
                       <div className="flex items-center space-x-2">
                         <Globe className="w-4 h-4" />
@@ -165,7 +165,7 @@ export default function CreatePostPage() {
           )}
 
           {/* Media Actions */}
-          <div className="flex items-center justify-between pt-4 border-t border-border">
+          <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
             <div className="flex items-center space-x-4">
               <Button
                 variant="ghost"
@@ -222,7 +222,7 @@ export default function CreatePostPage() {
       </Card>
 
       {/* Post Tips */}
-      <Card className="bg-card border-border">
+      <Card className="bg-card border-gray-200 dark:border-gray-700">
         <CardContent className="p-4">
           <h3 className="text-foreground font-semibold mb-3">
             {t("Conseils pour un bon post", "Tips for a good post")}
