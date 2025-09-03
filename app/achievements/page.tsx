@@ -142,6 +142,30 @@ const mockAIRecommendations = [
   },
 ]
 
+// CEFR Level System
+const cefrLevels = [
+  { code: "A1", name: { fr: "Débutant", en: "Beginner" }, pointsRequired: 0, color: "#2ECC71" },
+  { code: "A2", name: { fr: "Élémentaire", en: "Elementary" }, pointsRequired: 100, color: "#3498DB" },
+  { code: "B1", name: { fr: "Intermédiaire", en: "Intermediate" }, pointsRequired: 250, color: "#F39C12" },
+  { code: "B2", name: { fr: "Intermédiaire Avancé", en: "Upper Intermediate" }, pointsRequired: 450, color: "#E67E22" },
+  { code: "C1", name: { fr: "Avancé", en: "Advanced" }, pointsRequired: 700, color: "#9B59B6" },
+  { code: "C2", name: { fr: "Maîtrise", en: "Mastery" }, pointsRequired: 1000, color: "#E74C3C" },
+]
+
+const getCurrentCEFRLevel = (points: number) => {
+  for (let i = cefrLevels.length - 1; i >= 0; i--) {
+    if (points >= cefrLevels[i].pointsRequired) {
+      return {
+        current: cefrLevels[i],
+        next: cefrLevels[i + 1] || null,
+        subLevel: Math.min(3, Math.floor((points - cefrLevels[i].pointsRequired) /
+          ((cefrLevels[i + 1]?.pointsRequired || points + 100) - cefrLevels[i].pointsRequired) * 3) + 1)
+      }
+    }
+  }
+  return { current: cefrLevels[0], next: cefrLevels[1], subLevel: 1 }
+}
+
 // Mock achievements data
 const mockAchievements = [
   {
