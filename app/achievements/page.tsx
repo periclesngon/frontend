@@ -287,20 +287,6 @@ const mockAchievements = [
   },
 ]
 
-const getCurrentCEFRLevel = (points: number) => {
-  for (let i = cefrLevels.length - 1; i >= 0; i--) {
-    if (points >= cefrLevels[i].pointsRequired) {
-      return {
-        current: cefrLevels[i],
-        next: cefrLevels[i + 1] || null,
-        subLevel: Math.min(3, Math.floor((points - cefrLevels[i].pointsRequired) /
-          ((cefrLevels[i + 1]?.pointsRequired || points + 100) - cefrLevels[i].pointsRequired) * 3) + 1)
-      }
-    }
-  }
-  return { current: cefrLevels[0], next: cefrLevels[1], subLevel: 1 }
-}
-
 const mockStats = {
   totalPoints: 285, // B1 level with some progress
   successfulTests: 3,
@@ -320,22 +306,7 @@ const mockStats = {
   }
 }
 
-const rarityColors = {
-  common: "#6B7280",
-  uncommon: "#2ECC71",
-  rare: "#007BFF",
-  epic: "#8E44AD",
-  legendary: "#F39C12",
-}
 
-const categoryIcons = {
-  beginner: Target,
-  performance: Star,
-  consistency: Flame,
-  mastery: Crown,
-  social: Users,
-  learning: BookOpen,
-}
 
 export default function AchievementsPage() {
   const { lang } = useLang()
@@ -516,7 +487,7 @@ export default function AchievementsPage() {
                 <CardContent>
                   {/* Simple progress visualization */}
                   <div className="space-y-4">
-                    {mockProgressData.map((data, index) => (
+                    {mockProgressData.map((data) => (
                       <div key={data.month} className="flex items-center gap-4">
                         <div className="w-12 text-sm text-muted-foreground">{data.month}</div>
                         <div className="flex-1">
@@ -824,7 +795,7 @@ export default function AchievementsPage() {
 
               {/* CEFR Level Grid */}
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                {cefrLevels.map((level, index) => {
+                {cefrLevels.map((level) => {
                   const isCurrentLevel = level.code === mockStats.currentCEFRLevel
                   const isCompleted = mockStats.totalPoints >= level.pointsRequired
                   const isNext = level.code === getCurrentCEFRLevel(mockStats.totalPoints).next?.code
@@ -898,7 +869,7 @@ export default function AchievementsPage() {
                         <div key={skill} className="p-3 border rounded-lg">
                           <div className="flex items-center justify-between mb-2">
                             <span className="font-medium text-foreground">
-                              {skillNames[skill as keyof typeof skillNames][lang as keyof typeof skillNames[typeof skill]]}
+                              {(skillNames as any)[skill][lang]}
                             </span>
                             <Badge variant="outline">
                               {data.level}.{data.subLevel}
