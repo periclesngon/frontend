@@ -143,38 +143,7 @@ const testLevels = [
   }
 ]
 
-const testimonials = [
-  {
-    name: "Marie L.",
-    level: "B2",
-    avatar: "/placeholder-user.jpg",
-    text: {
-      fr: "Le test m'a parfaitement orientée vers mon niveau réel. Très précis !",
-      en: "The test perfectly guided me to my real level. Very accurate!"
-    },
-    rating: 5
-  },
-  {
-    name: "Ahmed K.",
-    level: "A2",
-    avatar: "/placeholder-user.jpg", 
-    text: {
-      fr: "Interface moderne et test bien conçu. Je recommande !",
-      en: "Modern interface and well-designed test. I recommend!"
-    },
-    rating: 5
-  },
-  {
-    name: "Lisa M.",
-    level: "C1",
-    avatar: "/placeholder-user.jpg",
-    text: {
-      fr: "La simulation TCF était identique au vrai examen. Parfait !",
-      en: "The TCF simulation was identical to the real exam. Perfect!"
-    },
-    rating: 5
-  }
-]
+const testimonials: any[] = []
 
 export default function TestNiveauPage() {
   const { lang } = useLang()
@@ -630,37 +599,51 @@ export default function TestNiveauPage() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="hover:shadow-lg transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-4 mb-4">
-                    <Image
-                      src={testimonial.avatar}
-                      alt={testimonial.name}
-                      width={48}
-                      height={48}
-                      className="rounded-full"
-                    />
-                    <div>
-                      <h4 className="font-semibold">{testimonial.name}</h4>
-                      <Badge variant="outline" className="text-xs">
-                        {t("Niveau", "Level")} {testimonial.level}
-                      </Badge>
+          {testimonials.length === 0 ? (
+            <div className="text-center py-12">
+              <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                <Star className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2 text-foreground">
+                {t("Aucun témoignage disponible", "No testimonials available")}
+              </h3>
+              <p className="text-muted-foreground">
+                {t("Les témoignages d'utilisateurs apparaîtront ici", "User testimonials will appear here")}
+              </p>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-3 gap-8">
+              {testimonials.map((testimonial, index) => (
+                <Card key={index} className="hover:shadow-lg transition-all duration-300">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-4 mb-4">
+                      <Image
+                        src={testimonial.avatar}
+                        alt={testimonial.name}
+                        width={48}
+                        height={48}
+                        className="rounded-full"
+                      />
+                      <div>
+                        <h4 className="font-semibold">{testimonial.name}</h4>
+                        <Badge variant="outline" className="text-xs">
+                          {t("Niveau", "Level")} {testimonial.level}
+                        </Badge>
+                      </div>
                     </div>
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    "{lang === "fr" ? testimonial.text.fr : testimonial.text.en}"
-                  </p>
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 text-yellow-500 fill-current" />
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      "{lang === "fr" ? testimonial.text.fr : testimonial.text.en}"
+                    </p>
+                    <div className="flex items-center gap-1">
+                      {Array.from({ length: testimonial.rating }).map((_, i) => (
+                        <Star key={i} className="h-4 w-4 text-yellow-500 fill-current" />
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

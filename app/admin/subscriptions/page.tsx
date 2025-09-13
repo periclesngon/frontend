@@ -48,147 +48,21 @@ export default function SubscriptionBilling() {
   const [filterStatus, setFilterStatus] = useState("all")
   const [isCreatePlanOpen, setIsCreatePlanOpen] = useState(false)
   const [isEditPlanOpen, setIsEditPlanOpen] = useState(false)
+  const [isCreateBannerOpen, setIsCreateBannerOpen] = useState(false)
   const [selectedPlan, setSelectedPlan] = useState<any>(null)
   const [activeTab, setActiveTab] = useState("overview")
+  const [banners, setBanners] = useState<any[]>([])
 
-  const subscriptionPlans = [
-    {
-      id: 1,
-      name: "Gratuit",
-      price: 0,
-      duration: "permanent",
-      features: ["Accès A1-A2", "Tests de base", "Support communautaire"],
-      subscribers: 8934,
-      revenue: 0,
-      color: "green",
-      status: "active",
-      eligibleLevels: ["A1", "A2"],
-      maxTests: 10,
-      maxLiveSessions: 0,
-      supportLevel: "Community",
-      certificatesIncluded: false,
-      aiSimulations: false,
-      personalizedFeedback: false,
-      description: "Plan gratuit pour débuter l'apprentissage du français",
-    },
-    {
-      id: 2,
-      name: "Essentiel",
-      price: 4500,
-      duration: "monthly",
-      features: ["Accès B1", "Tests avancés", "Support prioritaire", "Certificats"],
-      subscribers: 2847,
-      revenue: 12808500,
-      color: "blue",
-      status: "active",
-      eligibleLevels: ["A1", "A2", "B1"],
-      maxTests: 50,
-      maxLiveSessions: 2,
-      supportLevel: "Priority",
-      certificatesIncluded: true,
-      aiSimulations: false,
-      personalizedFeedback: true,
-      description: "Plan intermédiaire avec accès aux niveaux B1",
-    },
-    {
-      id: 3,
-      name: "Premium",
-      price: 7500,
-      duration: "monthly",
-      features: ["Accès B2", "Sessions live", "Feedback personnalisé", "Simulations IA"],
-      subscribers: 1567,
-      revenue: 11752500,
-      color: "orange",
-      status: "active",
-      eligibleLevels: ["A1", "A2", "B1", "B2"],
-      maxTests: 100,
-      maxLiveSessions: 8,
-      supportLevel: "Premium",
-      certificatesIncluded: true,
-      aiSimulations: true,
-      personalizedFeedback: true,
-      description: "Plan avancé avec simulations IA et sessions live illimitées",
-    },
-    {
-      id: 4,
-      name: "Pro+",
-      price: 14500,
-      duration: "monthly",
-      features: ["Accès C1-C2", "Coaching 1:1", "Certification officielle", "Priorité absolue"],
-      subscribers: 892,
-      revenue: 12934000,
-      color: "purple",
-      status: "active",
-      eligibleLevels: ["A1", "A2", "B1", "B2", "C1", "C2"],
-      maxTests: -1, // Unlimited
-      maxLiveSessions: -1, // Unlimited
-      supportLevel: "VIP",
-      certificatesIncluded: true,
-      aiSimulations: true,
-      personalizedFeedback: true,
-      description: "Plan premium avec accès complet et coaching personnalisé",
-    },
-  ]
+  const subscriptionPlans: any[] = []
 
-  const recentTransactions = [
-    {
-      id: 1,
-      user: "Aisha Kone",
-      plan: "Premium",
-      amount: 7500,
-      status: "completed",
-      date: "2024-01-20",
-      method: "Mobile Money",
-      transactionId: "TXN-2024-001234",
-    },
-    {
-      id: 2,
-      user: "Jean Martin",
-      plan: "Pro+",
-      amount: 14500,
-      status: "completed",
-      date: "2024-01-20",
-      method: "Carte bancaire",
-      transactionId: "TXN-2024-001235",
-    },
-    {
-      id: 3,
-      user: "Marie Dubois",
-      plan: "Essentiel",
-      amount: 4500,
-      status: "pending",
-      date: "2024-01-19",
-      method: "Mobile Money",
-      transactionId: "TXN-2024-001236",
-    },
-    {
-      id: 4,
-      user: "Paul Traore",
-      plan: "Premium",
-      amount: 7500,
-      status: "failed",
-      date: "2024-01-19",
-      method: "Carte bancaire",
-      transactionId: "TXN-2024-001237",
-    },
-    {
-      id: 5,
-      user: "Fatou Diallo",
-      plan: "Essentiel",
-      amount: 4500,
-      status: "completed",
-      date: "2024-01-18",
-      method: "Mobile Money",
-      transactionId: "TXN-2024-001238",
-    },
-  ]
+  const recentTransactions: any[] = []
 
   const subscriptionAnalytics = {
-    totalRevenue: subscriptionPlans.reduce((acc, plan) => acc + plan.revenue, 0),
-    totalSubscribers: subscriptionPlans.reduce((acc, plan) => acc + plan.subscribers, 0),
-    monthlyGrowth: 18.5,
-    churnRate: 3.2,
-    averageRevenuePerUser: 8750,
+    totalRevenue: 0,
+    totalSubscribers: 0,
+    monthlyGrowth: 0,
+    churnRate: 0,
+    averageRevenuePerUser: 0,
   }
 
   const getStatusColor = (status: string) => {
@@ -521,6 +395,114 @@ export default function SubscriptionBilling() {
             )}
           </DialogContent>
         </Dialog>
+
+        {/* Create Banner Dialog */}
+        <Dialog open={isCreateBannerOpen} onOpenChange={setIsCreateBannerOpen}>
+          <DialogTrigger asChild>
+            <Button className="bg-green-600 hover:bg-green-700 text-white ml-2">
+              <Plus className="w-4 h-4 mr-2" />
+              {t("Nouvelle bannière", "New Banner")}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="bg-card border-gray-200 dark:border-gray-700 text-foreground max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>{t("Créer une bannière promotionnelle", "Create Promotion Banner")}</DialogTitle>
+              <DialogDescription className="text-muted-foreground">
+                {t("Créez des bannières pour promouvoir des offres et des réductions", "Create banners to promote offers and discounts")}
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-6 py-4">
+              <div className="space-y-2">
+                <Label className="text-foreground">{t("Titre de la bannière", "Banner Title")}</Label>
+                <Input
+                  placeholder={t("Ex: Réduction de 50% sur Premium", "Ex: 50% off Premium")}
+                  className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-foreground">{t("Description", "Description")}</Label>
+                <Textarea
+                  placeholder={t("Décrivez l'offre promotionnelle...", "Describe the promotional offer...")}
+                  className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label className="text-foreground">{t("Type de réduction", "Discount Type")}</Label>
+                  <Select>
+                    <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
+                      <SelectValue placeholder={t("Sélectionner le type", "Select type")} />
+                    </SelectTrigger>
+                    <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
+                      <SelectItem value="percentage">{t("Pourcentage", "Percentage")}</SelectItem>
+                      <SelectItem value="fixed">{t("Montant fixe", "Fixed Amount")}</SelectItem>
+                      <SelectItem value="free">{t("Gratuit", "Free")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-foreground">{t("Valeur de la réduction", "Discount Value")}</Label>
+                  <Input
+                    type="number"
+                    placeholder="50"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label className="text-foreground">{t("Date de début", "Start Date")}</Label>
+                  <Input
+                    type="date"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-foreground">{t("Date de fin", "End Date")}</Label>
+                  <Input
+                    type="date"
+                    className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label className="text-foreground">{t("Couleur de la bannière", "Banner Color")}</Label>
+                <Select>
+                  <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
+                    <SelectValue placeholder={t("Choisir une couleur", "Choose color")} />
+                  </SelectTrigger>
+                  <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
+                    <SelectItem value="red">🔴 {t("Rouge", "Red")}</SelectItem>
+                    <SelectItem value="blue">🔵 {t("Bleu", "Blue")}</SelectItem>
+                    <SelectItem value="green">🟢 {t("Vert", "Green")}</SelectItem>
+                    <SelectItem value="purple">🟣 {t("Violet", "Purple")}</SelectItem>
+                    <SelectItem value="orange">🟠 {t("Orange", "Orange")}</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <Checkbox id="isActive" className="border-gray-200 dark:border-gray-700" />
+                <Label htmlFor="isActive" className="text-foreground">
+                  {t("Bannière active", "Banner Active")}
+                </Label>
+              </div>
+
+              <div className="flex justify-end space-x-2 pt-4">
+                <Button variant="outline" onClick={() => setIsCreateBannerOpen(false)} className="border-gray-200 dark:border-gray-700">
+                  {t("Annuler", "Cancel")}
+                </Button>
+                <Button className="bg-green-600 hover:bg-green-700 text-white">
+                  {t("Créer la bannière", "Create Banner")}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Revenue Stats */}
@@ -614,6 +596,13 @@ export default function SubscriptionBilling() {
             {t("Plans d'abonnement", "Subscription Plans")}
           </TabsTrigger>
           <TabsTrigger
+            value="banners"
+            className="data-[state=active]:bg-muted text-muted-foreground data-[state=active]:text-foreground"
+          >
+            <Zap className="w-4 h-4 mr-2" />
+            {t("Bannières", "Banners")}
+          </TabsTrigger>
+          <TabsTrigger
             value="transactions"
             className="data-[state=active]:bg-muted text-muted-foreground data-[state=active]:text-foreground"
           >
@@ -635,34 +624,44 @@ export default function SubscriptionBilling() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {subscriptionPlans.map((plan) => (
-                    <div
-                      key={plan.id}
-                      className="flex items-center justify-between p-4 bg-muted rounded-lg border border-gray-200 dark:border-gray-700"
-                    >
-                      <div className="flex items-center space-x-3">
-                        <Badge variant="outline" className={getPlanColor(plan.color)}>
-                          {plan.name}
-                        </Badge>
-                        <div>
-                          <p className="font-medium text-foreground">
-                            {plan.subscribers.toLocaleString()} {t("abonnés", "subscribers")}
+                {subscriptionPlans.length > 0 ? (
+                  <div className="space-y-4">
+                    {subscriptionPlans.map((plan) => (
+                      <div
+                        key={plan.id}
+                        className="flex items-center justify-between p-4 bg-muted rounded-lg border border-gray-200 dark:border-gray-700"
+                      >
+                        <div className="flex items-center space-x-3">
+                          <Badge variant="outline" className={getPlanColor(plan.color)}>
+                            {plan.name}
+                          </Badge>
+                          <div>
+                            <p className="font-medium text-foreground">
+                              {plan.subscribers.toLocaleString()} {t("abonnés", "subscribers")}
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                              {plan.price === 0 ? t("Gratuit", "Free") : `${plan.price.toLocaleString()} CFA/mois`}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-foreground">
+                            {plan.revenue === 0 ? "0" : `${(plan.revenue / 1000000).toFixed(1)}M`} CFA
                           </p>
-                          <p className="text-sm text-muted-foreground">
-                            {plan.price === 0 ? t("Gratuit", "Free") : `${plan.price.toLocaleString()} CFA/mois`}
-                          </p>
+                          <p className="text-sm text-muted-foreground">{t("Revenus", "Revenue")}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="font-bold text-foreground">
-                          {plan.revenue === 0 ? "0" : `${(plan.revenue / 1000000).toFixed(1)}M`} CFA
-                        </p>
-                        <p className="text-sm text-muted-foreground">{t("Revenus", "Revenue")}</p>
-                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-12">
+                    <div className="text-muted-foreground">
+                      <CreditCard className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                      <p className="text-lg font-medium">Aucun plan d'abonnement</p>
+                      <p className="text-sm">Les plans d'abonnement apparaîtront ici une fois créés</p>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
 
@@ -675,42 +674,52 @@ export default function SubscriptionBilling() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {recentTransactions.slice(0, 5).map((transaction) => (
-                    <div
-                      key={transaction.id}
-                      className="flex items-center justify-between p-3 bg-muted/50 rounded-lg border border-gray-200 dark:border-gray-700/50"
-                    >
-                      <div className="flex items-center space-x-3">
-                        <div
-                          className={`w-2 h-2 rounded-full ${
-                            transaction.status === "completed"
-                              ? "bg-green-500"
+                {recentTransactions.length > 0 ? (
+                  <div className="space-y-4">
+                    {recentTransactions.slice(0, 5).map((transaction) => (
+                      <div
+                        key={transaction.id}
+                        className="flex items-center justify-between p-3 bg-muted/50 rounded-lg border border-gray-200 dark:border-gray-700/50"
+                      >
+                        <div className="flex items-center space-x-3">
+                          <div
+                            className={`w-2 h-2 rounded-full ${
+                              transaction.status === "completed"
+                                ? "bg-green-500"
+                                : transaction.status === "pending"
+                                  ? "bg-yellow-500"
+                                  : "bg-red-500"
+                            }`}
+                          />
+                          <div>
+                            <p className="font-medium text-foreground">{transaction.user}</p>
+                            <p className="text-sm text-muted-foreground">
+                              {transaction.plan} • {transaction.method}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-foreground">{transaction.amount.toLocaleString()} CFA</p>
+                          <Badge variant="outline" className={getStatusColor(transaction.status)}>
+                            {transaction.status === "completed"
+                              ? t("Complété", "Completed")
                               : transaction.status === "pending"
-                                ? "bg-yellow-500"
-                                : "bg-red-500"
-                          }`}
-                        />
-                        <div>
-                          <p className="font-medium text-foreground">{transaction.user}</p>
-                          <p className="text-sm text-muted-foreground">
-                            {transaction.plan} • {transaction.method}
-                          </p>
+                                ? t("En attente", "Pending")
+                                : t("Échoué", "Failed")}
+                          </Badge>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="font-bold text-foreground">{transaction.amount.toLocaleString()} CFA</p>
-                        <Badge variant="outline" className={getStatusColor(transaction.status)}>
-                          {transaction.status === "completed"
-                            ? t("Complété", "Completed")
-                            : transaction.status === "pending"
-                              ? t("En attente", "Pending")
-                              : t("Échoué", "Failed")}
-                        </Badge>
-                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-12">
+                    <div className="text-muted-foreground">
+                      <DollarSign className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                      <p className="text-lg font-medium">Aucune transaction récente</p>
+                      <p className="text-sm">Les transactions apparaîtront ici</p>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
@@ -807,6 +816,86 @@ export default function SubscriptionBilling() {
                   </Card>
                 ))}
               </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="banners">
+          <Card className="bg-card border-gray-200 dark:border-gray-700 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-foreground">{t("Bannières Promotionnelles", "Promotional Banners")}</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                {t("Gérez les bannières de promotion et de réduction", "Manage promotional and discount banners")}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {banners.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {banners.map((banner) => (
+                    <Card key={banner.id} className="bg-muted border-gray-200 dark:border-gray-700 shadow-sm">
+                      <CardHeader>
+                        <div className="flex items-center justify-between">
+                          <Badge variant="outline" className={banner.isActive ? "bg-green-500/10 text-green-400 border-green-500/20" : "bg-gray-500/10 text-gray-400 border-gray-500/20"}>
+                            {banner.isActive ? t("Actif", "Active") : t("Inactif", "Inactive")}
+                          </Badge>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
+                                <MoreHorizontal className="w-4 h-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent className="bg-card border-gray-200 dark:border-gray-700">
+                              <DropdownMenuItem className="text-foreground hover:bg-muted">
+                                <Edit className="w-4 h-4 mr-2" />
+                                {t("Modifier", "Edit")}
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="text-foreground hover:bg-muted">
+                                <Eye className="w-4 h-4 mr-2" />
+                                {t("Aperçu", "Preview")}
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                        <div className={`p-4 rounded-lg bg-gradient-to-r ${
+                          banner.color === 'red' ? 'from-red-500 to-pink-600' :
+                          banner.color === 'blue' ? 'from-blue-500 to-cyan-600' :
+                          banner.color === 'green' ? 'from-green-500 to-emerald-600' :
+                          banner.color === 'purple' ? 'from-purple-500 to-violet-600' :
+                          'from-orange-500 to-yellow-600'
+                        } text-white`}>
+                          <h3 className="font-bold text-lg">{banner.title}</h3>
+                          <p className="text-sm opacity-90">{banner.description}</p>
+                          <div className="mt-2">
+                            <span className="text-xs bg-white/20 px-2 py-1 rounded">
+                              {banner.discountType === 'percentage' ? `${banner.discountValue}%` : 
+                               banner.discountType === 'fixed' ? `${banner.discountValue} CFA` : 
+                               t("Gratuit", "Free")}
+                            </span>
+                          </div>
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          <div className="text-sm text-muted-foreground">
+                            <strong>{t("Période", "Period")}:</strong> {banner.startDate} - {banner.endDate}
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            <strong>{t("Créé le", "Created on")}:</strong> {banner.createdAt}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12">
+                  <div className="text-muted-foreground">
+                    <Zap className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                    <p className="text-lg font-medium">Aucune bannière créée</p>
+                    <p className="text-sm">Créez votre première bannière promotionnelle</p>
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>

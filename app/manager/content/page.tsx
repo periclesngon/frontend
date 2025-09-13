@@ -36,141 +36,11 @@ export default function ManagerContentPage() {
 
   const basePath = pathname.startsWith("/admin") ? "/admin" : "/manager"
 
-  // Mock data for manager content
-  const courses = [
-    {
-      id: 1,
-      title: t("Grammaire française B2", "French Grammar B2"),
-      description: t("Cours complet sur la grammaire française niveau B2", "Complete course on B2 French grammar"),
-      level: "B2",
-      students: 456,
-      rating: 4.9,
-      status: "published",
-      createdAt: "2024-01-15",
-      revenue: 342000,
-      lessons: 24,
-      duration: 18,
-      manager: "Content Manager",
-    },
-    {
-      id: 2,
-      title: t("Conversation quotidienne A2", "Daily Conversation A2"),
-      description: t("Apprenez à converser dans des situations quotidiennes", "Learn to converse in daily situations"),
-      level: "A2",
-      students: 328,
-      rating: 4.7,
-      status: "published",
-      createdAt: "2024-01-10",
-      revenue: 246000,
-      lessons: 16,
-      duration: 12,
-      manager: "Junior Manager",
-    },
-    {
-      id: 3,
-      title: t("Vocabulaire professionnel C1", "Professional Vocabulary C1"),
-      description: t(
-        "Vocabulaire spécialisé pour le monde professionnel",
-        "Specialized vocabulary for the professional world",
-      ),
-      level: "C1",
-      students: 189,
-      rating: 4.8,
-      status: "draft",
-      createdAt: "2024-01-20",
-      revenue: 0,
-      lessons: 20,
-      duration: 15,
-      manager: "Senior Manager",
-    },
-  ]
-
-  const tests = [
-    {
-      id: 1,
-      title: t("Évaluation grammaire B2", "B2 Grammar Assessment"),
-      description: t("Test complet sur les règles grammaticales B2", "Complete test on B2 grammar rules"),
-      level: "B2",
-      questions: 45,
-      attempts: 234,
-      averageScore: 78,
-      status: "published",
-      createdAt: "2024-01-18",
-      duration: 60,
-      manager: "Content Manager",
-    },
-    {
-      id: 2,
-      title: t("Quiz vocabulaire A2", "A2 Vocabulary Quiz"),
-      description: t("Quiz rapide sur le vocabulaire de base", "Quick quiz on basic vocabulary"),
-      level: "A2",
-      questions: 20,
-      attempts: 567,
-      averageScore: 85,
-      status: "published",
-      createdAt: "2024-01-12",
-      duration: 30,
-      manager: "Junior Manager",
-    },
-  ]
-
-  const videos = [
-    {
-      id: 1,
-      title: t("Introduction à la phonétique française", "Introduction to French Phonetics"),
-      description: t("Les bases de la prononciation française", "Basics of French pronunciation"),
-      duration: 25,
-      views: 1234,
-      likes: 89,
-      status: "published",
-      createdAt: "2024-01-16",
-      thumbnail: "/placeholder.svg?height=120&width=200",
-      manager: "Content Manager",
-    },
-    {
-      id: 2,
-      title: t("Les liaisons en français", "French Liaisons"),
-      description: t("Comment bien faire les liaisons", "How to make proper liaisons"),
-      duration: 18,
-      views: 892,
-      likes: 67,
-      status: "published",
-      createdAt: "2024-01-14",
-      thumbnail: "/placeholder.svg?height=120&width=200",
-      manager: "Senior Manager",
-    },
-  ]
-
-  const simulations = [
-    {
-      id: 1,
-      title: t("Simulation TCF B1", "TCF Simulation B1"),
-      description: t(
-        "Examen blanc TCF avec compréhension écrite, orale et expression",
-        "Mock TCF exam with reading, listening and expression",
-      ),
-      level: "B1",
-      sections: 4,
-      duration: 90,
-      status: "published",
-      createdAt: "2024-01-22",
-      manager: "Senior Manager",
-    },
-    {
-      id: 2,
-      title: t("Simulation TCF B2", "TCF Simulation B2"),
-      description: t(
-        "Épreuve complète avec audio et QCM + sujets d'expression",
-        "Full mock with audio MCQs and expression prompts",
-      ),
-      level: "B2",
-      sections: 5,
-      duration: 120,
-      status: "processing",
-      createdAt: "2024-01-25",
-      manager: "Content Manager",
-    },
-  ]
+  // Empty data arrays - ready for backend integration
+  const courses: any[] = []
+  const tests: any[] = []
+  const videos: any[] = []
+  const simulations: any[] = []
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -243,16 +113,16 @@ export default function ManagerContentPage() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Button
-              onClick={() => router.push(`${basePath}/content/upload?type=note`)}
+              onClick={() => router.push(`${basePath}/content/upload?type=course`)}
               className="bg-teal-600 hover:bg-teal-700 text-white justify-start h-auto p-4"
             >
               <div className="flex flex-col items-start space-y-2">
                 <div className="flex items-center space-x-2">
-                  <FileText className="w-5 h-5" />
-                  <span className="font-semibold">{t("Note PDF", "PDF Note")}</span>
+                  <BookOpen className="w-5 h-5" />
+                  <span className="font-semibold">{t("Cours", "Course")}</span>
                 </div>
                 <span className="text-sm text-teal-100">
-                  {t("Télécharger des notes et documents", "Upload notes and documents")}
+                  {t("Créer des cours complets", "Create complete courses")}
                 </span>
               </div>
             </Button>
@@ -273,16 +143,16 @@ export default function ManagerContentPage() {
             </Button>
 
             <Button
-              onClick={() => router.push(`${basePath}/content/create/test-builder?role=junior`)}
+              onClick={() => router.push(`${basePath}/content/upload?type=test`)}
               className="bg-green-600 hover:bg-green-700 text-white justify-start h-auto p-4"
             >
               <div className="flex flex-col items-start space-y-2">
                 <div className="flex items-center space-x-2">
                   <FileText className="w-5 h-5" />
-                  <span className="font-semibold">{t("Créer un Test", "Create Test")}</span>
+                  <span className="font-semibold">{t("Créer des Quiz", "Create Quizzes")}</span>
                 </div>
                 <span className="text-sm text-green-100">
-                  {t("Créer des tests et évaluations", "Create tests and assessments")}
+                  {t("Créer des quiz et évaluations", "Create quizzes and assessments")}
                 </span>
               </div>
             </Button>
@@ -344,16 +214,16 @@ export default function ManagerContentPage() {
 
         <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-foreground">{t("Revenus", "Revenue")}</CardTitle>
-            <TrendingUp className="h-4 w-4 text-yellow-400" />
+            <CardTitle className="text-sm font-medium text-foreground">{t("Simulations", "Simulations")}</CardTitle>
+            <Shield className="h-4 w-4 text-orange-400" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-foreground">
-              {(courses.reduce((acc, c) => acc + c.revenue, 0) / 1000).toFixed(0)}k CFA
+              {simulations.filter((s) => s.status === "published").length}
             </div>
-            <p className="text-xs text-yellow-400 flex items-center mt-1">
-              <TrendingUp className="w-3 h-3 mr-1" />
-              +18% {t("ce mois", "this month")}
+            <p className="text-xs text-orange-400 flex items-center mt-1">
+              <Shield className="w-3 h-3 mr-1" />
+              {t("TCF/TEF disponibles", "TCF/TEF available")}
             </p>
           </CardContent>
         </Card>
@@ -400,8 +270,19 @@ export default function ManagerContentPage() {
         </div>
 
         <TabsContent value="courses">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {courses.map((course) => (
+          {courses.length === 0 ? (
+            <div className="text-center py-12">
+              <BookOpen className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">{t("Aucun cours", "No courses")}</h3>
+              <p className="text-muted-foreground mb-4">{t("Commencez par créer votre premier cours", "Start by creating your first course")}</p>
+              <Button onClick={() => router.push(`${basePath}/content/create`)} className="bg-blue-600 hover:bg-blue-700 text-white">
+                <Plus className="w-4 h-4 mr-2" />
+                {t("Créer un cours", "Create Course")}
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {courses.map((course) => (
               <Card key={course.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-start justify-between">
@@ -469,13 +350,25 @@ export default function ManagerContentPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="simulations">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {simulations.map((sim) => (
+          {simulations.length === 0 ? (
+            <div className="text-center py-12">
+              <Shield className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">{t("Aucune simulation", "No simulations")}</h3>
+              <p className="text-muted-foreground mb-4">{t("Créez votre première simulation TCF/TEF", "Create your first TCF/TEF simulation")}</p>
+              <Button onClick={() => router.push(`${basePath}/content/simulation`)} className="bg-orange-600 hover:bg-orange-700 text-white">
+                <Plus className="w-4 h-4 mr-2" />
+                {t("Créer une simulation", "Create Simulation")}
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {simulations.map((sim) => (
               <Card key={sim.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-start justify-between">
@@ -533,13 +426,25 @@ export default function ManagerContentPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="tests">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tests.map((test) => (
+          {tests.length === 0 ? (
+            <div className="text-center py-12">
+              <FileText className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">{t("Aucun test", "No tests")}</h3>
+              <p className="text-muted-foreground mb-4">{t("Créez votre premier test d'évaluation", "Create your first assessment test")}</p>
+              <Button onClick={() => router.push(`${basePath}/content/upload?type=test`)} className="bg-green-600 hover:bg-green-700 text-white">
+                <Plus className="w-4 h-4 mr-2" />
+                {t("Créer un test", "Create Test")}
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {tests.map((test) => (
               <Card key={test.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader>
                   <div className="flex items-start justify-between">
@@ -598,13 +503,25 @@ export default function ManagerContentPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="videos">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {videos.map((video) => (
+          {videos.length === 0 ? (
+            <div className="text-center py-12">
+              <Video className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-foreground mb-2">{t("Aucune vidéo", "No videos")}</h3>
+              <p className="text-muted-foreground mb-4">{t("Téléchargez votre première vidéo éducative", "Upload your first educational video")}</p>
+              <Button onClick={() => router.push(`${basePath}/content/upload?type=video`)} className="bg-pink-600 hover:bg-pink-700 text-white">
+                <Plus className="w-4 h-4 mr-2" />
+                {t("Télécharger une vidéo", "Upload Video")}
+              </Button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {videos.map((video) => (
               <Card key={video.id} className="bg-card border-gray-200 dark:border-gray-700">
                 <CardHeader className="p-0">
                   <div className="relative">
@@ -648,8 +565,9 @@ export default function ManagerContentPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
       </Tabs>
     </div>

@@ -28,67 +28,14 @@ import {
 import { useLang } from "./language-provider"
 import Link from "next/link"
 
-const recentAchievements = [
-  {
-    id: "vocabulary-master",
-    title: { fr: "Maître du vocabulaire", en: "Vocabulary Master" },
-    description: { fr: "100 mots appris cette semaine", en: "100 words learned this week" },
-    icon: BookOpen,
-    color: "#2ECC71",
-    date: "2024-01-15",
-    xp: 50
-  },
-  {
-    id: "streak-warrior",
-    title: { fr: "Guerrier des séries", en: "Streak Warrior" },
-    description: { fr: "7 jours consécutifs d'apprentissage", en: "7 consecutive days of learning" },
-    icon: Flame,
-    color: "#F39C12",
-    date: "2024-01-14",
-    xp: 75
-  },
-  {
-    id: "grammar-expert",
-    title: { fr: "Expert en grammaire", en: "Grammar Expert" },
-    description: { fr: "Réussite parfaite au test B2", en: "Perfect score on B2 test" },
-    icon: Award,
-    color: "#8E44AD",
-    date: "2024-01-13",
-    xp: 100
-  }
-]
-
-const upcomingEvents = [
-  {
-    id: "live-session",
-    title: { fr: "Session live: Expression orale", en: "Live Session: Oral Expression" },
-    time: "18:00",
-    date: { fr: "Aujourd'hui", en: "Today" },
-    participants: 15,
-    maxParticipants: 20,
-    type: "live",
-    color: "#E74C3C",
-    level: "B2"
-  },
-  {
-    id: "weekly-challenge",
-    title: { fr: "Défi hebdomadaire: Grammaire", en: "Weekly Challenge: Grammar" },
-    time: "09:00",
-    date: { fr: "Demain", en: "Tomorrow" },
-    participants: 245,
-    maxParticipants: 500,
-    type: "challenge",
-    color: "#007BFF",
-    level: "A2-C1"
-  }
-]
-
+const recentAchievements: any[] = []
+const upcomingEvents: any[] = []
 const weeklyStats = {
-  studyTime: 180, // minutes
-  testsCompleted: 12,
-  averageScore: 85,
-  streak: 7,
-  xpEarned: 320
+  studyTime: 0, // minutes
+  testsCompleted: 0,
+  averageScore: 0,
+  streak: 0,
+  xpEarned: 0
 }
 
 export default function Snapshot() {
@@ -221,7 +168,13 @@ export default function Snapshot() {
             </div>
             
             <div className="space-y-4">
-              {recentAchievements.map((achievement, index) => {
+              {recentAchievements.length === 0 ? (
+                <div className="text-center py-8 text-muted-foreground">
+                  <Trophy className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                  <p className="text-sm">{lang === "fr" ? "Aucune réussite récente" : "No recent achievements"}</p>
+                </div>
+              ) : (
+                recentAchievements.map((achievement, index) => {
                 const Icon = achievement.icon
                 return (
                   <div 
@@ -251,7 +204,8 @@ export default function Snapshot() {
             </div>
           </div>
                 )
-              })}
+                })
+              )}
               
               <div className="pt-4 border-t border-gray-200/30 dark:border-gray-800/10">
                 <div className="flex items-center justify-between">
@@ -281,7 +235,13 @@ export default function Snapshot() {
             </div>
             
             <div className="space-y-4">
-              {upcomingEvents.map((event) => (
+              {upcomingEvents.length === 0 ? (
+                <div className="text-center py-8 text-muted-foreground">
+                  <Calendar className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                  <p className="text-sm">{lang === "fr" ? "Aucun événement à venir" : "No upcoming events"}</p>
+                </div>
+              ) : (
+                upcomingEvents.map((event) => (
                 <div 
                   key={event.id} 
                   className="p-4 rounded-xl border border-gray-200 dark:border-gray-700/50 hover:shadow-md transition-all duration-300 hover:border-gray-200 dark:border-gray-700"
@@ -337,7 +297,8 @@ export default function Snapshot() {
                     />
                   </div>
                 </div>
-              ))}
+                ))
+              )}
               
               <Link href="/live">
                 <Button variant="outline" className="w-full gap-2 mt-4">

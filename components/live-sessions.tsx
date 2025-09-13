@@ -32,72 +32,8 @@ import {
   Sparkles
 } from "lucide-react"
 
-// Mock active sessions - in real app, this would come from API/WebSocket
-const mockActiveSessions = [
-  {
-    id: "session-1",
-    title: "Atelier d'expression orale B2",
-    instructor: "Dr. Marie Dubois",
-    instructorAvatar: "/instructor1.jpg",
-    type: "expression_orale",
-    level: "B2",
-    startTime: "18:00",
-    endTime: "19:30",
-    currentParticipants: 15,
-    maxParticipants: 20,
-    duration: 90,
-    status: "live",
-    viewers: 156,
-    likes: 23,
-    comments: 8,
-    language: "fr",
-    description: "Session interactive pour perfectionner votre expression orale avec des exercices pratiques",
-    tags: ["TCF", "Expression orale", "Conversation"],
-    difficulty: "intermediate"
-  },
-  {
-    id: "session-2", 
-    title: "Grammar Masterclass A2-B1",
-    instructor: "Prof. James Wilson",
-    instructorAvatar: "/instructor2.jpg",
-    type: "grammaire",
-    level: "A2-B1",
-    startTime: "19:00",
-    endTime: "20:00",
-    currentParticipants: 8,
-    maxParticipants: 15,
-    duration: 60,
-    status: "starting_soon",
-    viewers: 89,
-    likes: 12,
-    comments: 3,
-    language: "en",
-    description: "Comprehensive grammar review with practical exercises and real-time feedback",
-    tags: ["Grammar", "TEF", "Fundamentals"],
-    difficulty: "beginner"
-  },
-  {
-    id: "session-3",
-    title: "Simulation TCF Complète",
-    instructor: "Dr. Sophie Martin",
-    instructorAvatar: "/instructor3.jpg", 
-    type: "simulation",
-    level: "B1-C1",
-    startTime: "20:00",
-    endTime: "21:30",
-    currentParticipants: 12,
-    maxParticipants: 25,
-    duration: 90,
-    status: "scheduled",
-    viewers: 234,
-    likes: 45,
-    comments: 15,
-    language: "fr",
-    description: "Simulation complète d'examen TCF avec correction en temps réel",
-    tags: ["TCF", "Simulation", "Examen"],
-    difficulty: "advanced"
-  }
-]
+// No mock data - sessions will be loaded from backend
+const mockActiveSessions: any[] = []
 
 export default function LiveSessions() {
   const { lang, t } = useLang()
@@ -126,9 +62,45 @@ export default function LiveSessions() {
     return timeDiff <= 2 * 60 * 60 * 1000 && timeDiff > 0 // Within 2 hours
   })
 
-  // Don't render if no active sessions
+  // Show empty state if no active sessions
   if (visibleSessions.length === 0) {
-    return null
+    return (
+      <section id="live-sessions" className="py-8">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-red-500/10 rounded-lg">
+              <Video className="h-6 w-6 text-red-500" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold font-[var(--font-poppins)]">
+                {lang === "fr" ? "Sessions Live" : "Live Sessions"}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {lang === "fr" ? "Rejoignez nos experts en temps réel" : "Join our experts in real-time"}
+              </p>
+            </div>
+          </div>
+          <Link href="/live">
+            <Button variant="outline" className="gap-2">
+              {lang === "fr" ? "Voir tout" : "View all"}
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+
+        <div className="text-center py-12">
+          <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+            <Video className="w-8 h-8 text-muted-foreground" />
+          </div>
+          <h3 className="text-lg font-semibold mb-2 text-foreground">
+            {lang === "fr" ? "Aucune session live" : "No live sessions"}
+          </h3>
+          <p className="text-muted-foreground">
+            {lang === "fr" ? "Les sessions live seront bientôt disponibles" : "Live sessions will be available soon"}
+          </p>
+        </div>
+      </section>
+    )
   }
 
   const getStatusBadge = (status: string) => {

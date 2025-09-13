@@ -11,7 +11,11 @@ import { useLanguage } from "@/components/language-provider"
 import { ArrowLeft, ImageIcon, Video, Smile, MapPin, Users, Globe, Lock, X } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-export default function CreatePostPage() {
+interface CreatePostPageProps {
+  role?: "admin" | "senior" | "content" | "junior"
+}
+
+export default function CreatePostPage({ role: propRole }: CreatePostPageProps = {}) {
   const { t } = useLanguage()
   const router = useRouter()
   const [postContent, setPostContent] = useState("")
@@ -21,6 +25,9 @@ export default function CreatePostPage() {
   const [isPosting, setIsPosting] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const videoInputRef = useRef<HTMLInputElement>(null)
+  
+  // Determine current role
+  const currentRole = propRole || "senior"
 
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || [])
@@ -83,7 +90,12 @@ export default function CreatePostPage() {
               <span className="text-white font-semibold">M</span>
             </div>
             <div>
-              <CardTitle className="text-foreground text-lg">Manager</CardTitle>
+              <CardTitle className="text-foreground text-lg">
+                {currentRole === "admin" ? t("Admin", "Admin") : 
+                 currentRole === "senior" ? t("Manager", "Manager") :
+                 currentRole === "content" ? t("Content Manager", "Content Manager") :
+                 t("Junior Manager", "Junior Manager")}
+              </CardTitle>
               <div className="flex items-center space-x-2">
                 <Select value={privacy} onValueChange={setPrivacy}>
                   <SelectTrigger className="w-32 h-8 bg-input border-gray-200 dark:border-gray-700 text-foreground">

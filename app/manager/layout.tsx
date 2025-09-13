@@ -33,11 +33,13 @@ import {
   Globe,
   Sun,
   Moon,
+  MessageSquare,
+  Store,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface ManagerRole {
-  role: "junior" | "content" | "senior"
+  role: "junior" | "content" | "senior" | "admin"
   name: string
   email: string
   permissions: {
@@ -98,7 +100,7 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
         hostLiveSessions: true,
         moderateContent: true,
         manageUsers: false,
-        viewAnalytics: true,
+        viewAnalytics: false, // Only admins can view analytics
         exportData: false,
       },
     },
@@ -113,7 +115,22 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
         hostLiveSessions: true,
         moderateContent: true,
         manageUsers: true,
-        viewAnalytics: true,
+        viewAnalytics: false, // Only admins can view analytics
+        exportData: true,
+      },
+    },
+    admin: {
+      role: "admin" as const,
+      name: "Admin User",
+      email: "admin@tcf-tef.com",
+      permissions: {
+        createCourses: true,
+        createTests: true,
+        createTestCorrections: true,
+        hostLiveSessions: true,
+        moderateContent: true,
+        manageUsers: true,
+        viewAnalytics: true, // Only admins can view analytics
         exportData: true,
       },
     },
@@ -125,6 +142,14 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
 
   const getRoleInfo = (role: string) => {
     switch (role) {
+      case "admin":
+        return {
+          label: t("manager.role.admin", "Admin"),
+          icon: Crown,
+          color: "from-red-500 to-pink-600",
+          bgColor: "bg-red-500/10",
+          textColor: "text-red-400",
+        }
       case "senior":
         return {
           label: t("manager.role.senior", "Senior Manager"),
@@ -214,6 +239,13 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
       icon: UserPlus,
       current: pathname.startsWith("/manager/create-manager"),
       show: currentManager?.role === "senior",
+    },
+    {
+      name: t("manager.nav.marketplace", "Marketplace"),
+      href: "/manager/marketplace",
+      icon: Store,
+      current: pathname.startsWith("/manager/marketplace"),
+      show: currentManager?.role === "senior" || currentManager?.role === "admin",
     },
     {
       name: t("manager.nav.settings", "Settings"),
@@ -403,6 +435,16 @@ function ManagerLayoutInner({ children }: { children: React.ReactNode }) {
                     {notificationCount}
                   </span>
                 )}
+              </Button>
+            </Link>
+
+            {/* Messages */}
+            <Link href="/admin/messages">
+              <Button variant="ghost" size="sm" className="relative text-muted-foreground hover:text-foreground">
+                <MessageSquare className="w-5 h-5" />
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center">
+                  2
+                </span>
               </Button>
             </Link>
 

@@ -13,7 +13,7 @@ const tiles = [
     icon: GraduationCap, 
     color: "#8E44AD", 
     filter: "grammaire",
-    courses: 24,
+    courses: 0,
     level: "A1-C2",
     description: { fr: "Maîtrisez la grammaire française", en: "Master French grammar" }
   },
@@ -22,7 +22,7 @@ const tiles = [
     icon: Headphones, 
     color: "#007BFF", 
     filter: "comprehension-orale",
-    courses: 18,
+    courses: 0,
     level: "A2-C1",
     description: { fr: "Développez votre compréhension orale", en: "Develop your listening skills" }
   },
@@ -31,7 +31,7 @@ const tiles = [
     icon: FileText, 
     color: "#16A085", 
     filter: "comprehension-ecrite",
-    courses: 15,
+    courses: 0,
     level: "A1-C2",
     description: { fr: "Améliorez votre lecture", en: "Improve your reading" }
   },
@@ -40,7 +40,7 @@ const tiles = [
     icon: BookOpen, 
     color: "#2ECC71", 
     filter: "vocabulaire",
-    courses: 32,
+    courses: 0,
     level: "A1-C2",
     description: { fr: "Enrichissez votre vocabulaire", en: "Expand your vocabulary" }
   },
@@ -49,7 +49,7 @@ const tiles = [
     icon: PenSquare, 
     color: "#F39C12", 
     filter: "expression-ecrite",
-    courses: 12,
+    courses: 0,
     level: "B1-C2",
     description: { fr: "Perfectionnez votre écriture", en: "Perfect your writing" }
   },
@@ -58,7 +58,7 @@ const tiles = [
     icon: Mic, 
     color: "#9B59B6", 
     filter: "expression-orale",
-    courses: 16,
+    courses: 0,
     level: "A2-C2",
     description: { fr: "Parlez avec confiance", en: "Speak with confidence" }
   },
@@ -67,7 +67,7 @@ const tiles = [
     icon: Brain, 
     color: "#E74C3C", 
     filter: "tcf-tef",
-    courses: 8,
+    courses: 0,
     level: "B1-C2",
     description: { fr: "Méthodologie complète TCF/TEF", en: "Complete TCF/TEF methodology" }
   },
@@ -145,7 +145,7 @@ export default function CourseExplorer() {
                       <div className="flex items-center gap-1">
                         <Users className="h-4 w-4 text-muted-foreground" />
                         <span className="text-muted-foreground">
-                          {Math.floor(Math.random() * 500 + 100)}
+                          0
                         </span>
                       </div>
                     </div>
@@ -157,7 +157,7 @@ export default function CourseExplorer() {
                           {lang === "fr" ? "Progression" : "Progress"}
                         </span>
                         <span className="font-medium">
-                          {Math.floor(Math.random() * 100)}%
+                          0%
                         </span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-2">
@@ -165,7 +165,7 @@ export default function CourseExplorer() {
                           className="h-2 rounded-full transition-all duration-500"
                           style={{ 
                             backgroundColor: color,
-                            width: `${Math.floor(Math.random() * 100)}%`
+                            width: `0%`
                           }}
                         />
                       </div>

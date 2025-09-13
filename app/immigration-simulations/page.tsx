@@ -16,89 +16,9 @@ import {
 import { useLang } from "@/components/language-provider"
 import { useRouter } from "next/navigation"
 
-// Mock data for immigration countries
-const immigrationCountries = [
-  {
-    id: "france",
-    name: { fr: "France", en: "France" },
-    flag: "🇫🇷",
-    accent: "french",
-    description: { fr: "Immigration française avec accent français", en: "French immigration with French accent" },
-    programs: ["Visa Long Séjour", "Naturalisation", "Regroupement Familial"]
-  },
-  {
-    id: "canada",
-    name: { fr: "Canada", en: "Canada" },
-    flag: "🇨🇦",
-    accent: "quebecois",
-    description: { fr: "Immigration canadienne avec accent québécois", en: "Canadian immigration with Québécois accent" },
-    programs: ["Entrée Express", "Programme des Candidats des Provinces", "Regroupement Familial"]
-  }
-]
-
-// Mock data for simulation types
-const availableSimulations = [
-  {
-    id: "language-test",
-    name: { fr: "Test de Langue TCF/TEF", en: "TCF/TEF Language Test" },
-    description: { fr: "Simulation des examens officiels de langue française", en: "Simulation of official French language exams" },
-    icon: Languages,
-    difficulty: "A1-C2",
-    duration: "45-90 min",
-    type: "language-test",
-    features: [
-      "Questions officielles TCF/TEF",
-      "Évaluation CEFR automatique",
-      "Feedback détaillé par compétence",
-      "Simulation conditions réelles"
-    ]
-  },
-  {
-    id: "ai-interview",
-    name: { fr: "Entretien IA Immigration", en: "AI Immigration Interview" },
-    description: { fr: "Conversation avec un agent IA simulant un officier d'immigration", en: "Conversation with AI agent simulating immigration officer" },
-    icon: Brain,
-    difficulty: "A1-C2",
-    duration: "30-60 min",
-    type: "ai-interview",
-    features: [
-      "Agent IA conversationnel",
-      "Accent français/québécois",
-      "Questions d'immigration réalistes",
-      "Évaluation en temps réel"
-    ]
-  },
-  {
-    id: "provincial-programs",
-    name: { fr: "Programmes Provinciaux", en: "Provincial Programs" },
-    description: { fr: "Simulations spécifiques aux programmes provinciaux (Québec, etc.)", en: "Specific simulations for provincial programs (Quebec, etc.)" },
-    icon: Building2,
-    difficulty: "B1-C1",
-    duration: "40-75 min",
-    type: "provincial",
-    features: [
-      "Programmes spécifiques Québec",
-      "Questions régionales",
-      "Critères provinciaux",
-      "Simulation entretien local"
-    ]
-  },
-  {
-    id: "eligibility-calculator",
-    name: { fr: "Calculateur d'Éligibilité", en: "Eligibility Calculator" },
-    description: { fr: "Outils de calcul des points et vérification d'éligibilité", en: "Tools to calculate points and check eligibility" },
-    icon: Calculator,
-    difficulty: "Tous niveaux",
-    duration: "20-45 min",
-    type: "calculator",
-    features: [
-      "Calcul points CRS/immigration",
-      "Scénarios multiples",
-      "Recommandations personnalisées",
-      "Simulation conditions réelles"
-    ]
-  }
-]
+// Empty data arrays - no mock data
+const immigrationCountries: any[] = []
+const availableSimulations: any[] = []
 
 export default function ImmigrationSimulationsPage() {
   const { lang } = useLang()
@@ -180,27 +100,41 @@ export default function ImmigrationSimulationsPage() {
             </p>
           </div>
           
-          <div className="flex flex-wrap gap-4 justify-center">
-            {immigrationCountries.map((country) => (
-              <Button
-                key={country.id}
-                onClick={() => setSelectedCountry(country.id as 'france' | 'canada')}
-                variant={selectedCountry === country.id ? "default" : "outline"}
-                size="lg"
-                className={`gap-3 transition-all ${
-                  selectedCountry === country.id 
-                    ? 'bg-blue-600 hover:bg-blue-700' 
-                    : 'hover:bg-muted'
-                }`}
-              >
-                <span className="text-2xl">{country.flag}</span>
-                <span className="text-lg">{country.name[lang]}</span>
-                {selectedCountry === country.id && (
-                  <CheckCircle className="h-5 w-5" />
-                )}
-              </Button>
-            ))}
-          </div>
+          {immigrationCountries.length === 0 ? (
+            <div className="text-center py-12">
+              <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                <Globe className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2 text-foreground">
+                {t("Aucun pays disponible", "No countries available")}
+              </h3>
+              <p className="text-muted-foreground">
+                {t("Les options de pays d'immigration seront bientôt disponibles", "Immigration country options will be available soon")}
+              </p>
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-4 justify-center">
+              {immigrationCountries.map((country) => (
+                <Button
+                  key={country.id}
+                  onClick={() => setSelectedCountry(country.id as 'france' | 'canada')}
+                  variant={selectedCountry === country.id ? "default" : "outline"}
+                  size="lg"
+                  className={`gap-3 transition-all ${
+                    selectedCountry === country.id 
+                      ? 'bg-blue-600 hover:bg-blue-700' 
+                      : 'hover:bg-muted'
+                  }`}
+                >
+                  <span className="text-2xl">{country.flag}</span>
+                  <span className="text-lg">{country.name[lang]}</span>
+                  {selectedCountry === country.id && (
+                    <CheckCircle className="h-5 w-5" />
+                  )}
+                </Button>
+              ))}
+            </div>
+          )}
 
           {/* Country Info */}
           {selectedCountryData && (
@@ -286,60 +220,80 @@ export default function ImmigrationSimulationsPage() {
           </div>
 
           {/* Simulations Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
-            {filteredSimulations.map((simulation) => {
-              const IconComponent = simulation.icon
-              return (
-                <Card key={simulation.id} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 hover:border-blue-200">
-                  <CardHeader className="pb-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/20">
-                        <IconComponent className="h-6 w-6 text-blue-600" />
-                      </div>
-                      <Badge variant="secondary" className="text-xs">
-                        {simulation.difficulty}
-                      </Badge>
-                    </div>
-                    <CardTitle className="text-lg mb-2 line-clamp-2">
-                      {simulation.name[lang]}
-                    </CardTitle>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {simulation.description[lang]}
-                    </p>
-                  </CardHeader>
-                  
-                  <CardContent className="pt-0">
-                    <div className="space-y-3 mb-6">
-                      {simulation.features.map((feature, index) => (
-                        <div key={index} className="flex items-center gap-2">
-                          <CheckCircle className="h-4 w-4 text-green-600" />
-                          <span className="text-sm">{feature}</span>
+          {filteredSimulations.length === 0 ? (
+            <div className="text-center py-16">
+              <div className="w-20 h-20 mx-auto mb-6 bg-muted/50 rounded-full flex items-center justify-center">
+                <Target className="w-10 h-10 text-muted-foreground" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-foreground">
+                {t("Aucune simulation disponible", "No simulations available")}
+              </h3>
+              <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+                {t("Les simulations d'immigration seront bientôt disponibles. Revenez plus tard pour découvrir nos outils de préparation.", "Immigration simulations will be available soon. Check back later to discover our preparation tools.")}
+              </p>
+              <Button asChild>
+                <a href="/abonnement">
+                  <Crown className="h-4 w-4 mr-2" />
+                  {t("Voir les abonnements", "View subscriptions")}
+                </a>
+              </Button>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+              {filteredSimulations.map((simulation) => {
+                const IconComponent = simulation.icon
+                return (
+                  <Card key={simulation.id} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 cursor-pointer border-2 hover:border-blue-200">
+                    <CardHeader className="pb-4">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/20">
+                          <IconComponent className="h-6 w-6 text-blue-600" />
                         </div>
-                      ))}
-                    </div>
-                    
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Clock className="h-4 w-4" />
-                        {simulation.duration}
+                        <Badge variant="secondary" className="text-xs">
+                          {simulation.difficulty}
+                        </Badge>
                       </div>
-                      <Badge variant="outline" className="text-xs">
-                        {simulation.type}
-                      </Badge>
-                    </div>
+                      <CardTitle className="text-lg mb-2 line-clamp-2">
+                        {simulation.name[lang]}
+                      </CardTitle>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {simulation.description[lang]}
+                      </p>
+                    </CardHeader>
+                    
+                    <CardContent className="pt-0">
+                      <div className="space-y-3 mb-6">
+                        {simulation.features.map((feature, index) => (
+                          <div key={index} className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-sm">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+                      
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <Clock className="h-4 w-4" />
+                          {simulation.duration}
+                        </div>
+                        <Badge variant="outline" className="text-xs">
+                          {simulation.type}
+                        </Badge>
+                      </div>
 
-                    <Button 
-                      onClick={() => handleSimulationStart(simulation.id)}
-                      className="w-full gap-2 transition-all hover:scale-105 bg-blue-600 hover:bg-blue-700"
-                    >
-                      <Play className="h-4 w-4" />
-                      {t("Commencer la Simulation", "Start Simulation")}
-                    </Button>
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
+                      <Button 
+                        onClick={() => handleSimulationStart(simulation.id)}
+                        className="w-full gap-2 transition-all hover:scale-105 bg-blue-600 hover:bg-blue-700"
+                      >
+                        <Play className="h-4 w-4" />
+                        {t("Commencer la Simulation", "Start Simulation")}
+                      </Button>
+                    </CardContent>
+                  </Card>
+                )
+              })}
+            </div>
+          )}
         </div>
       </section>
 

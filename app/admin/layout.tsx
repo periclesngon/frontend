@@ -27,6 +27,8 @@ import {
   Rss,
   Shield,
   BarChart3,
+  MessageSquare,
+  Store,
 } from "lucide-react"
 import { Suspense } from "react"
 import { useLanguage } from "@/components/language-provider"
@@ -43,6 +45,7 @@ const navigation = [
   { name: "Étudiants", nameEn: "Students", href: "/admin/students", icon: Users },
   { name: "Modération", nameEn: "Moderation", href: "/admin/moderation", icon: Shield },
   { name: "Analytics", nameEn: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+  { name: "Marketplace", nameEn: "Marketplace", href: "/admin/marketplace", icon: Store },
   { name: "Abonnements", nameEn: "Subscriptions", href: "/admin/subscriptions", icon: CreditCard },
   { name: "Paramètres", nameEn: "Settings", href: "/admin/settings", icon: Settings },
 ]
@@ -213,6 +216,16 @@ export default function AdminLayout({
                     <Bell className="w-5 h-5" />
                     <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center">
                       <span className="text-white text-xs">3</span>
+                    </span>
+                  </Button>
+                </Link>
+
+                {/* Messages */}
+                <Link href="/admin/messages">
+                  <Button variant="ghost" size="sm" className="relative text-muted-foreground hover:text-foreground">
+                    <MessageSquare className="w-5 h-5" />
+                    <span className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full text-xs flex items-center justify-center">
+                      <span className="text-white text-xs">5</span>
                     </span>
                   </Button>
                 </Link>

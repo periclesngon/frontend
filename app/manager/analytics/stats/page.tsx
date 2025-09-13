@@ -8,50 +8,36 @@ import { useLanguage } from "@/components/language-provider"
 import { ArrowLeft, BarChart3, Users, Eye, Heart, MessageCircle, Star, Download } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-export default function ManagerStatsPage() {
+interface ManagerStatsPageProps {
+  role?: "admin" | "senior" | "content" | "junior"
+}
+
+export default function ManagerStatsPage({ role: propRole }: ManagerStatsPageProps = {}) {
   const { t } = useLanguage()
   const router = useRouter()
   const [timeRange, setTimeRange] = useState("30d")
   const [contentType, setContentType] = useState("all")
+  
+  // Determine current role
+  const currentRole = propRole || "senior"
 
+  // Empty data - ready for backend integration
   const statsData = {
     overview: {
-      totalViews: 12847,
-      totalLikes: 1234,
-      totalComments: 567,
-      averageRating: 4.6,
-      totalContent: 23,
-      activeUsers: 892,
+      totalViews: 0,
+      totalLikes: 0,
+      totalComments: 0,
+      averageRating: 0,
+      totalContent: 0,
+      activeUsers: 0,
     },
     trends: {
-      viewsGrowth: 15.3,
-      likesGrowth: 8.7,
-      commentsGrowth: 12.1,
-      ratingGrowth: 2.4,
+      viewsGrowth: 0,
+      likesGrowth: 0,
+      commentsGrowth: 0,
+      ratingGrowth: 0,
     },
-    topContent: [
-      {
-        title: "Grammaire française avancée",
-        views: 2456,
-        likes: 234,
-        rating: 4.8,
-        type: "course",
-      },
-      {
-        title: "Test de compréhension orale B1",
-        views: 1892,
-        likes: 189,
-        rating: 4.7,
-        type: "test",
-      },
-      {
-        title: "Vocabulaire du quotidien",
-        views: 1654,
-        likes: 167,
-        rating: 4.9,
-        type: "video",
-      },
-    ],
+    topContent: [],
   }
 
   return (

@@ -17,37 +17,33 @@ import {
   Settings,
 } from "lucide-react"
 
-export default function ManagerAudiencePage() {
+interface ManagerAudiencePageProps {
+  role?: "admin" | "senior" | "content" | "junior"
+}
+
+export default function ManagerAudiencePage({ role: propRole }: ManagerAudiencePageProps = {}) {
   const { t } = useLanguage()
   const router = useRouter()
+  
+  // Determine current role
+  const currentRole = propRole || "senior"
 
+  // Empty data - ready for backend integration
   const audienceData = {
     overview: {
-      totalFollowers: 1247,
-      newFollowers: 89,
-      unfollowers: 12,
-      engagementRate: 8.4,
+      totalFollowers: 0,
+      newFollowers: 0,
+      unfollowers: 0,
+      engagementRate: 0,
     },
     demographics: {
-      levels: [
-        { level: "A1", count: 234, percentage: 18.8 },
-        { level: "A2", count: 312, percentage: 25.0 },
-        { level: "B1", count: 398, percentage: 31.9 },
-        { level: "B2", count: 203, percentage: 16.3 },
-        { level: "C1", count: 78, percentage: 6.3 },
-        { level: "C2", count: 22, percentage: 1.8 },
-      ],
-      subscriptions: [
-        { plan: "Gratuit", count: 456, percentage: 36.6 },
-        { plan: "Essentiel", count: 523, percentage: 41.9 },
-        { plan: "Premium", count: 198, percentage: 15.9 },
-        { plan: "Pro+", count: 70, percentage: 5.6 },
-      ],
+      levels: [],
+      subscriptions: [],
     },
     engagement: {
-      mostActiveHours: ["14:00-16:00", "19:00-21:00"],
-      topInteractions: ["likes", "comments", "shares"],
-      averageSessionTime: "12m 34s",
+      mostActiveHours: [],
+      topInteractions: [],
+      averageSessionTime: "0m 0s",
     },
   }
 
@@ -72,10 +68,6 @@ export default function ManagerAudiencePage() {
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
               <Mail className="w-4 h-4 mr-2" />
               {t("Envoyer message", "Send Message")}
-            </Button>
-            <Button variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent text-foreground hover:bg-muted">
-              <Settings className="w-4 h-4 mr-2" />
-              {t("Paramètres", "Settings")}
             </Button>
           </div>
         </div>

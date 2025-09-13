@@ -46,80 +46,7 @@ export default function DownloadPage() {
   // Mock user subscription - in real app, this would come from user context
   const userSubscription: SubscriptionTier = "premium"
 
-  const downloadItems: DownloadItem[] = [
-    {
-      id: "1",
-      title: t("download.content.grammar.title"),
-      description: t("download.content.grammar.description"),
-      type: "pdf",
-      level: "B1-C2",
-      size: "2.4 MB",
-      requiredTier: "essential",
-      image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop&crop=center",
-      downloadCount: 1247,
-      rating: 4.8,
-    },
-    {
-      id: "2",
-      title: t("download.content.listening.title"),
-      description: t("download.content.listening.description"),
-      type: "video",
-      level: "A2",
-      size: "450 MB",
-      requiredTier: "premium",
-      image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=300&fit=crop&crop=center",
-      downloadCount: 892,
-      rating: 4.9,
-    },
-    {
-      id: "3",
-      title: t("download.content.writing.title"),
-      description: t("download.content.writing.description"),
-      type: "exercise",
-      level: "C1-C2",
-      size: "1.8 MB",
-      requiredTier: "pro+",
-      image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400&h=300&fit=crop&crop=center",
-      downloadCount: 634,
-      rating: 4.7,
-    },
-    {
-      id: "4",
-      title: t("download.content.pronunciation.title"),
-      description: t("download.content.pronunciation.description"),
-      type: "audio",
-      level: "B1-B2",
-      size: "180 MB",
-      requiredTier: "essential",
-      image: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=400&h=300&fit=crop&crop=center",
-      downloadCount: 1156,
-      rating: 4.6,
-    },
-    {
-      id: "5",
-      title: t("download.content.mockexams.title"),
-      description: t("download.content.mockexams.description"),
-      type: "pdf",
-      level: "A1-C2",
-      size: "5.2 MB",
-      requiredTier: "premium",
-      image: "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=400&h=300&fit=crop&crop=center",
-      downloadCount: 2103,
-      rating: 4.9,
-    },
-    {
-      id: "6",
-      title: t("download.content.vocabulary.title"),
-      description: t("download.content.vocabulary.description"),
-      type: "video",
-      level: "B2-C2",
-      size: "720 MB",
-      requiredTier: "pro+",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=center",
-      downloadCount: 445,
-      rating: 4.8,
-    },
-  ]
+  const downloadItems: DownloadItem[] = []
 
   const getTypeIcon = (type: ContentType) => {
     switch (type) {
@@ -241,87 +168,91 @@ export default function DownloadPage() {
         </div>
 
         {/* Download Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => {
-            const hasAccess = canDownload(item.requiredTier)
-
-            return (
-              <Card key={item.id} className="bg-card border-gray-200 dark:border-gray-700 overflow-hidden">
-                <div className="relative">
-                  <img src={item.image || "/placeholder.svg"} alt={item.title} className="w-full h-48 object-cover" />
-                  <div className="absolute top-2 left-2">
-                    <Badge className={getTierColor(item.requiredTier)}>
-                      {getTierIcon(item.requiredTier)}
-                      <span className="ml-1 capitalize">{t(`subscription.${item.requiredTier}`)}</span>
-                    </Badge>
-                  </div>
-                  <div className="absolute top-2 right-2">
-                    <Badge variant="secondary" className="bg-background/80">
-                      {getTypeIcon(item.type)}
-                      <span className="ml-1">{item.type.toUpperCase()}</span>
-                    </Badge>
-                  </div>
-                  {!hasAccess && (
-                    <div className="absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center">
-                      <Lock className="h-8 w-8 text-muted-foreground" />
-                    </div>
-                  )}
-                </div>
-
-                <CardHeader>
-                  <CardTitle className="text-lg text-foreground line-clamp-2">{item.title}</CardTitle>
-                  <CardDescription className="text-muted-foreground line-clamp-2">{item.description}</CardDescription>
-                </CardHeader>
-
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">
-                      {t("common.level")}: <span className="font-medium">{item.level}</span>
-                    </span>
-                    <span className="text-muted-foreground">{item.size}</span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">
-                      ⭐ {item.rating} • {item.downloadCount.toLocaleString()} {t("download.downloads")}
-                    </span>
-                  </div>
-
-                  <Button className="w-full" disabled={!hasAccess} variant={hasAccess ? "default" : "outline"}>
-                    {hasAccess ? (
-                      <>
-                        <Download className="h-4 w-4 mr-2" />
-                        {t("download.button")}
-                      </>
-                    ) : (
-                      <>
-                        <Lock className="h-4 w-4 mr-2" />
-                        {t("download.locked")}
-                      </>
-                    )}
-                  </Button>
-                </CardContent>
-              </Card>
-            )
-          })}
-        </div>
-
-        {filteredItems.length === 0 && (
-          <div className="text-center py-12">
-            <div className="text-muted-foreground mb-4">{t("download.noResults")}</div>
-            <p className="text-sm text-muted-foreground mb-4">{t("download.noResults.description")}</p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setSearchQuery("")
-                setSelectedType("all")
-                setSelectedLevel("all")
-              }}
-            >
-              {t("common.filter")} {t("common.cancel")}
+        {filteredItems.length === 0 ? (
+          <div className="text-center py-16">
+            <div className="w-20 h-20 mx-auto mb-6 bg-muted/50 rounded-full flex items-center justify-center">
+              <Download className="w-10 h-10 text-muted-foreground" />
+            </div>
+            <h3 className="text-xl font-semibold mb-3 text-foreground">
+              {t("Aucun contenu disponible", "No content available")}
+            </h3>
+            <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+              {t("Les contenus téléchargeables seront bientôt disponibles. Revenez plus tard pour découvrir nos ressources d'apprentissage.", "Downloadable content will be available soon. Check back later to discover our learning resources.")}
+            </p>
+            <Button asChild>
+              <a href="/abonnement">
+                <Crown className="h-4 w-4 mr-2" />
+                {t("Voir les abonnements", "View subscriptions")}
+              </a>
             </Button>
           </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredItems.map((item) => {
+              const hasAccess = canDownload(item.requiredTier)
+
+              return (
+                <Card key={item.id} className="bg-card border-gray-200 dark:border-gray-700 overflow-hidden">
+                  <div className="relative">
+                    <img src={item.image || "/placeholder.svg"} alt={item.title} className="w-full h-48 object-cover" />
+                    <div className="absolute top-2 left-2">
+                      <Badge className={getTierColor(item.requiredTier)}>
+                        {getTierIcon(item.requiredTier)}
+                        <span className="ml-1 capitalize">{t(`subscription.${item.requiredTier}`)}</span>
+                      </Badge>
+                    </div>
+                    <div className="absolute top-2 right-2">
+                      <Badge variant="secondary" className="bg-background/80">
+                        {getTypeIcon(item.type)}
+                        <span className="ml-1">{item.type.toUpperCase()}</span>
+                      </Badge>
+                    </div>
+                    {!hasAccess && (
+                      <div className="absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center">
+                        <Lock className="h-8 w-8 text-muted-foreground" />
+                      </div>
+                    )}
+                  </div>
+
+                  <CardHeader>
+                    <CardTitle className="text-lg text-foreground line-clamp-2">{item.title}</CardTitle>
+                    <CardDescription className="text-muted-foreground line-clamp-2">{item.description}</CardDescription>
+                  </CardHeader>
+
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">
+                        {t("common.level")}: <span className="font-medium">{item.level}</span>
+                      </span>
+                      <span className="text-muted-foreground">{item.size}</span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">
+                        ⭐ {item.rating} • {item.downloadCount.toLocaleString()} {t("download.downloads")}
+                      </span>
+                    </div>
+
+                    <Button className="w-full" disabled={!hasAccess} variant={hasAccess ? "default" : "outline"}>
+                      {hasAccess ? (
+                        <>
+                          <Download className="h-4 w-4 mr-2" />
+                          {t("download.button")}
+                        </>
+                      ) : (
+                        <>
+                          <Lock className="h-4 w-4 mr-2" />
+                          {t("download.locked")}
+                        </>
+                      )}
+                    </Button>
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
         )}
+
       </main>
     </PageShell>
   )

@@ -13,105 +13,8 @@ import { useLang } from "@/components/language-provider"
 import type { SubscriptionTier } from "@/components/test-data"
 import Link from "next/link"
 
-// Mock test results data with new categories
-const mockResults = [
-  {
-    id: "result-1",
-    testId: "tcf-a2-grammar",
-    testTitle: "TCF A2 Grammaire",
-    testTitleEn: "TCF A2 Grammar",
-    type: "tcf",
-    category: "grammaire",
-    level: "A2",
-    score: 85,
-    maxScore: 100,
-    percentage: 85,
-    duration: 15,
-    completedAt: "2024-03-20T14:30:00Z",
-    requiredTier: "free" as SubscriptionTier,
-    sections: [
-      { name: "Conjugaison", nameEn: "Conjugation", score: 18, maxScore: 20 },
-      { name: "Syntaxe", nameEn: "Syntax", score: 16, maxScore: 20 },
-      { name: "Accord", nameEn: "Agreement", score: 19, maxScore: 20 },
-      { name: "Temps", nameEn: "Tenses", score: 17, maxScore: 20 },
-    ],
-    feedback: "Excellent travail en grammaire ! Vous maîtrisez bien les bases du niveau A2.",
-    feedbackEn: "Excellent grammar work! You have a good grasp of A2 level basics.",
-    hasAIFeedback: true,
-  },
-  {
-    id: "result-2",
-    testId: "tef-b1-expression-ecrite",
-    testTitle: "TEF B1 Expression écrite",
-    testTitleEn: "TEF B1 Written Expression",
-    type: "tef",
-    category: "expression-ecrite",
-    level: "B1",
-    score: 72,
-    maxScore: 100,
-    percentage: 72,
-    duration: 120,
-    completedAt: "2024-03-18T10:15:00Z",
-    requiredTier: "essential" as SubscriptionTier,
-    sections: [
-      { name: "Structure", nameEn: "Structure", score: 15, maxScore: 20 },
-      { name: "Vocabulaire", nameEn: "Vocabulary", score: 17, maxScore: 20 },
-      { name: "Cohérence", nameEn: "Coherence", score: 14, maxScore: 20 },
-      { name: "Correction", nameEn: "Accuracy", score: 16, maxScore: 20 },
-    ],
-    feedback: "Bon niveau B1 en expression écrite. Travaillez la cohérence textuelle.",
-    feedbackEn: "Good B1 level in written expression. Work on textual coherence.",
-    hasAIFeedback: true,
-  },
-  {
-    id: "result-3",
-    testId: "tcf-a2-expression-orale",
-    testTitle: "TCF A2 Expression orale",
-    testTitleEn: "TCF A2 Oral Expression",
-    type: "tcf",
-    category: "expression-orale",
-    level: "A2",
-    score: 78,
-    maxScore: 100,
-    percentage: 78,
-    duration: 30,
-    completedAt: "2024-03-15T16:45:00Z",
-    requiredTier: "premium" as SubscriptionTier,
-    sections: [
-      { name: "Prononciation", nameEn: "Pronunciation", score: 19, maxScore: 25 },
-      { name: "Fluidité", nameEn: "Fluency", score: 20, maxScore: 25 },
-      { name: "Vocabulaire", nameEn: "Vocabulary", score: 18, maxScore: 25 },
-      { name: "Grammaire", nameEn: "Grammar", score: 21, maxScore: 25 },
-    ],
-    feedback: "Très bon résultat en expression orale ! Continuez à pratiquer.",
-    feedbackEn: "Very good result in oral expression! Keep practicing.",
-    hasAIFeedback: false,
-  },
-  {
-    id: "result-4",
-    testId: "tef-b2-vocabulaire",
-    testTitle: "TEF B2 Vocabulaire",
-    testTitleEn: "TEF B2 Vocabulary",
-    type: "tef",
-    category: "vocabulaire",
-    level: "B2",
-    score: 68,
-    maxScore: 100,
-    percentage: 68,
-    duration: 45,
-    completedAt: "2024-03-12T09:20:00Z",
-    requiredTier: "premium" as SubscriptionTier,
-    sections: [
-      { name: "Synonymes", nameEn: "Synonyms", score: 14, maxScore: 20 },
-      { name: "Expressions", nameEn: "Expressions", score: 16, maxScore: 20 },
-      { name: "Registres", nameEn: "Registers", score: 13, maxScore: 20 },
-      { name: "Collocations", nameEn: "Collocations", score: 15, maxScore: 20 },
-    ],
-    feedback: "Niveau B2 en vocabulaire. Travaillez les registres de langue et les collocations.",
-    feedbackEn: "B2 level in vocabulary. Work on language registers and collocations.",
-    hasAIFeedback: true,
-  },
-]
+// No mock data - results will be loaded from backend
+const mockResults: any[] = []
 
 const testTypeColors = {
   tcf: "#007BFF",
@@ -238,13 +141,13 @@ export default function TestResultsPage() {
             </div>
             <div className="rounded-xl border bg-card p-6 text-center">
               <div className="text-3xl font-bold text-[#2ECC71] mb-2">
-                {Math.round(mockResults.reduce((acc, r) => acc + r.percentage, 0) / mockResults.length)}%
+                {mockResults.length > 0 ? Math.round(mockResults.reduce((acc, r) => acc + r.percentage, 0) / mockResults.length) : 0}%
               </div>
               <div className="text-sm text-muted-foreground">{t("Score moyen", "Average score")}</div>
             </div>
             <div className="rounded-xl border bg-card p-6 text-center">
               <div className="text-3xl font-bold text-[#F39C12] mb-2">
-                {Math.max(...mockResults.map((r) => r.percentage))}%
+                {mockResults.length > 0 ? Math.max(...mockResults.map((r) => r.percentage)) : 0}%
               </div>
               <div className="text-sm text-muted-foreground">{t("Meilleur score", "Best score")}</div>
             </div>
@@ -365,155 +268,153 @@ export default function TestResultsPage() {
         </section>
 
         {/* Grouped Results */}
-        <div className="space-y-12">
-          {Object.entries(groupedResults).map(([tier, results]) => {
-            if (results.length === 0) return null
+        {mockResults.length > 0 ? (
+          <div className="space-y-12">
+            {Object.entries(groupedResults).map(([tier, results]) => {
+              if (results.length === 0) return null
 
-            const tierInfo = {
-              free: { labelFr: "Résultats Gratuits", labelEn: "Free Results", color: "#2ECC71" },
-              essential: { labelFr: "Résultats Essentiels", labelEn: "Essential Results", color: "#007BFF" },
-              premium: { labelFr: "Résultats Premium", labelEn: "Premium Results", color: "#F39C12" },
-              pro: { labelFr: "Résultats Pro", labelEn: "Pro Results", color: "#8E44AD" },
-            }[tier as keyof typeof groupedResults]
+              const tierInfo = {
+                free: { labelFr: "Résultats Gratuits", labelEn: "Free Results", color: "#2ECC71" },
+                essential: { labelFr: "Résultats Essentiels", labelEn: "Essential Results", color: "#007BFF" },
+                premium: { labelFr: "Résultats Premium", labelEn: "Premium Results", color: "#F39C12" },
+                pro: { labelFr: "Résultats Pro", labelEn: "Pro Results", color: "#8E44AD" },
+              }[tier as keyof typeof groupedResults]
 
-            return (
-              <section key={tier}>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-1 h-8 rounded-full" style={{ backgroundColor: tierInfo?.color }} />
-                  <div>
-                    <h2 className="text-xl font-semibold font-[var(--font-poppins)] text-foreground">
-                      {lang === "fr" ? tierInfo?.labelFr : tierInfo?.labelEn}
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                      {results.length} {t("résultats", "results")}
-                    </p>
+              return (
+                <section key={tier}>
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-1 h-8 rounded-full" style={{ backgroundColor: tierInfo?.color }} />
+                    <div>
+                      <h2 className="text-xl font-semibold font-[var(--font-poppins)] text-foreground">
+                        {lang === "fr" ? tierInfo?.labelFr : tierInfo?.labelEn}
+                      </h2>
+                      <p className="text-sm text-muted-foreground">
+                        {results.length} {t("résultats", "results")}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {results.map((result) => {
-                    const testTypeColor = testTypeColors[result.type as keyof typeof testTypeColors] || 
-                                         testTypeColors[result.category as keyof typeof testTypeColors]
-                    const scoreColor = getScoreColor(result.percentage)
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {results.map((result) => {
+                      const testTypeColor = testTypeColors[result.type as keyof typeof testTypeColors] || 
+                                           testTypeColors[result.category as keyof typeof testTypeColors]
+                      const scoreColor = getScoreColor(result.percentage)
 
-                    return (
-                      <div
-                        key={result.id}
-                        className="rounded-xl border bg-card p-6 hover:shadow-lg transition-all duration-200"
-                      >
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex items-center gap-3">
-                            <Badge className="text-white border-0 font-medium" style={{ backgroundColor: testTypeColor }}>
-                              {result.type.toUpperCase()} {result.level}
-                            </Badge>
-                            {result.hasAIFeedback && (
-                              <Badge variant="outline" className="gap-1">
-                                <Brain className="h-3 w-3" />
-                                IA
+                      return (
+                        <div
+                          key={result.id}
+                          className="rounded-xl border bg-card p-6 hover:shadow-lg transition-all duration-200"
+                        >
+                          <div className="flex items-start justify-between mb-4">
+                            <div className="flex items-center gap-3">
+                              <Badge className="text-white border-0 font-medium" style={{ backgroundColor: testTypeColor }}>
+                                {result.type.toUpperCase()} {result.level}
                               </Badge>
-                            )}
-                          </div>
-                          <div className="text-right">
-                            <div className="text-3xl font-bold" style={{ color: scoreColor }}>
-                              {result.percentage}%
+                              {result.hasAIFeedback && (
+                                <Badge variant="outline" className="gap-1">
+                                  <Brain className="h-3 w-3" />
+                                  IA
+                                </Badge>
+                              )}
                             </div>
-                            <div className="text-xs text-muted-foreground">
-                              {result.score}/{result.maxScore}
-                            </div>
-                          </div>
-                        </div>
-
-                        <h3 className="font-semibold text-lg mb-2 text-foreground">
-                          {lang === "fr" ? result.testTitle : result.testTitleEn}
-                        </h3>
-
-                        <div className="flex items-center gap-4 mb-4 text-sm text-muted-foreground">
-                          <div className="flex items-center gap-1">
-                            <Clock className="h-4 w-4" />
-                            {result.duration} min
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Calendar className="h-4 w-4" />
-                            {new Date(result.completedAt).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US")}
-                          </div>
-                          <Badge variant="outline" style={{ color: scoreColor }}>
-                            {getScoreLabel(result.percentage)}
-                          </Badge>
-                        </div>
-
-                        <div className="space-y-2 mb-4">
-                          {result.sections.map((section, index) => (
-                            <div key={index} className="flex items-center justify-between">
-                              <span className="text-sm text-foreground">{lang === "fr" ? section.name : section.nameEn}</span>
-                              <div className="flex items-center gap-2">
-                                <Progress value={(section.score / section.maxScore) * 100} className="w-20 h-2" />
-                                <span className="text-sm font-medium w-12 text-right text-foreground">
-                                  {section.score}/{section.maxScore}
-                                </span>
+                            <div className="text-right">
+                              <div className="text-3xl font-bold" style={{ color: scoreColor }}>
+                                {result.percentage}%
+                              </div>
+                              <div className="text-xs text-muted-foreground">
+                                {result.score}/{result.maxScore}
                               </div>
                             </div>
-                          ))}
-                        </div>
-
-                        {result.hasAIFeedback && (
-                          <div className="bg-muted/50 rounded-lg p-3 mb-4">
-                            <div className="flex items-center gap-2 mb-2">
-                              <Brain className="h-4 w-4 text-[#2ECC71]" />
-                              <span className="text-sm font-medium text-[#2ECC71]">
-                                {t("Feedback IA", "AI Feedback")}
-                              </span>
-                            </div>
-                            <p className="text-sm text-muted-foreground">
-                              {lang === "fr" ? result.feedback : result.feedbackEn}
-                            </p>
                           </div>
-                        )}
 
-                        <div className="grid grid-cols-3 gap-2">
-                          <Button variant="outline" size="sm" className="gap-1">
-                            <Eye className="h-3 w-3" />
-                            {t("Détails", "Details")}
-                          </Button>
-                          <Button variant="outline" size="sm" className="gap-1">
-                            <Download className="h-3 w-3" />
-                            {t("PDF", "PDF")}
-                          </Button>
-                          <Button size="sm" className="gap-1">
-                            <TrendingUp className="h-3 w-3" />
-                            {t("Refaire", "Retake")}
-                          </Button>
+                          <h3 className="font-semibold text-lg mb-2 text-foreground">
+                            {lang === "fr" ? result.testTitle : result.testTitleEn}
+                          </h3>
+
+                          <div className="flex items-center gap-4 mb-4 text-sm text-muted-foreground">
+                            <div className="flex items-center gap-1">
+                              <Clock className="h-4 w-4" />
+                              {result.duration} min
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" />
+                              {new Date(result.completedAt).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US")}
+                            </div>
+                            <Badge variant="outline" style={{ color: scoreColor }}>
+                              {getScoreLabel(result.percentage)}
+                            </Badge>
+                          </div>
+
+                          <div className="space-y-2 mb-4">
+                            {result.sections.map((section, index) => (
+                              <div key={index} className="flex items-center justify-between">
+                                <span className="text-sm text-foreground">{lang === "fr" ? section.name : section.nameEn}</span>
+                                <div className="flex items-center gap-2">
+                                  <Progress value={(section.score / section.maxScore) * 100} className="w-20 h-2" />
+                                  <span className="text-sm font-medium w-12 text-right text-foreground">
+                                    {section.score}/{section.maxScore}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          {result.hasAIFeedback && (
+                            <div className="bg-muted/50 rounded-lg p-3 mb-4">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Brain className="h-4 w-4 text-[#2ECC71]" />
+                                <span className="text-sm font-medium text-[#2ECC71]">
+                                  {t("Feedback IA", "AI Feedback")}
+                                </span>
+                              </div>
+                              <p className="text-sm text-muted-foreground">
+                                {lang === "fr" ? result.feedback : result.feedbackEn}
+                              </p>
+                            </div>
+                          )}
+
+                          <div className="grid grid-cols-3 gap-2">
+                            <Button variant="outline" size="sm" className="gap-1">
+                              <Eye className="h-3 w-3" />
+                              {t("Détails", "Details")}
+                            </Button>
+                            <Button variant="outline" size="sm" className="gap-1">
+                              <Download className="h-3 w-3" />
+                              {t("PDF", "PDF")}
+                            </Button>
+                            <Button size="sm" className="gap-1">
+                              <TrendingUp className="h-3 w-3" />
+                              {t("Refaire", "Retake")}
+                            </Button>
+                          </div>
                         </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              </section>
-            )
-          })}
-        </div>
-
-        {filteredResults.length === 0 && (
+                      )
+                    })}
+                  </div>
+                </section>
+              )
+            })}
+          </div>
+        ) : (
           <div className="text-center py-12">
-            <div className="text-muted-foreground mb-4">
-              <TrendingUp className="h-12 w-12 mx-auto mb-4" />
+            <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+              <TrendingUp className="w-8 h-8 text-muted-foreground" />
             </div>
-            <h3 className="text-lg font-semibold mb-2 text-foreground">{t("Aucun résultat trouvé", "No results found")}</h3>
+            <h3 className="text-lg font-semibold mb-2 text-foreground">
+              {t("Aucun résultat disponible", "No results available")}
+            </h3>
             <p className="text-muted-foreground mb-4">
-              {t("Essayez de modifier vos critères de recherche", "Try adjusting your search criteria")}
+              {t("Commencez par passer des tests pour voir vos résultats ici", "Start by taking tests to see your results here")}
             </p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setSearchQuery("")
-                setSelectedTypes([])
-                setSelectedLevels([])
-                setSelectedTier("all")
-              }}
-            >
-              {t("Réinitialiser les filtres", "Reset filters")}
-            </Button>
+            <Link href="/tests">
+              <Button className="gap-2">
+                <BarChart3 className="h-4 w-4" />
+                {t("Passer un test", "Take a test")}
+              </Button>
+            </Link>
           </div>
         )}
+
       </main>
     </PageShell>
   )

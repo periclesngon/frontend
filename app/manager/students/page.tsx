@@ -23,68 +23,8 @@ export default function StudentManagement() {
     setCurrentManager(["junior", "content", "senior"].includes(role) ? role : "junior")
   }, [])
 
-  const students = [
-    {
-      id: 1,
-      name: "Marie Dubois",
-      email: "marie.dubois@email.com",
-      level: "B2",
-      subscription: "Premium",
-      progress: 78,
-      coursesCompleted: 12,
-      testsCompleted: 45,
-      lastActive: "2024-01-23",
-      joinDate: "2023-08-15",
-      totalSpent: 45000,
-      avatar: "/placeholder.svg?height=40&width=40",
-      achievements: ["Grammar Master", "Conversation Expert"],
-    },
-    {
-      id: 2,
-      name: "Jean Martin",
-      email: "jean.martin@email.com",
-      level: "C1",
-      subscription: "Pro+",
-      progress: 92,
-      coursesCompleted: 18,
-      testsCompleted: 67,
-      lastActive: "2024-01-24",
-      joinDate: "2023-06-10",
-      totalSpent: 78000,
-      avatar: "/placeholder.svg?height=40&width=40",
-      achievements: ["Advanced Speaker", "Test Champion", "Vocabulary Expert"],
-    },
-    {
-      id: 3,
-      name: "Aïsha Kone",
-      email: "aisha.kone@email.com",
-      level: "A2",
-      subscription: "Essential",
-      progress: 65,
-      coursesCompleted: 8,
-      testsCompleted: 23,
-      lastActive: "2024-01-22",
-      joinDate: "2023-11-20",
-      totalSpent: 25000,
-      avatar: "/placeholder.svg?height=40&width=40",
-      achievements: ["Beginner Graduate"],
-    },
-    {
-      id: 4,
-      name: "Paul Traore",
-      email: "paul.traore@email.com",
-      level: "B1",
-      subscription: "Premium",
-      progress: 84,
-      coursesCompleted: 15,
-      testsCompleted: 34,
-      lastActive: "2024-01-24",
-      joinDate: "2023-09-05",
-      totalSpent: 52000,
-      avatar: "/placeholder.svg?height=40&width=40",
-      achievements: ["Intermediate Master", "Consistent Learner"],
-    },
-  ]
+  // Empty data array - ready for backend integration
+  const students: any[] = []
 
   const getSubscriptionColor = (subscription: string) => {
     switch (subscription) {
@@ -241,17 +181,17 @@ export default function StudentManagement() {
         <Card className="bg-card border-gray-200 dark:border-gray-700">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              {t("Revenus étudiants", "Student Revenue")}
+              {t("Simulations proposées", "Proposed Simulations")}
             </CardTitle>
-            <Award className="h-4 w-4 text-yellow-400" />
+            <Award className="h-4 w-4 text-orange-400" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-foreground">
-              {(students.reduce((acc, s) => acc + s.totalSpent, 0) / 1000).toFixed(0)}k CFA
+              {students.filter(s => s.level === "B1" || s.level === "B2" || s.level === "C1").length}
             </div>
-            <p className="text-xs text-yellow-400 flex items-center mt-1">
-              <TrendingUp className="w-3 h-3 mr-1" />
-              +18% {t("ce mois", "this month")}
+            <p className="text-xs text-orange-400 flex items-center mt-1">
+              <Award className="w-3 h-3 mr-1" />
+              {t("Éligibles TCF/TEF", "TCF/TEF Eligible")}
             </p>
           </CardContent>
         </Card>
@@ -336,9 +276,16 @@ export default function StudentManagement() {
       </Card>
 
       {/* Students List */}
-      <div className="grid grid-cols-1 gap-4">
-        {filteredStudents.map((student) => (
-          <Card key={student.id} className="bg-card border-gray-200 dark:border-gray-700">
+      {filteredStudents.length === 0 ? (
+        <div className="text-center py-12">
+          <Users className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-foreground mb-2">{t("Aucun étudiant", "No students")}</h3>
+          <p className="text-muted-foreground mb-4">{t("Aucun étudiant trouvé avec les critères sélectionnés", "No students found with the selected criteria")}</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4">
+          {filteredStudents.map((student) => (
+            <Card key={student.id} className="bg-card border-gray-200 dark:border-gray-700">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
@@ -395,7 +342,7 @@ export default function StudentManagement() {
                     <Award className="w-4 h-4 text-yellow-400" />
                     <span className="text-muted-foreground text-sm">{t("Réalisations", "Achievements")}:</span>
                     <div className="flex space-x-2">
-                      {student.achievements.map((achievement, index) => (
+                      {student.achievements.map((achievement: string, index: number) => (
                         <Badge key={index} className="bg-yellow-500/10 text-yellow-400 border-yellow-500/20 text-xs">
                           {achievement}
                         </Badge>
@@ -405,9 +352,10 @@ export default function StudentManagement() {
                 </div>
               )}
             </CardContent>
-          </Card>
-        ))}
-      </div>
+            </Card>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

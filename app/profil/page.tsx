@@ -22,15 +22,15 @@ export default function ProfilePage() {
 
   const t = (fr: string, en: string) => (lang === "fr" ? fr : en)
 
-  const trialActive = true
-  const trialRemaining = "23h 12m"
+  const trialActive = false
+  const trialRemaining = "0h 0m"
   const userStats = {
-    testsCompleted: 47,
-    averageScore: 78,
-    currentStreak: 12,
-    totalStudyTime: "156h 32m",
-    level: "B2",
-    achievements: 8,
+    testsCompleted: 0,
+    averageScore: 0,
+    currentStreak: 0,
+    totalStudyTime: "0h 0m",
+    level: "A1",
+    achievements: 0,
   }
 
   useEffect(() => {
@@ -111,22 +111,30 @@ export default function ProfilePage() {
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 text-center hover:bg-accent/50 transition-colors">
             <BarChart3 className="w-6 h-6 text-[#007BFF] mx-auto mb-2" />
-            <div className="text-2xl font-bold text-foreground">{userStats.averageScore}%</div>
+            <div className="text-2xl font-bold text-foreground">
+              {userStats.averageScore === 0 ? "—" : `${userStats.averageScore}%`}
+            </div>
             <div className="text-xs text-muted-foreground">{t("Score moyen", "Average score")}</div>
           </div>
           <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 text-center hover:bg-accent/50 transition-colors">
             <Target className="w-6 h-6 text-[#2ECC71] mx-auto mb-2" />
-            <div className="text-2xl font-bold text-foreground">{userStats.currentStreak}</div>
+            <div className="text-2xl font-bold text-foreground">
+              {userStats.currentStreak === 0 ? "—" : userStats.currentStreak}
+            </div>
             <div className="text-xs text-muted-foreground">{t("Jours consécutifs", "Day streak")}</div>
           </div>
           <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 text-center hover:bg-accent/50 transition-colors">
             <Award className="w-6 h-6 text-[#F39C12] mx-auto mb-2" />
-            <div className="text-2xl font-bold text-foreground">{userStats.achievements}</div>
+            <div className="text-2xl font-bold text-foreground">
+              {userStats.achievements === 0 ? "—" : userStats.achievements}
+            </div>
             <div className="text-xs text-muted-foreground">{t("Réussites", "Achievements")}</div>
           </div>
           <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-4 text-center hover:bg-accent/50 transition-colors">
             <Settings className="w-6 h-6 text-[#8E44AD] mx-auto mb-2" />
-            <div className="text-2xl font-bold text-foreground">{userStats.totalStudyTime}</div>
+            <div className="text-2xl font-bold text-foreground">
+              {userStats.totalStudyTime === "0h 0m" ? "—" : userStats.totalStudyTime}
+            </div>
             <div className="text-xs text-muted-foreground">{t("Temps d'étude", "Study time")}</div>
           </div>
         </section>

@@ -26,120 +26,15 @@ import {
 import { useState } from "react"
 import { useLang } from "@/components/language-provider"
 
-// Données mockées pour les notifications système
-const SYSTEM_NOTIFICATIONS = [
-  { 
-    id: "n1", 
-    type: "live",
-    textFr: "Nouveau live aujourd'hui 18:00", 
-    textEn: "New live today at 6 PM", 
-    unread: true,
-    time: "2 min",
-    icon: "🎥"
-  },
-  { 
-    id: "n2", 
-    type: "trial",
-    textFr: "Votre essai gratuit expire dans 6 h", 
-    textEn: "Your free trial expires in 6h", 
-    unread: true,
-    time: "1h",
-    icon: "⏰"
-  },
-  { 
-    id: "n3", 
-    type: "comment",
-    textFr: "Nouveau commentaire sur votre post", 
-    textEn: "New comment on your post", 
-    unread: false,
-    time: "3h",
-    icon: "💬"
-  },
-  { 
-    id: "n4", 
-    type: "achievement",
-    textFr: "Félicitations ! Vous avez débloqué le niveau B2", 
-    textEn: "Congratulations! You've unlocked B2 level", 
-    unread: false,
-    time: "1j",
-    icon: "🏆"
-  },
-  { 
-    id: "n5", 
-    type: "reminder",
-    textFr: "Rappel : Session de grammaire demain à 15h", 
-    textEn: "Reminder: Grammar session tomorrow at 3 PM", 
-    unread: false,
-    time: "2j",
-    icon: "📅"
-  }
-]
-
-// Données mockées pour les contacts/encadreurs
-const CONTACTS = [
-  { 
-    id: "c1", 
-    name: "Aïcha Dubois", 
-    role: "Manager", 
-    online: true, 
-    lastMessage: "Bonjour ! Comment puis-je vous aider ?",
-    lastMessageTime: "2 min",
-    unreadCount: 2,
-    rating: 4.9,
-    subjects: ["Grammaire", "Expression Orale"],
-    avatar: "AD"
-  },
-  { 
-    id: "c2", 
-    name: "Julien Martin", 
-    role: "Manager", 
-    online: true, 
-    lastMessage: "Parfait pour la session de demain",
-    lastMessageTime: "1h",
-    unreadCount: 0,
-    rating: 4.8,
-    subjects: ["Vocabulaire", "Compréhension"],
-    avatar: "JM"
-  },
-  { 
-    id: "c3", 
-    name: "Marie Laurent", 
-    role: "Admin", 
-    online: false, 
-    lastMessage: "Votre progression est excellente",
-    lastMessageTime: "3h",
-    unreadCount: 1,
-    rating: 5.0,
-    subjects: ["TCF/TEF", "Exam Prep"],
-    avatar: "ML"
-  },
-  { 
-    id: "c4", 
-    name: "Pierre Dubois", 
-    role: "Manager", 
-    online: true, 
-    lastMessage: "À bientôt pour la prochaine leçon",
-    lastMessageTime: "1j",
-    unreadCount: 0,
-    rating: 4.7,
-    subjects: ["Expression Écrite", "Culture"],
-    avatar: "PD"
-  }
-]
-
-// Messages mockés pour le chat
-const CHAT_MESSAGES = [
-  { id: "m1", sender: "Aïcha Dubois", message: "Bonjour ! Comment puis-je vous aider aujourd'hui ?", time: "14:30", isInstructor: true },
-  { id: "m2", sender: "Vous", message: "Bonjour Aïcha ! J'aimerais réviser la conjugaison du subjonctif", time: "14:32", isInstructor: false },
-  { id: "m3", sender: "Aïcha Dubois", message: "Excellente idée ! Le subjonctif est effectivement un point important. Voulez-vous qu'on commence par les verbes du 1er groupe ?", time: "14:33", isInstructor: true },
-  { id: "m4", sender: "Vous", message: "Oui, parfait ! C'est ce qui me pose le plus de difficultés", time: "14:35", isInstructor: false },
-  { id: "m5", sender: "Aïcha Dubois", message: "Je comprends ! C'est très courant. Je vais préparer quelques exercices spécifiques pour vous", time: "14:36", isInstructor: true }
-]
+// No mock data - notifications will be loaded from backend
+const SYSTEM_NOTIFICATIONS: any[] = []
+const CONTACTS: any[] = []
+const CHAT_MESSAGES: any[] = []
 
 export default function NotificationsPage() {
   const { lang } = useLang()
   const [activeTab, setActiveTab] = useState("notifications")
-  const [selectedContact, setSelectedContact] = useState(CONTACTS[0])
+  const [selectedContact, setSelectedContact] = useState<any>(null)
   const [messageInput, setMessageInput] = useState("")
   const [searchQuery, setSearchQuery] = useState("")
   const [notifications, setNotifications] = useState(SYSTEM_NOTIFICATIONS)
@@ -240,45 +135,59 @@ export default function NotificationsPage() {
 
           {/* Onglet Notifications */}
           <TabsContent value="notifications" className="space-y-6">
-            <div className="grid gap-4">
-              {notifications.map((notification) => (
-                <div
-                  key={notification.id}
-                  className={`group relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-6 hover:shadow-lg transition-all duration-200 cursor-pointer ${
-                    notification.unread ? "bg-accent/30 border-blue-300 dark:border-blue-600" : ""
-                  }`}
-                  onClick={() => markAsRead(notification.id)}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className={`w-12 h-12 rounded-full ${getNotificationColor(notification.type)} flex items-center justify-center text-white text-xl`}>
-                      {notification.icon}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between mb-2">
-                        <p className="text-foreground font-medium">
-                          {lang === "fr" ? notification.textFr : notification.textEn}
-                        </p>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm text-muted-foreground">{notification.time}</span>
-                          {notification.unread && (
-                            <div className="w-3 h-3 rounded-full bg-blue-500 animate-pulse" />
-                          )}
-                        </div>
+            {notifications.length > 0 ? (
+              <div className="grid gap-4">
+                {notifications.map((notification) => (
+                  <div
+                    key={notification.id}
+                    className={`group relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-6 hover:shadow-lg transition-all duration-200 cursor-pointer ${
+                      notification.unread ? "bg-accent/30 border-blue-300 dark:border-blue-600" : ""
+                    }`}
+                    onClick={() => markAsRead(notification.id)}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className={`w-12 h-12 rounded-full ${getNotificationColor(notification.type)} flex items-center justify-center text-white text-xl`}>
+                        {notification.icon}
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="outline" className="text-xs border-gray-200 dark:border-gray-700">
-                          {notification.type === "live" ? t("Live", "Live") :
-                           notification.type === "trial" ? t("Essai", "Trial") :
-                           notification.type === "comment" ? t("Commentaire", "Comment") :
-                           notification.type === "achievement" ? t("Succès", "Achievement") :
-                           notification.type === "reminder" ? t("Rappel", "Reminder") : t("Système", "System")}
-                        </Badge>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between mb-2">
+                          <p className="text-foreground font-medium">
+                            {lang === "fr" ? notification.textFr : notification.textEn}
+                          </p>
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm text-muted-foreground">{notification.time}</span>
+                            {notification.unread && (
+                              <div className="w-3 h-3 rounded-full bg-blue-500 animate-pulse" />
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="text-xs border-gray-200 dark:border-gray-700">
+                            {notification.type === "live" ? t("Live", "Live") :
+                             notification.type === "trial" ? t("Essai", "Trial") :
+                             notification.type === "comment" ? t("Commentaire", "Comment") :
+                             notification.type === "achievement" ? t("Succès", "Achievement") :
+                             notification.type === "reminder" ? t("Rappel", "Reminder") : t("Système", "System")}
+                          </Badge>
+                        </div>
                       </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                  <Bell className="w-8 h-8 text-muted-foreground" />
                 </div>
-              ))}
-            </div>
+                <h3 className="text-lg font-semibold mb-2 text-foreground">
+                  {t("Aucune notification", "No notifications")}
+                </h3>
+                <p className="text-muted-foreground">
+                  {t("Vous n'avez pas encore de notifications", "You don't have any notifications yet")}
+                </p>
+              </div>
+            )}
           </TabsContent>
 
           {/* Onglet Contacts */}
@@ -303,77 +212,91 @@ export default function NotificationsPage() {
               </Button>
             </div>
 
-            <div className="grid gap-4">
-              {filteredContacts.map((contact) => (
-                <div
-                  key={contact.id}
-                  className={`group relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-6 hover:shadow-lg transition-all duration-200 cursor-pointer ${
-                    selectedContact?.id === contact.id ? "border-blue-300 dark:border-blue-600 bg-blue-50/50 dark:bg-blue-950/20" : ""
-                  }`}
-                  onClick={() => setSelectedContact(contact)}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="relative">
-                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-semibold text-xl">
-                        {contact.avatar}
-                      </div>
-                      <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${contact.online ? 'bg-green-500' : 'bg-gray-400'}`} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <h3 className="font-semibold text-lg text-foreground">{contact.name}</h3>
-                          <Badge variant="outline" className="text-xs border-blue-300 text-blue-700 dark:text-blue-300">
-                            {contact.role}
-                          </Badge>
-                          {contact.role === "Admin" && (
-                            <Crown className="h-4 w-4 text-yellow-500" />
-                          )}
+            {filteredContacts.length > 0 ? (
+              <div className="grid gap-4">
+                {filteredContacts.map((contact) => (
+                  <div
+                    key={contact.id}
+                    className={`group relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-card p-6 hover:shadow-lg transition-all duration-200 cursor-pointer ${
+                      selectedContact?.id === contact.id ? "border-blue-300 dark:border-blue-600 bg-blue-50/50 dark:bg-blue-950/20" : ""
+                    }`}
+                    onClick={() => setSelectedContact(contact)}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="relative">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-semibold text-xl">
+                          {contact.avatar}
                         </div>
-                        <div className="flex items-center gap-2">
-                          <div className="flex items-center gap-1">
-                            <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                            <span className="text-sm text-muted-foreground">{contact.rating}</span>
-                          </div>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="opacity-0 group-hover:opacity-100 transition-opacity"
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              setSelectedContact(contact)
-                              setActiveTab("chat")
-                            }}
-                          >
-                            <MessageCircle className="h-4 w-4" />
-                          </Button>
-                        </div>
+                        <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${contact.online ? 'bg-green-500' : 'bg-gray-400'}`} />
                       </div>
-                      <div className="flex flex-wrap gap-1 mb-3">
-                        {contact.subjects.map((subject, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs border-gray-200 dark:border-gray-700 text-muted-foreground">
-                            {subject}
-                          </Badge>
-                        ))}
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <p className="text-sm text-muted-foreground truncate max-w-xs">
-                          {contact.lastMessage}
-                        </p>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs text-muted-foreground">{contact.lastMessageTime}</span>
-                          {contact.unreadCount > 0 && (
-                            <Badge className="bg-blue-500 text-white text-xs">
-                              {contact.unreadCount}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center gap-2">
+                            <h3 className="font-semibold text-lg text-foreground">{contact.name}</h3>
+                            <Badge variant="outline" className="text-xs border-blue-300 text-blue-700 dark:text-blue-300">
+                              {contact.role}
                             </Badge>
-                          )}
+                            {contact.role === "Admin" && (
+                              <Crown className="h-4 w-4 text-yellow-500" />
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1">
+                              <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                              <span className="text-sm text-muted-foreground">{contact.rating}</span>
+                            </div>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="opacity-0 group-hover:opacity-100 transition-opacity"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                setSelectedContact(contact)
+                                setActiveTab("chat")
+                              }}
+                            >
+                              <MessageCircle className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-1 mb-3">
+                          {contact.subjects.map((subject, idx) => (
+                            <Badge key={idx} variant="outline" className="text-xs border-gray-200 dark:border-gray-700 text-muted-foreground">
+                              {subject}
+                            </Badge>
+                          ))}
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <p className="text-sm text-muted-foreground truncate max-w-xs">
+                            {contact.lastMessage}
+                          </p>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs text-muted-foreground">{contact.lastMessageTime}</span>
+                            {contact.unreadCount > 0 && (
+                              <Badge className="bg-blue-500 text-white text-xs">
+                                {contact.unreadCount}
+                              </Badge>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                  <Users className="w-8 h-8 text-muted-foreground" />
                 </div>
-              ))}
-            </div>
+                <h3 className="text-lg font-semibold mb-2 text-foreground">
+                  {t("Aucun contact disponible", "No contacts available")}
+                </h3>
+                <p className="text-muted-foreground">
+                  {t("Vos contacts apparaîtront ici", "Your contacts will appear here")}
+                </p>
+              </div>
+            )}
           </TabsContent>
 
           {/* Onglet Chat */}
@@ -386,33 +309,42 @@ export default function NotificationsPage() {
                     {t("Contacts", "Contacts")}
                   </h3>
                   <div className="space-y-2">
-                    {CONTACTS.map((contact) => (
-                      <div
-                        key={contact.id}
-                        className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors ${
-                          selectedContact?.id === contact.id 
-                            ? "bg-blue-100 dark:bg-blue-900/20 border border-blue-300 dark:border-blue-600" 
-                            : "hover:bg-accent"
-                        }`}
-                        onClick={() => setSelectedContact(contact)}
-                      >
-                        <div className="relative">
-                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-semibold text-sm">
-                            {contact.avatar}
+                    {CONTACTS.length > 0 ? (
+                      CONTACTS.map((contact) => (
+                        <div
+                          key={contact.id}
+                          className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors ${
+                            selectedContact?.id === contact.id 
+                              ? "bg-blue-100 dark:bg-blue-900/20 border border-blue-300 dark:border-blue-600" 
+                              : "hover:bg-accent"
+                          }`}
+                          onClick={() => setSelectedContact(contact)}
+                        >
+                          <div className="relative">
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-semibold text-sm">
+                              {contact.avatar}
+                            </div>
+                            <div className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-white ${contact.online ? 'bg-green-500' : 'bg-gray-400'}`} />
                           </div>
-                          <div className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-white ${contact.online ? 'bg-green-500' : 'bg-gray-400'}`} />
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-medium text-foreground truncate">{contact.name}</h4>
+                            <p className="text-xs text-muted-foreground truncate">{contact.role}</p>
+                          </div>
+                          {contact.unreadCount > 0 && (
+                            <Badge className="bg-blue-500 text-white text-xs">
+                              {contact.unreadCount}
+                            </Badge>
+                          )}
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-medium text-foreground truncate">{contact.name}</h4>
-                          <p className="text-xs text-muted-foreground truncate">{contact.role}</p>
-                        </div>
-                        {contact.unreadCount > 0 && (
-                          <Badge className="bg-blue-500 text-white text-xs">
-                            {contact.unreadCount}
-                          </Badge>
-                        )}
+                      ))
+                    ) : (
+                      <div className="text-center py-8">
+                        <Users className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
+                        <p className="text-sm text-muted-foreground">
+                          {t("Aucun contact", "No contacts")}
+                        </p>
                       </div>
-                    ))}
+                    )}
                   </div>
                 </div>
 
@@ -455,26 +387,37 @@ export default function NotificationsPage() {
 
                     {/* Messages */}
                     <div className="h-96 overflow-y-auto p-4 space-y-4">
-                      {CHAT_MESSAGES.map((message) => (
-                        <div
-                          key={message.id}
-                          className={`flex ${message.isInstructor ? 'justify-start' : 'justify-end'}`}
-                        >
-                          <div className={`max-w-xs lg:max-w-md p-3 rounded-lg ${
-                            message.isInstructor 
-                              ? 'bg-muted text-foreground' 
-                              : 'bg-blue-500 text-white'
-                          }`}>
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="font-medium text-sm">
-                                {message.isInstructor ? selectedContact.name : t("Vous", "You")}
-                              </span>
-                              <span className="text-xs opacity-70">{message.time}</span>
+                      {CHAT_MESSAGES.length > 0 ? (
+                        CHAT_MESSAGES.map((message) => (
+                          <div
+                            key={message.id}
+                            className={`flex ${message.isInstructor ? 'justify-start' : 'justify-end'}`}
+                          >
+                            <div className={`max-w-xs lg:max-w-md p-3 rounded-lg ${
+                              message.isInstructor 
+                                ? 'bg-muted text-foreground' 
+                                : 'bg-blue-500 text-white'
+                            }`}>
+                              <div className="flex items-center gap-2 mb-1">
+                                <span className="font-medium text-sm">
+                                  {message.isInstructor ? selectedContact.name : t("Vous", "You")}
+                                </span>
+                                <span className="text-xs opacity-70">{message.time}</span>
+                              </div>
+                              <p className="text-sm">{message.message}</p>
                             </div>
-                            <p className="text-sm">{message.message}</p>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="flex items-center justify-center h-full">
+                          <div className="text-center">
+                            <MessageCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                            <p className="text-muted-foreground">
+                              {t("Aucun message", "No messages")}
+                            </p>
                           </div>
                         </div>
-                      ))}
+                      )}
                     </div>
 
                     {/* Zone de saisie */}

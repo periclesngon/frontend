@@ -34,111 +34,8 @@ import {
 } from "lucide-react"
 import { useLang } from "@/components/language-provider"
 
-// Mock data for certified trainers
-const certifiedTrainers = [
-  {
-    id: 1,
-    name: "Aïcha Dubois",
-    role: "Formatrice Certifiée",
-    rating: 4.9,
-    students: 127,
-    experience: "8 ans",
-    subjects: ["Grammaire", "Expression Orale", "TCF/TEF"],
-    availability: "Lun-Ven 9h-18h",
-    price: "75€/h",
-    image: "/api/placeholder/120/120",
-    online: true,
-    verified: true,
-    specializations: ["Préparation examens", "Business French", "Conversation"],
-    description: "Formatrice passionnée spécialisée dans la préparation aux examens officiels. Méthode personnalisée et résultats garantis.",
-    achievements: ["Certification DELF", "Formation FLE", "15+ examens réussis"]
-  },
-  {
-    id: 2,
-    name: "Julien Martin",
-    role: "Formateur Senior",
-    rating: 4.8,
-    students: 98,
-    experience: "12 ans",
-    subjects: ["Vocabulaire", "Compréhension", "Culture"],
-    availability: "Mar-Sam 10h-19h",
-    price: "85€/h",
-    image: "/api/placeholder/120/120",
-    online: true,
-    verified: true,
-    specializations: ["Littérature", "Histoire", "Art de vivre"],
-    description: "Formateur expérimenté avec une approche culturelle et immersive. Spécialiste de la littérature française.",
-    achievements: ["Master FLE", "Certification CELTA", "Auteur pédagogique"]
-  },
-  {
-    id: 3,
-    name: "Marie Laurent",
-    role: "Coach Linguistique",
-    rating: 5.0,
-    students: 156,
-    experience: "15 ans",
-    subjects: ["Phonétique", "Accent", "Fluidité"],
-    availability: "Lun-Dim 8h-20h",
-    price: "95€/h",
-    image: "/api/placeholder/120/120",
-    online: true,
-    verified: true,
-    specializations: ["Accent français", "Fluidité", "Confiance"],
-    description: "Coach spécialisé dans l'amélioration de l'accent et de la fluidité. Méthode révolutionnaire basée sur la phonétique.",
-    achievements: ["Doctorat Phonétique", "Certification IPA", "Méthode brevetée"]
-  },
-  {
-    id: 4,
-    name: "Pierre Dubois",
-    role: "Expert Grammaire",
-    rating: 4.7,
-    students: 89,
-    experience: "10 ans",
-    subjects: ["Grammaire", "Syntaxe", "Rédaction"],
-    availability: "Mer-Dim 14h-22h",
-    price: "70€/h",
-    image: "/api/placeholder/120/120",
-    online: false,
-    verified: true,
-    specializations: ["Grammaire avancée", "Rédaction", "Traduction"],
-    description: "Expert en grammaire française avec une approche structurée et logique. Idéal pour les niveaux avancés.",
-    achievements: ["Agrégé Grammaire", "Traducteur certifié", "Auteur de manuels"]
-  },
-  {
-    id: 5,
-    name: "Sophie Moreau",
-    role: "Spécialiste TCF/TEF",
-    rating: 4.9,
-    students: 134,
-    experience: "13 ans",
-    subjects: ["TCF", "TEF", "Examens"],
-    availability: "Lun-Sam 9h-17h",
-    price: "90€/h",
-    image: "/api/placeholder/120/120",
-    online: true,
-    verified: true,
-    specializations: ["Préparation TCF", "Simulations", "Stratégies"],
-    description: "Spécialiste des examens officiels avec un taux de réussite de 98%. Méthode éprouvée et résultats garantis.",
-    achievements: ["Examinatrice TCF", "Certification FLE", "98% de réussite"]
-  },
-  {
-    id: 6,
-    name: "Thomas Bernard",
-    role: "Coach Conversation",
-    rating: 4.8,
-    students: 112,
-    experience: "9 ans",
-    subjects: ["Conversation", "Débat", "Présentation"],
-    availability: "Lun-Ven 18h-23h",
-    price: "80€/h",
-    image: "/api/placeholder/120/120",
-    online: true,
-    verified: true,
-    specializations: ["Conversation naturelle", "Débats", "Présentations"],
-    description: "Coach conversationnel spécialisé dans la fluidité et la confiance. Approche décontractée et efficace.",
-    achievements: ["Master Communication", "Formateur entreprises", "Méthode conversationnelle"]
-  }
-]
+// No mock data - trainers will be loaded from backend
+const certifiedTrainers: any[] = []
 
 // Horaires disponibles
 const timeSlots = [
@@ -272,11 +169,11 @@ export default function AvantagesProPage() {
             {/* Statistiques */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
               <div className="text-center">
-                <div className="text-3xl font-black text-green-600 dark:text-green-400 mb-1">6</div>
+                <div className="text-3xl font-black text-green-600 dark:text-green-400 mb-1">0</div>
                 <div className="text-sm text-gray-600 dark:text-gray-300">{t("Formateurs", "Trainers")}</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-black text-green-600 dark:text-green-400 mb-1">98%</div>
+                <div className="text-3xl font-black text-green-600 dark:text-green-400 mb-1">0%</div>
                 <div className="text-sm text-gray-600 dark:text-gray-300">{t("Satisfaction", "Satisfaction")}</div>
               </div>
               <div className="text-center">
@@ -364,98 +261,111 @@ export default function AvantagesProPage() {
               </span>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {sortedTrainers.map((trainer) => (
-                <div
-                  key={trainer.id}
-                  className="bg-card rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg hover:border-green-200 transition-all duration-300 group"
-                >
-                  {/* Header avec image et statut */}
-                  <div className="relative p-6 pb-4">
-                    <div className="flex items-start gap-4">
-                      <div className="relative">
-                        <div className="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center text-2xl font-bold text-gray-600">
-                          {trainer.name.split(' ').map(n => n[0]).join('')}
+            {certifiedTrainers.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {sortedTrainers.map((trainer) => (
+                  <div
+                    key={trainer.id}
+                    className="bg-card rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg hover:border-green-200 transition-all duration-300 group"
+                  >
+                    {/* Header avec image et statut */}
+                    <div className="relative p-6 pb-4">
+                      <div className="flex items-start gap-4">
+                        <div className="relative">
+                          <div className="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center text-2xl font-bold text-gray-600">
+                            {trainer.name?.split(' ').map((n: string) => n[0]).join('') || "?"}
+                          </div>
+                          <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${
+                            trainer.online ? 'bg-green-500' : 'bg-gray-400'
+                          }`} />
                         </div>
-                        <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${
-                          trainer.online ? 'bg-green-500' : 'bg-gray-400'
-                        }`} />
+                        
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-2">
+                            <h3 className="font-bold text-lg text-foreground truncate">{trainer.name || "Formateur"}</h3>
+                            {trainer.verified && (
+                              <Shield className="h-4 w-4 text-green-600" />
+                            )}
+                          </div>
+                          
+                          <p className="text-sm text-gray-600 mb-2">{trainer.role || "Formateur"}</p>
+                          
+                          <div className="flex items-center gap-2 mb-3">
+                            <div className="flex items-center gap-1">
+                              <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                              <span className="text-sm font-medium text-foreground">{trainer.rating || "0"}</span>
+                            </div>
+                            <span className="text-sm text-gray-500">({trainer.students || 0} élèves)</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Contenu principal */}
+                    <div className="px-6 pb-4">
+                      <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                        {trainer.description || "Description non disponible"}
+                      </p>
+                      
+                      {/* Spécialisations */}
+                      <div className="flex flex-wrap gap-1 mb-4">
+                        {trainer.specializations?.slice(0, 2).map((spec: string, idx: number) => (
+                          <Badge key={idx} variant="outline" className="text-xs border-green-200 text-green-700 bg-green-50">
+                            {spec}
+                          </Badge>
+                        ))}
                       </div>
                       
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-2">
-                          <h3 className="font-bold text-lg text-foreground truncate">{trainer.name}</h3>
-                          {trainer.verified && (
-                            <Shield className="h-4 w-4 text-green-600" />
-                          )}
+                      {/* Informations pratiques */}
+                      <div className="space-y-2 text-sm text-gray-600 mb-4">
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          <span>{trainer.availability || "Non spécifié"}</span>
                         </div>
-                        
-                        <p className="text-sm text-gray-600 mb-2">{trainer.role}</p>
-                        
-                        <div className="flex items-center gap-2 mb-3">
-                          <div className="flex items-center gap-1">
-                            <Star className="h-4 w-4 text-yellow-500 fill-current" />
-                            <span className="text-sm font-medium text-foreground">{trainer.rating}</span>
-                          </div>
-                          <span className="text-sm text-gray-500">({trainer.students} élèves)</span>
+                        <div className="flex items-center gap-2">
+                          <Award className="h-4 w-4" />
+                          <span>{trainer.experience || "0"} d'expérience</span>
                         </div>
                       </div>
                     </div>
-                  </div>
-                  
-                  {/* Contenu principal */}
-                  <div className="px-6 pb-4">
-                    <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                      {trainer.description}
-                    </p>
                     
-                    {/* Spécialisations */}
-                    <div className="flex flex-wrap gap-1 mb-4">
-                      {trainer.specializations.slice(0, 2).map((spec, idx) => (
-                        <Badge key={idx} variant="outline" className="text-xs border-green-200 text-green-700 bg-green-50">
-                          {spec}
-                        </Badge>
-                      ))}
-                    </div>
-                    
-                    {/* Informations pratiques */}
-                    <div className="space-y-2 text-sm text-gray-600 mb-4">
-                      <div className="flex items-center gap-2">
-                        <Clock className="h-4 w-4" />
-                        <span>{trainer.availability}</span>
+                    {/* Footer avec prix et actions */}
+                    <div className="px-6 py-4 bg-gray-50 border-t border-gray-100">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-green-600">GRATUIT</div>
+                          <div className="text-xs text-gray-500">{t("Inclus Pro+", "Included in Pro+")}</div>
+                        </div>
+                        <div className="text-xs text-gray-500 line-through">{trainer.price || "0 CFA/h"}</div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Award className="h-4 w-4" />
-                        <span>{trainer.experience} d'expérience</span>
+                      
+                      <div className="flex justify-center">
+                        <Button
+                          size="sm"
+                          className="w-full bg-green-600 hover:bg-green-700 text-white rounded-lg"
+                          onClick={() => handleBooking(trainer)}
+                        >
+                          <CalendarIcon className="h-4 w-4 mr-2" />
+                          {t("Réserver", "Book")}
+                        </Button>
                       </div>
-
                     </div>
                   </div>
-                  
-                  {/* Footer avec prix et actions */}
-                  <div className="px-6 py-4 bg-gray-50 border-t border-gray-100">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="text-center">
-                        <div className="text-lg font-bold text-green-600">GRATUIT</div>
-                        <div className="text-xs text-gray-500">{t("Inclus Pro+", "Included in Pro+")}</div>
-                      </div>
-                      <div className="text-xs text-gray-500 line-through">{trainer.price}</div>
-                    </div>
-                    
-                    <div className="flex justify-center">
-                      <Button
-                        size="sm"
-                        className="w-full bg-green-600 hover:bg-green-700 text-white rounded-lg"
-                        onClick={() => handleBooking(trainer)}
-                      >
-                        <CalendarIcon className="h-4 w-4 mr-2" />
-                        {t("Réserver", "Book")}
-                      </Button>
-                    </div>
-                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                  <UserCheck className="w-8 h-8 text-muted-foreground" />
                 </div>
-              ))}
-            </div>
+                <h3 className="text-lg font-semibold mb-2 text-foreground">
+                  {t("Aucun formateur disponible", "No trainers available")}
+                </h3>
+                <p className="text-muted-foreground">
+                  {t("Les formateurs seront bientôt disponibles", "Trainers will be available soon")}
+                </p>
+              </div>
+            )}
           </div>
         </section>
 

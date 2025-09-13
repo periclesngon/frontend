@@ -27,9 +27,9 @@ const testStats = [
   {
     id: "daily-progress",
     title: { fr: "Progression quotidienne", en: "Daily Progress" },
-    value: "15/20",
+    value: "0/0",
     unit: { fr: "min", en: "min" },
-    progress: 75,
+    progress: 0,
     icon: Target,
     color: "#2ECC71",
     bgColor: "from-green-500/10 to-emerald-500/10"
@@ -37,9 +37,9 @@ const testStats = [
   {
     id: "level",
     title: { fr: "Niveau actuel", en: "Current Level" },
-    value: "B2",
-    unit: { fr: "Avancé", en: "Advanced" },
-    progress: 85,
+    value: "A1",
+    unit: { fr: "Débutant", en: "Beginner" },
+    progress: 0,
     icon: Award,
     color: "#007BFF",
     bgColor: "from-blue-500/10 to-cyan-500/10"
@@ -47,47 +47,16 @@ const testStats = [
   {
     id: "xp-week",
     title: { fr: "XP cette semaine", en: "XP this week" },
-    value: "+120",
+    value: "0",
     unit: { fr: "XP", en: "XP" },
-    progress: 60,
+    progress: 0,
     icon: TrendingUp,
     color: "#F39C12",
     bgColor: "from-orange-500/10 to-yellow-500/10"
   }
 ]
 
-const quickTests = [
-  {
-    id: "tcf-express",
-    title: { fr: "TCF Express", en: "TCF Express" },
-    duration: 15,
-    type: "TCF",
-    level: "B1-C1",
-    questions: 25,
-    color: "#8E44AD",
-    popularity: 89
-  },
-  {
-    id: "tef-rapide",
-    title: { fr: "TEF Rapide", en: "TEF Quick" },
-    duration: 20,
-    type: "TEF",
-    level: "A2-B2",
-    questions: 30,
-    color: "#E74C3C",
-    popularity: 92
-  },
-  {
-    id: "vocabulaire",
-    title: { fr: "Test Vocabulaire", en: "Vocabulary Test" },
-    duration: 10,
-    type: "Vocab",
-    level: "A1-C2",
-    questions: 20,
-    color: "#2ECC71",
-    popularity: 76
-  }
-]
+const quickTests: any[] = []
 
 export default function TestsPanel() {
   const { t, lang } = useLang()
@@ -214,68 +183,82 @@ export default function TestsPanel() {
         </div>
           </div>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
-            {quickTests.map((test) => (
-              <Card key={test.id} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="p-5">
-                  <div className="space-y-4">
-                    {/* Header */}
-                    <div className="flex items-center justify-between">
-                      <Badge 
-                        variant="secondary" 
-                        className="text-xs font-medium"
-                        style={{ backgroundColor: `${test.color}20`, color: test.color }}
-                      >
-                        {test.type}
-                      </Badge>
-                      <div className="flex items-center gap-1">
-                        <Star className="h-3 w-3 text-yellow-500 fill-current" />
-                        <span className="text-xs text-muted-foreground">
-                          {test.popularity}%
-                        </span>
+          {quickTests.length > 0 ? (
+            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
+              {quickTests.map((test) => (
+                <Card key={test.id} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                  <CardContent className="p-5">
+                    <div className="space-y-4">
+                      {/* Header */}
+                      <div className="flex items-center justify-between">
+                        <Badge 
+                          variant="secondary" 
+                          className="text-xs font-medium"
+                          style={{ backgroundColor: `${test.color}20`, color: test.color }}
+                        >
+                          {test.type}
+                        </Badge>
+                        <div className="flex items-center gap-1">
+                          <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                          <span className="text-xs text-muted-foreground">
+                            {test.popularity}%
+                          </span>
+                        </div>
                       </div>
+
+                      {/* Title */}
+                      <h4 className="font-semibold">
+                        {lang === "fr" ? test.title.fr : test.title.en}
+                      </h4>
+
+                      {/* Stats */}
+                      <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-1">
+                          <Timer className="h-3 w-3" />
+                          {test.duration} min
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <BarChart3 className="h-3 w-3" />
+                          {test.level}
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Target className="h-3 w-3" />
+                          {test.questions} Q
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Users className="h-3 w-3" />
+                          0
+                        </div>
+                      </div>
+
+                      {/* Action Button */}
+                      <Link href={`/tests?type=${test.type.toLowerCase()}&duration=${test.duration}`}>
+                        <Button 
+                          className="w-full gap-2 group-hover:scale-105 transition-transform"
+                          style={{ backgroundColor: test.color }}
+                        >
+                          <Play className="h-4 w-4" />
+                          {lang === "fr" ? "Commencer" : "Start"}
+                        </Button>
+                      </Link>
                     </div>
-
-                    {/* Title */}
-                    <h4 className="font-semibold">
-                      {lang === "fr" ? test.title.fr : test.title.en}
-                    </h4>
-
-                    {/* Stats */}
-                    <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-                      <div className="flex items-center gap-1">
-                        <Timer className="h-3 w-3" />
-                        {test.duration} min
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <BarChart3 className="h-3 w-3" />
-                        {test.level}
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Target className="h-3 w-3" />
-                        {test.questions} Q
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Users className="h-3 w-3" />
-                        {Math.floor(Math.random() * 1000 + 500)}
-                      </div>
-                    </div>
-
-                    {/* Action Button */}
-                    <Link href={`/tests?type=${test.type.toLowerCase()}&duration=${test.duration}`}>
-                      <Button 
-                        className="w-full gap-2 group-hover:scale-105 transition-transform"
-                        style={{ backgroundColor: test.color }}
-                      >
-                        <Play className="h-4 w-4" />
-                        {lang === "fr" ? "Commencer" : "Start"}
-                      </Button>
-          </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 mb-6">
+              <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                <Target className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2 text-foreground">
+                {lang === "fr" ? "Aucun test disponible" : "No tests available"}
+              </h3>
+              <p className="text-muted-foreground">
+                {lang === "fr" ? "Les tests seront bientôt disponibles" : "Tests will be available soon"}
+              </p>
+            </div>
+          )}
 
           {/* Achievement Banner */}
           <Card className="bg-gradient-to-r from-[#2ECC71]/10 via-blue-500/10 to-purple-500/10 border-[#2ECC71]/20">
@@ -298,14 +281,14 @@ export default function TestsPanel() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-bold text-[#2ECC71]">2/3</div>
+                  <div className="text-2xl font-bold text-[#2ECC71]">0/3</div>
                   <div className="text-xs text-muted-foreground">
                     {lang === "fr" ? "complétés" : "completed"}
                   </div>
                 </div>
               </div>
               <div className="mt-4">
-                <Progress value={66} className="h-2" />
+                <Progress value={0} className="h-2" />
               </div>
             </CardContent>
           </Card>

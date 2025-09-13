@@ -4,7 +4,7 @@ import { useRouter, usePathname } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
-import { BookOpen, FileText, Video, Zap, Target, Shield, Crown, ArrowRight, Plus, CheckCircle } from "lucide-react"
+import { BookOpen, FileText, Video, Zap, Target, Shield, Crown, ArrowRight, Plus, CheckCircle, Volume2, Play } from "lucide-react"
 
 export default function CreateContentPage() {
   const { t } = useLanguage()
@@ -12,13 +12,21 @@ export default function CreateContentPage() {
   const pathname = usePathname()
   const basePath = pathname.startsWith("/admin") ? "/admin" : "/manager"
 
-  // Get manager role from localStorage or URL params
+  // Get manager role from localStorage, URL params, or pathname
   const getManagerRole = () => {
     if (typeof window !== "undefined") {
       const urlParams = new URLSearchParams(window.location.search)
-      return urlParams.get("role") || localStorage.getItem("managerRole") || "junior"
+      const roleFromUrl = urlParams.get("role")
+      const roleFromStorage = localStorage.getItem("managerRole")
+      
+      // If accessing from admin path, return admin role
+      if (pathname.startsWith("/admin")) {
+        return "admin"
+      }
+      
+      return roleFromUrl || roleFromStorage || "junior"
     }
-    return "junior"
+    return pathname.startsWith("/admin") ? "admin" : "junior"
   }
 
   const managerRole = getManagerRole()
@@ -58,25 +66,16 @@ export default function CreateContentPage() {
     },
     {
       id: "test-corrections",
-      title:
-        managerRole === "junior"
-          ? t("Corrections de Base", "Basic Corrections")
-          : t("Corrections TCF/TEF", "TCF/TEF Corrections"),
-      description:
-        managerRole === "junior"
-          ? t("Télécharger des corrections pour niveaux A1-B1", "Upload corrections for A1-B1 levels")
-          : t(
-              "Télécharger des corrections de tests avec questions-réponses",
-              "Upload test corrections with question-answer pairs",
-            ),
+      title: t("Corrections TCF/TEF", "TCF/TEF Corrections"),
+      description: t(
+        "Télécharger des corrections de tests avec questions-réponses",
+        "Upload test corrections with question-answer pairs",
+      ),
       icon: CheckCircle,
       color: "emerald",
       href: `${basePath}/content/upload?type=test-corrections`,
       available: true,
-      limitations:
-        managerRole === "junior"
-          ? t("Niveaux A1-B1 uniquement", "A1-B1 levels only")
-          : t("Pour abonnés Premium uniquement", "For Premium subscribers only"),
+      buttonText: t("Commencer", "Start"),
     },
     {
       id: "simulation",
@@ -85,13 +84,29 @@ export default function CreateContentPage() {
       icon: Zap,
       color: "orange",
       href: `${basePath}/content/simulation`,
-      available: managerRole === "content" || managerRole === "senior",
+      available: managerRole === "content" || managerRole === "senior" || managerRole === "admin",
+    },
+    {
+      id: "audio-simulator",
+      title: t("Simulateur Audio", "Audio Simulator"),
+      description: t("Créer des exercices audio interactifs", "Create interactive audio exercises"),
+      icon: Volume2,
+      color: "indigo",
+      href: `${basePath}/content/upload?type=audio-simulator`,
+      available: true,
     },
     
   ]
 
   const getRoleInfo = () => {
     switch (managerRole) {
+      case "admin":
+        return {
+          title: t("Admin", "Admin"),
+          description: t("Accès complet à tous les outils de création", "Full access to all creation tools"),
+          icon: Shield,
+          color: "red",
+        }
       case "senior":
         return {
           title: t("Senior Manager", "Senior Manager"),
@@ -199,7 +214,7 @@ export default function CreateContentPage() {
                         router.push(type.href)
                       }}
                     >
-                      {t("Commencer", "Get Started")}
+                      {type.buttonText || t("Commencer", "Get Started")}
                     </Button>
                   )}
                 </CardContent>
@@ -256,7 +271,7 @@ export default function CreateContentPage() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">{t("Niveau d'accès", "Access Level")}</p>
-                  <p className="text-xl font-bold text-foreground capitalize">{managerRole}</p>
+                  <p className="text-xl font-bold text-foreground">{roleInfo.title}</p>
                 </div>
               </div>
             </CardContent>

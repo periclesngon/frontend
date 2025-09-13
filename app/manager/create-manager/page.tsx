@@ -53,13 +53,17 @@ interface Manager {
 }
 
 interface ManagerRole {
-  role: "junior" | "content" | "senior"
+  role: "junior" | "content" | "senior" | "admin"
   permissions: {
     manageUsers: boolean
   }
 }
 
-export default function CreateManagerPage() {
+interface CreateManagerPageProps {
+  role?: "admin" | "senior" | "content" | "junior"
+}
+
+export default function CreateManagerPage({ role: propRole }: CreateManagerPageProps = {}) {
   const { t } = useLanguage()
   const router = useRouter()
   const pathname = usePathname()
@@ -83,7 +87,7 @@ export default function CreateManagerPage() {
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
-    const roleParam = urlParams.get("role") || localStorage.getItem("managerRole") || "senior"
+    const roleParam = propRole || urlParams.get("role") || localStorage.getItem("managerRole") || "senior"
 
     const mockManagers = {
       junior: {
@@ -104,10 +108,16 @@ export default function CreateManagerPage() {
           manageUsers: true,
         },
       },
+      admin: {
+        role: "admin" as const,
+        permissions: {
+          manageUsers: true,
+        },
+      },
     }
 
     setCurrentManager(mockManagers[roleParam as keyof typeof mockManagers] || mockManagers.senior)
-  }, [])
+  }, [propRole])
 
   const generateStrongPassword = () => {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*"
@@ -403,8 +413,15 @@ export default function CreateManagerPage() {
             </div>
           </div>
           <div className="flex items-center space-x-2">
-                      <Button
-                        variant="outline"
+            <Badge variant="outline" className="bg-red-500/10 text-red-400 border-red-500/20">
+              <Crown className="w-4 h-4 mr-2" />
+              {currentManager?.role === "admin" ? t("Admin", "Admin") : 
+               currentManager?.role === "senior" ? t("Manager", "Manager") :
+               currentManager?.role === "content" ? t("Content Manager", "Content Manager") :
+               t("Junior Manager", "Junior Manager")}
+            </Badge>
+            <Button
+              variant="outline"
               className="border-gray-200 dark:border-gray-700 bg-transparent"
               onClick={() => (window.location.href = "/manager/create-manager/history")}
             >

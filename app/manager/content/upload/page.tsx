@@ -912,11 +912,17 @@ export default function ManagerBulkUploadPage() {
                       <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
                         {contentType === "simulation-paper" ? (
                           <>
-                            <SelectItem value="Cours sur le TCF/TEF" className="text-foreground hover:bg-muted">
-                              {t("Cours sur le TCF/TEF", "Course about TCF/TEF")}
+                            <SelectItem value="Épreuve TCF" className="text-foreground hover:bg-muted">
+                              {t("Épreuve TCF", "TCF paper")}
                             </SelectItem>
-                            <SelectItem value="Épreuve TCF/TEF" className="text-foreground hover:bg-muted">
-                              {t("Épreuve TCF/TEF", "TCF/TEF paper")}
+                            <SelectItem value="Épreuve TEF" className="text-foreground hover:bg-muted">
+                              {t("Épreuve TEF", "TEF paper")}
+                            </SelectItem>
+                            <SelectItem value="Épreuve FLS" className="text-foreground hover:bg-muted">
+                              {t("Épreuve FLS", "FLS paper")}
+                            </SelectItem>
+                            <SelectItem value="Épreuve FLE" className="text-foreground hover:bg-muted">
+                              {t("Épreuve FLE", "FLE paper")}
                             </SelectItem>
                           </>
                         ) : (
@@ -947,6 +953,7 @@ export default function ManagerBulkUploadPage() {
                 </div>
               </CardContent>
             </Card>
+
 
             <Card className="bg-card border-gray-200 dark:border-gray-700">
               <CardHeader>

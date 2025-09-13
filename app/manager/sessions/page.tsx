@@ -40,13 +40,17 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 
 interface ManagerRole {
-  role: "junior" | "content" | "senior"
+  role: "junior" | "content" | "senior" | "admin"
   name: string
   permissions: {
     hostLiveSessions: boolean
     createCourses: boolean
     createTests: boolean
   }
+}
+
+interface ManagerSessionsPageProps {
+  role?: "admin" | "senior" | "content" | "junior"
 }
 
 interface LiveSession {
@@ -72,7 +76,7 @@ interface LiveSession {
   instructor: string
 }
 
-export default function ManagerSessionsPage() {
+export default function ManagerSessionsPage({ role: propRole }: ManagerSessionsPageProps = {}) {
   const { t } = useLanguage()
   const pathname = usePathname()
   const isAdminRoute = pathname.startsWith("/admin")
@@ -82,6 +86,7 @@ export default function ManagerSessionsPage() {
   const [filterLevel, setFilterLevel] = useState("all")
   const [filterStatus, setFilterStatus] = useState("all")
   const [isCreateSessionOpen, setIsCreateSessionOpen] = useState(false)
+  const [isCreateOneOnOneOpen, setIsCreateOneOnOneOpen] = useState(false)
   const [selectedLevels, setSelectedLevels] = useState<string[]>([])
   const [selectedSubscriptions, setSelectedSubscriptions] = useState<string[]>([])
   const [newSession, setNewSession] = useState({
@@ -95,10 +100,23 @@ export default function ManagerSessionsPage() {
     duration: 60,
     maxParticipants: 20,
   })
+  const [newOneOnOneSession, setNewOneOnOneSession] = useState({
+    title: "",
+    description: "",
+    category: "grammaire" as const,
+    level: "",
+    date: "",
+    time: "",
+    duration: 30,
+    studentId: "",
+  })
+  const [oneOnOneSessions, setOneOnOneSessions] = useState<any[]>([])
+  const [proPlusStudents, setProPlusStudents] = useState<any[]>([])
+  const [oneOnOneSearchTerm, setOneOnOneSearchTerm] = useState("")
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
-    const roleParam = urlParams.get("role") || localStorage.getItem("managerRole") || "junior"
+    const roleParam = propRole || urlParams.get("role") || localStorage.getItem("managerRole") || "junior"
 
     const mockManagers = {
       junior: {
@@ -128,23 +146,38 @@ export default function ManagerSessionsPage() {
           createTests: true,
         },
       },
+      admin: {
+        role: "admin" as const,
+        name: "Admin User",
+        permissions: {
+          hostLiveSessions: true,
+          createCourses: true,
+          createTests: true,
+        },
+      },
     }
 
     setCurrentManager(mockManagers[roleParam as keyof typeof mockManagers] || mockManagers.junior)
+  }, [propRole])
+
+  // Fetch Pro+ students for one-on-one sessions
+  useEffect(() => {
+    // This would fetch Pro+ students from backend
+    // For now, we'll use empty array - backend will populate this
+    setProPlusStudents([])
   }, [])
 
   const getRoleInfo = (role: string) => {
-    if (isAdminRoute) {
-      return {
-        label: t("Admin", "Admin"),
-        icon: Crown,
-        color: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-      }
-    }
     switch (role) {
+      case "admin":
+        return {
+          label: t("Admin", "Admin"),
+          icon: Crown,
+          color: "bg-red-500/10 text-red-400 border-red-500/20",
+        }
       case "senior":
         return {
-          label: t("Senior Manager", "Senior Manager"),
+          label: t("Manager", "Manager"),
           icon: Crown,
           color: "bg-purple-500/10 text-purple-400 border-purple-500/20",
         }
@@ -316,10 +349,10 @@ export default function ManagerSessionsPage() {
     )
   }
 
-  if (!currentManager.permissions.hostLiveSessions) {
-    const roleInfo = getRoleInfo(currentManager.role)
-    const RoleIcon = roleInfo.icon
+  const roleInfo = getRoleInfo(currentManager.role)
+  const RoleIcon = roleInfo.icon
 
+  if (!currentManager.permissions.hostLiveSessions) {
     return (
       <div className="min-h-screen p-6 bg-background">
         <div className="max-w-4xl mx-auto">
@@ -344,11 +377,8 @@ export default function ManagerSessionsPage() {
         </div>
       </div>
     )
+
   }
-
-  const roleInfo = getRoleInfo(currentManager.role)
-  const RoleIcon = roleInfo.icon
-
   return (
     <div className="min-h-screen p-6 bg-background">
       <div className="max-w-7xl mx-auto space-y-6">
@@ -357,7 +387,10 @@ export default function ManagerSessionsPage() {
           <div>
             <h1 className="text-3xl font-bold text-foreground">{t("Sessions Live", "Live Sessions")}</h1>
             <p className="text-muted-foreground mt-1">
-              {t("Organisez et gérez vos sessions d'apprentissage", "Organize and manage your learning sessions")}
+              {currentManager?.role === "junior" 
+                ? t("Organisez et gérez vos sessions de groupe (Essentiel à Pro+)", "Organize and manage your group sessions (Essential to Pro+)")
+                : t("Organisez et gérez vos sessions d'apprentissage - Groupes (Essentiel à Pro+) et Individuelles (Pro+ uniquement)", "Organize and manage your learning sessions - Group (Essential to Pro+) and Individual (Pro+ only)")
+              }
             </p>
           </div>
           <div className="flex items-center space-x-4">
@@ -587,7 +620,7 @@ export default function ManagerSessionsPage() {
                   <Calendar className="w-6 h-6 text-blue-500" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-foreground">2</p>
+                  <p className="text-2xl font-bold text-foreground">0</p>
                   <p className="text-sm text-muted-foreground">{t("Sessions programmées", "Scheduled Sessions")}</p>
                 </div>
               </div>
@@ -601,7 +634,7 @@ export default function ManagerSessionsPage() {
                   <Users className="w-6 h-6 text-green-500" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-foreground">33</p>
+                  <p className="text-2xl font-bold text-foreground">0</p>
                   <p className="text-sm text-muted-foreground">
                     {t("Participants inscrits", "Registered Participants")}
                   </p>
@@ -617,7 +650,7 @@ export default function ManagerSessionsPage() {
                   <Clock className="w-6 h-6 text-purple-500" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-foreground">4.2h</p>
+                  <p className="text-2xl font-bold text-foreground">0h</p>
                   <p className="text-sm text-muted-foreground">
                     {t("Temps total cette semaine", "Total Time This Week")}
                   </p>
@@ -633,13 +666,35 @@ export default function ManagerSessionsPage() {
                   <Video className="w-6 h-6 text-orange-500" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-foreground">1</p>
+                  <p className="text-2xl font-bold text-foreground">0</p>
                   <p className="text-sm text-muted-foreground">{t("Sessions terminées", "Completed Sessions")}</p>
                 </div>
               </div>
             </CardContent>
           </Card>
         </div>
+
+        {/* Session Type Tabs - Only show for non-junior managers */}
+        {currentManager?.role !== "junior" && (
+          <div className="flex space-x-1 bg-muted p-1 rounded-lg w-fit">
+            <button
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                !isCreateOneOnOneOpen ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
+              onClick={() => setIsCreateOneOnOneOpen(false)}
+            >
+              {t("Sessions de groupe (Essentiel à Pro+)", "Group Sessions (Essential to Pro+)")}
+            </button>
+            <button
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                isCreateOneOnOneOpen ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
+              onClick={() => setIsCreateOneOnOneOpen(true)}
+            >
+              {t("Sessions individuelles (Pro+ uniquement)", "One-on-One Sessions (Pro+ only)")}
+            </button>
+          </div>
+        )}
 
         {/* Filters */}
         <Card className="bg-card border-gray-200 dark:border-gray-700">
@@ -702,173 +757,436 @@ export default function ManagerSessionsPage() {
         </Card>
 
         {/* Sessions List */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {filteredSessions.map((session) => {
-            const categoryInfo = getCategoryInfo(session.category)
-            const CategoryIcon = categoryInfo.icon
+        {currentManager?.role === "junior" || !isCreateOneOnOneOpen ? (
+          <div className="space-y-6">
+            {/* Group Sessions */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {filteredSessions.map((session) => {
+                const categoryInfo = getCategoryInfo(session.category)
+                const CategoryIcon = categoryInfo.icon
 
-            return (
-              <Card key={session.id} className="bg-card border-gray-200 dark:border-gray-700">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <CardTitle className="text-foreground text-lg">{session.title}</CardTitle>
-                      <CardDescription className="text-muted-foreground mt-1">{session.description}</CardDescription>
-                    </div>
-                    <Badge variant="outline" className={getStatusColor(session.status)}>
-                      {session.status === "scheduled"
-                        ? t("Programmé", "Scheduled")
-                        : session.status === "live"
-                          ? t("En direct", "Live")
-                          : session.status === "completed"
-                            ? t("Terminé", "Completed")
-                            : t("Annulé", "Cancelled")}
-                    </Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4">
-                      <Badge variant="outline" className={categoryInfo.color}>
-                        <CategoryIcon className="w-3 h-3 mr-1" />
-                        {categoryInfo.label}
-                      </Badge>
-                      {session.levels.map((level) => (
-                        <Badge key={level} variant="outline" className="text-xs">
-                          {level} - {getLevelDescription(level)}
+                return (
+                  <Card key={session.id} className="bg-card border-gray-200 dark:border-gray-700">
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <CardTitle className="text-foreground text-lg">{session.title}</CardTitle>
+                          <CardDescription className="text-muted-foreground mt-1">{session.description}</CardDescription>
+                        </div>
+                        <Badge variant="outline" className={getStatusColor(session.status)}>
+                          {session.status === "scheduled"
+                            ? t("Programmé", "Scheduled")
+                            : session.status === "live"
+                              ? t("En direct", "Live")
+                              : session.status === "completed"
+                                ? t("Terminé", "Completed")
+                                : t("Annulé", "Cancelled")}
                         </Badge>
-                      ))}
-                    </div>
-                    <div className="flex items-center space-x-1 text-muted-foreground">
-                      <Users className="w-4 h-4" />
-                      <span className="text-sm">
-                        {session.currentParticipants}/{session.maxParticipants}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between text-sm text-muted-foreground">
-                    <div className="flex items-center space-x-4">
-                      <div className="flex items-center space-x-1">
-                        <Calendar className="w-4 h-4" />
-                        <span>{session.date}</span>
                       </div>
-                      <div className="flex items-center space-x-1">
-                        <Clock className="w-4 h-4" />
-                        <span>
-                          {session.time} ({session.duration}min)
-                        </span>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <Badge variant="outline" className={categoryInfo.color}>
+                            <CategoryIcon className="w-3 h-3 mr-1" />
+                            {categoryInfo.label}
+                          </Badge>
+                          {session.levels.map((level) => (
+                            <Badge key={level} variant="outline" className="text-xs">
+                              {level} - {getLevelDescription(level)}
+                            </Badge>
+                          ))}
+                        </div>
+                        <div className="flex items-center space-x-1 text-muted-foreground">
+                          <Users className="w-4 h-4" />
+                          <span className="text-sm">
+                            {session.currentParticipants}/{session.maxParticipants}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  </div>
 
-                  <div className="flex items-center justify-between">
-                    <div className="text-sm text-muted-foreground">
-                      {t("Instructeur:", "Instructor:")} {session.instructor}
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      {session.status === "scheduled" && (
-                        <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
-                          <Play className="w-3 h-3 mr-1" />
-                          {t("Démarrer", "Start")}
-                        </Button>
-                      )}
-                      <Button size="sm" variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent">
-                        <Edit className="w-3 h-3 mr-1" />
-                        {t("Modifier", "Edit")}
-                      </Button>
-                      <Button size="sm" variant="outline" className="border-red-700 text-red-400 bg-transparent">
-                        <Trash2 className="w-3 h-3" />
-                      </Button>
-                    </div>
-                  </div>
+                      <div className="flex items-center justify-between text-sm text-muted-foreground">
+                        <div className="flex items-center space-x-4">
+                          <div className="flex items-center space-x-1">
+                            <Calendar className="w-4 h-4" />
+                            <span>{session.date}</span>
+                          </div>
+                          <div className="flex items-center space-x-1">
+                            <Clock className="w-4 h-4" />
+                            <span>
+                              {session.time} ({session.duration}min)
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="text-sm text-muted-foreground">
+                          {t("Instructeur:", "Instructor:")} {session.instructor}
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          {session.status === "scheduled" && (
+                            <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                              <Play className="w-3 h-3 mr-1" />
+                              {t("Démarrer", "Start")}
+                            </Button>
+                          )}
+                          <Button size="sm" variant="outline" className="border-gray-200 dark:border-gray-700 bg-transparent">
+                            <Edit className="w-3 h-3 mr-1" />
+                            {t("Modifier", "Edit")}
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-red-700 text-red-400 bg-transparent">
+                            <Trash2 className="w-3 h-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )
+              })}
+            </div>
+
+            {/* Empty State for Group Sessions */}
+            {filteredSessions.length === 0 && (
+              <Card className="bg-card border-gray-200 dark:border-gray-700">
+                <CardContent className="p-12 text-center">
+                  <Video className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
+                  <h3 className="text-xl font-semibold mb-2 text-foreground">
+                    {t("Aucune session trouvée", "No sessions found")}
+                  </h3>
+                  <p className="text-muted-foreground mb-4">
+                    {t("Créez votre première session pour commencer", "Create your first session to get started")}
+                  </p>
+                  <Button onClick={() => setIsCreateSessionOpen(true)} className="bg-blue-600 hover:bg-blue-700 text-white">
+                    <Plus className="w-4 h-4 mr-2" />
+                    {t("Créer une session", "Create Session")}
+                  </Button>
                 </CardContent>
               </Card>
-            )
-          })}
-        </div>
+            )}
+          </div>
+        ) : (
+          /* One-on-One Sessions */
+          <div className="space-y-6">
+            {/* One-on-One Sessions Header */}
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-2xl font-bold text-foreground">{t("Sessions individuelles", "One-on-One Sessions")}</h2>
+                <p className="text-muted-foreground mt-1">
+                  {t("Sessions privées exclusivement pour les étudiants Pro+", "Private sessions exclusively for Pro+ students")}
+                </p>
+              </div>
+              <Dialog open={isCreateOneOnOneOpen} onOpenChange={setIsCreateOneOnOneOpen}>
+                <DialogTrigger asChild>
+                  <Button className="bg-green-600 hover:bg-green-700 text-white">
+                    <Plus className="w-4 h-4 mr-2" />
+                    {t("Créer une session individuelle", "Create One-on-One Session")}
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-2xl bg-card border-gray-200 dark:border-gray-700">
+                  <DialogHeader>
+                    <DialogTitle className="text-foreground">
+                      {t("Créer une session individuelle", "Create One-on-One Session")}
+                    </DialogTitle>
+                    <DialogDescription className="text-muted-foreground">
+                      {t("Configurez une session privée avec un étudiant Pro+", "Configure a private session with a Pro+ student")}
+                    </DialogDescription>
+                  </DialogHeader>
 
-        {filteredSessions.length === 0 && (
-          <Card className="bg-card border-gray-200 dark:border-gray-700">
-            <CardContent className="p-12 text-center">
-              <Video className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
-              <h3 className="text-xl font-semibold mb-2 text-foreground">
-                {t("Aucune session trouvée", "No sessions found")}
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                {t("Créez votre première session pour commencer", "Create your first session to get started")}
-              </p>
-              <Button onClick={() => setIsCreateSessionOpen(true)} className="bg-blue-600 hover:bg-blue-700 text-white">
-                <Plus className="w-4 h-4 mr-2" />
-                {t("Créer une session", "Create Session")}
-              </Button>
-            </CardContent>
-          </Card>
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-muted-foreground">
+                          {t("Titre de la session", "Session Title")}
+                        </label>
+                        <Input
+                          value={newOneOnOneSession.title}
+                          onChange={(e) => setNewOneOnOneSession({ ...newOneOnOneSession, title: e.target.value })}
+                          placeholder={t("Ex: Révision personnalisée", "Ex: Personalized review")}
+                          className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-muted-foreground">{t("Catégorie", "Category")}</label>
+                        <Select
+                          value={newOneOnOneSession.category}
+                          onValueChange={(value) => setNewOneOnOneSession({ ...newOneOnOneSession, category: value as any })}
+                        >
+                          <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
+                            <SelectItem value="grammaire">{t("Grammaire", "Grammar")}</SelectItem>
+                            <SelectItem value="vocabulaire">{t("Vocabulaire", "Vocabulary")}</SelectItem>
+                            <SelectItem value="comprehension_ecrite">{t("Compréhension écrite", "Reading Comprehension")}</SelectItem>
+                            <SelectItem value="comprehension_orale">{t("Compréhension orale", "Listening Comprehension")}</SelectItem>
+                            <SelectItem value="expression_ecrite">{t("Expression écrite", "Written Expression")}</SelectItem>
+                            <SelectItem value="expression_orale">{t("Expression orale", "Oral Expression")}</SelectItem>
+                            <SelectItem value="methodologie_tcf">{t("Méthodologie TCF", "TCF Methodology")}</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-muted-foreground">
+                        {t("Description", "Description")}
+                      </label>
+                      <Textarea
+                        value={newOneOnOneSession.description}
+                        onChange={(e) => setNewOneOnOneSession({ ...newOneOnOneSession, description: e.target.value })}
+                        placeholder={t("Décrivez le contenu de la session...", "Describe the session content...")}
+                        className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                        rows={3}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-muted-foreground">{t("Niveau", "Level")}</label>
+                        <Select
+                          value={newOneOnOneSession.level}
+                          onValueChange={(value) => setNewOneOnOneSession({ ...newOneOnOneSession, level: value })}
+                        >
+                          <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
+                            <SelectValue placeholder={t("Sélectionner", "Select")} />
+                          </SelectTrigger>
+                          <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
+                            <SelectItem value="A1">A1</SelectItem>
+                            <SelectItem value="A2">A2</SelectItem>
+                            <SelectItem value="B1">B1</SelectItem>
+                            <SelectItem value="B2">B2</SelectItem>
+                            <SelectItem value="C1">C1</SelectItem>
+                            <SelectItem value="C2">C2</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-muted-foreground">{t("Date", "Date")}</label>
+                        <Input
+                          type="date"
+                          value={newOneOnOneSession.date}
+                          onChange={(e) => setNewOneOnOneSession({ ...newOneOnOneSession, date: e.target.value })}
+                          className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-muted-foreground">{t("Heure", "Time")}</label>
+                        <Input
+                          type="time"
+                          value={newOneOnOneSession.time}
+                          onChange={(e) => setNewOneOnOneSession({ ...newOneOnOneSession, time: e.target.value })}
+                          className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-muted-foreground">
+                          {t("Durée (minutes)", "Duration (minutes)")}
+                        </label>
+                        <Input
+                          type="number"
+                          value={newOneOnOneSession.duration}
+                          onChange={(e) => setNewOneOnOneSession({ ...newOneOnOneSession, duration: parseInt(e.target.value) })}
+                          className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                          min="15"
+                          max="120"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-muted-foreground">
+                          {t("Étudiant Pro+", "Pro+ Student")}
+                        </label>
+                        <Select
+                          value={newOneOnOneSession.studentId}
+                          onValueChange={(value) => setNewOneOnOneSession({ ...newOneOnOneSession, studentId: value })}
+                        >
+                          <SelectTrigger className="bg-input border-gray-200 dark:border-gray-700 text-foreground">
+                            <SelectValue placeholder={t("Sélectionner un étudiant", "Select a student")} />
+                          </SelectTrigger>
+                          <SelectContent className="bg-card border-gray-200 dark:border-gray-700">
+                            {proPlusStudents.map((student) => (
+                              <SelectItem key={student.id} value={student.id}>
+                                {student.name} - {student.level}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end space-x-2 pt-4">
+                      <Button
+                        variant="outline"
+                        onClick={() => setIsCreateOneOnOneOpen(false)}
+                        className="border-gray-200 dark:border-gray-700"
+                      >
+                        {t("Annuler", "Cancel")}
+                      </Button>
+                      <Button
+                        onClick={() => {
+                          // Handle one-on-one session creation
+                          console.log("Creating one-on-one session:", newOneOnOneSession)
+                          setIsCreateOneOnOneOpen(false)
+                        }}
+                        className="bg-green-600 hover:bg-green-700 text-white"
+                      >
+                        <Plus className="w-4 h-4 mr-2" />
+                        {t("Créer la session", "Create Session")}
+                      </Button>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
+
+            {/* Pro+ Students Search */}
+            <Card className="bg-card border-gray-200 dark:border-gray-700">
+              <CardHeader>
+                <CardTitle className="text-foreground">{t("Étudiants Pro+ disponibles", "Available Pro+ Students")}</CardTitle>
+                <CardDescription className="text-muted-foreground">
+                  {t("Recherchez et sélectionnez un étudiant Pro+ pour une session individuelle", "Search and select a Pro+ student for a one-on-one session")}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                    <Input
+                      placeholder={t("Rechercher un étudiant Pro+...", "Search for a Pro+ student...")}
+                      value={oneOnOneSearchTerm}
+                      onChange={(e) => setOneOnOneSearchTerm(e.target.value)}
+                      className="pl-10 bg-input border-gray-200 dark:border-gray-700 text-foreground"
+                    />
+                  </div>
+
+                  {proPlusStudents.length === 0 ? (
+                    <div className="text-center py-8">
+                      <Users className="w-12 h-12 mx-auto mb-4 text-muted-foreground opacity-50" />
+                      <p className="text-muted-foreground">
+                        {t("Aucun étudiant Pro+ trouvé", "No Pro+ students found")}
+                      </p>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {t("Les étudiants Pro+ apparaîtront ici une fois inscrits", "Pro+ students will appear here once enrolled")}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {proPlusStudents
+                        .filter((student) =>
+                          student.name.toLowerCase().includes(oneOnOneSearchTerm.toLowerCase()) ||
+                          student.email.toLowerCase().includes(oneOnOneSearchTerm.toLowerCase())
+                        )
+                        .map((student) => (
+                          <Card key={student.id} className="bg-card border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+                            <CardContent className="p-4">
+                              <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-cyan-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-medium text-sm">
+                                    {student.name?.split(' ').map((n: string) => n[0]).join('')}
+                                  </span>
+                                </div>
+                                <div className="flex-1">
+                                  <p className="font-medium text-foreground">{student.name}</p>
+                                  <p className="text-sm text-muted-foreground">{student.email}</p>
+                                  <Badge variant="outline" className="mt-1 text-xs">
+                                    {student.level}
+                                  </Badge>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        ))}
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* One-on-One Sessions List */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {oneOnOneSessions.length === 0 ? (
+                <Card className="bg-card border-gray-200 dark:border-gray-700 col-span-full">
+                  <CardContent className="p-12 text-center">
+                    <User className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
+                    <h3 className="text-xl font-semibold mb-2 text-foreground">
+                      {t("Aucune session individuelle", "No one-on-one sessions")}
+                    </h3>
+                    <p className="text-muted-foreground mb-4">
+                      {t("Créez votre première session individuelle", "Create your first one-on-one session")}
+                    </p>
+                    <Button onClick={() => setIsCreateOneOnOneOpen(true)} className="bg-green-600 hover:bg-green-700 text-white">
+                      <Plus className="w-4 h-4 mr-2" />
+                      {t("Créer une session individuelle", "Create One-on-One Session")}
+                    </Button>
+                  </CardContent>
+                </Card>
+              ) : (
+                oneOnOneSessions.map((session) => (
+                  <Card key={session.id} className="bg-card border-gray-200 dark:border-gray-700">
+                    <CardHeader>
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <CardTitle className="text-foreground text-lg">{session.title}</CardTitle>
+                          <CardDescription className="text-muted-foreground mt-1">{session.description}</CardDescription>
+                        </div>
+                        <Badge variant="outline" className="bg-green-500/10 text-green-400 border-green-500/20">
+                          {t("Individuelle", "One-on-One")}
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <Badge variant="outline" className="bg-blue-500/10 text-blue-400 border-blue-500/20">
+                            <User className="w-3 h-3 mr-1" />
+                            {session.studentName}
+                          </Badge>
+                          <Badge variant="outline" className="text-xs">
+                            {session.level}
+                          </Badge>
+                        </div>
+                        <div className="flex items-center space-x-1 text-muted-foreground">
+                          <Clock className="w-4 h-4" />
+                          <span className="text-sm">{session.duration} min</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between text-sm text-muted-foreground">
+                        <div className="flex items-center space-x-1">
+                          <Calendar className="w-4 h-4" />
+                          <span>{session.date}</span>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <Clock className="w-4 h-4" />
+                          <span>{session.time}</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-end space-x-2">
+                        <Button variant="outline" size="sm" className="border-gray-200 dark:border-gray-700">
+                          <Edit className="w-4 h-4 mr-1" />
+                          {t("Modifier", "Edit")}
+                        </Button>
+                        <Button variant="outline" size="sm" className="border-gray-200 dark:border-gray-700">
+                          <Play className="w-4 h-4 mr-1" />
+                          {t("Démarrer", "Start")}
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              )}
+            </div>
+          </div>
         )}
       </div>
     </div>
   )
 }
 
-const mockSessions: LiveSession[] = [
-  {
-    id: 1,
-    title: "Les bases de la grammaire française",
-    description: "Introduction aux règles grammaticales essentielles pour débutants",
-    category: "grammaire",
-    levels: ["A1"],
-    subscriptions: ["Gratuit"],
-    date: "2024-01-25",
-    time: "14:00",
-    duration: 60,
-    maxParticipants: 20,
-    currentParticipants: 15,
-    status: "scheduled",
-    instructor: "Marie Dubois",
-  },
-  {
-    id: 2,
-    title: "Vocabulaire du quotidien",
-    description: "Mots et expressions pour les situations de tous les jours",
-    category: "vocabulaire",
-    levels: ["A2"],
-    subscriptions: ["Essentiel"],
-    date: "2024-01-26",
-    time: "16:00",
-    duration: 45,
-    maxParticipants: 25,
-    currentParticipants: 18,
-    status: "scheduled",
-    instructor: "Marie Dubois",
-  },
-  {
-    id: 3,
-    title: "Compréhension orale niveau débutant",
-    description: "Exercices d'écoute et de compréhension pour niveau A1-A2",
-    category: "comprehension_orale",
-    levels: ["A1"],
-    subscriptions: ["Gratuit"],
-    date: "2024-01-24",
-    time: "10:00",
-    duration: 90,
-    maxParticipants: 15,
-    currentParticipants: 12,
-    status: "completed",
-    instructor: "Marie Dubois",
-  },
-  {
-    id: 4,
-    title: "Méthodologie TCF",
-    description: "Stratégies et méthodologie pour réussir le TCF niveau B1",
-    category: "methodologie_tcf",
-    levels: ["A2", "B1"],
-    subscriptions: ["Essentiel"],
-    date: "2024-01-28",
-    time: "11:00",
-    duration: 60,
-    maxParticipants: 20,
-    currentParticipants: 8,
-    status: "scheduled",
-    instructor: "Julien Martin",
-  },
-]
+const mockSessions: LiveSession[] = []

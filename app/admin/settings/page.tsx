@@ -121,7 +121,7 @@ export default function AdminSettingsPage() {
                         {t("Nom de la plateforme", "Platform Name")}
                       </label>
                       <Input
-                        defaultValue="TCF-TEF Learning Platform"
+                        defaultValue="AURA.CA"
                         className="bg-input border-gray-200 dark:border-gray-700 text-foreground"
                       />
                     </div>
@@ -200,7 +200,7 @@ export default function AdminSettingsPage() {
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Période d'essai (jours)", "Trial Period (days)")}
                       </label>
-                      <Input type="number" defaultValue="7" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
+                      <Input type="number" defaultValue="1" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                   </div>
                 </CardContent>
@@ -233,7 +233,7 @@ export default function AdminSettingsPage() {
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
                         {t("Taille max fichier (MB)", "Max File Size (MB)")}
                       </label>
-                      <Input type="number" defaultValue="50" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
+                      <Input type="text" defaultValue="Illimité" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                     </div>
                     <div>
                       <label className="text-sm font-medium text-muted-foreground mb-2 block">
@@ -302,7 +302,7 @@ export default function AdminSettingsPage() {
                         <Input defaultValue="14500" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                       </div>
                       <div>
-                        <label className="text-xs text-muted-foreground mb-1 block">TCF/TEF</label>
+                        <label className="text-xs text-muted-foreground mb-1 block">AURA.CA</label>
                         <Input defaultValue="25000" className="bg-input border-gray-200 dark:border-gray-700 text-foreground" />
                       </div>
                     </div>

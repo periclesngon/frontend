@@ -23,84 +23,9 @@ import {
 const useLang = () => ({ lang: "fr" })
 const t = (fr: string, en: string) => fr // Always return French for simplicity
 
-// Mock data pour les feedbacks IA de l'élève
-const studentFeedbacks = [
-  {
-    id: 1,
-    subject: "Expression écrite - Lettre formelle",
-    submittedText: "Monsieur, je vous écrit pour demander des informations sur votre cours de français. J'ai été très intéressé par votre annonce...",
-    aiConfidence: 85,
-    aiFeedback: "Correction automatique : 'je vous écris' (pas 'écrit'). Le reste du texte est bien structuré.",
-    status: "ai_completed", // ai_completed, pending_human, human_completed
-    submittedAt: "Il y a 2h",
-    difficulty: "Facile",
-    corrections: 3
-  },
-  {
-    id: 2,
-    subject: "Compréhension orale - Accent québécois",
-    submittedText: "J'sus allé magasonner hier pis j'ai rencontré mon chum au dépanneur...",
-    aiConfidence: 45,
-    aiFeedback: "L'IA hésite sur la transcription de l'accent québécois. Recommandation : révision humaine par un expert francophone canadien.",
-    status: "pending_human",
-    submittedAt: "Il y a 1 jour",
-    difficulty: "Complexe",
-    assignedReviewer: "Prof. Marie Dubois (Spécialiste Québec)",
-    corrections: 8
-  },
-  {
-    id: 3,
-    subject: "Production orale - Niveau C2",
-    submittedText: "Dans cette présentation, je vais aborder les enjeux contemporains de la mondialisation en m'appuyant sur...",
-    aiConfidence: 60,
-    aiFeedback: "Le niveau semble approprié pour C2 mais l'IA hésite sur certaines nuances stylistiques. Vérification humaine recommandée.",
-    status: "human_completed",
-    submittedAt: "Il y a 3 jours",
-    difficulty: "Expert",
-    humanFeedback: "Excellent niveau C2. Vocabulaire précis et structure argumentative solide. Quelques suggestions mineures sur l'articulation.",
-    reviewedBy: "Prof. Jean Martin",
-    corrections: 2
-  },
-  {
-    id: 4,
-    subject: "Grammaire - Subjonctif vs Indicatif",
-    submittedText: "Je pense qu'il faut que tu viens demain car il est possible que...",
-    aiConfidence: 30,
-    aiFeedback: "Confusion entre subjonctif et indicatif détectée. L'IA n'est pas certaine du contexte exact. Révision humaine nécessaire.",
-    status: "ai_completed",
-    submittedAt: "Il y a 5h",
-    difficulty: "Moyen",
-    corrections: 5
-  }
-]
-
-// Mock data pour les encadreurs disponibles
-const availableReviewers = [
-  {
-    id: 1,
-    name: "Prof. Marie Dubois",
-    specialty: "Français québécois, Dialectes",
-    rating: 4.9,
-    responseTime: "< 12h",
-    available: true
-  },
-  {
-    id: 2,
-    name: "Prof. Jean Martin", 
-    specialty: "Niveaux avancés C1-C2",
-    rating: 4.8,
-    responseTime: "< 24h",
-    available: true
-  },
-  {
-    id: 3,
-    name: "Prof. Sophie Laurent",
-    specialty: "Expression écrite, Style",
-    rating: 4.7,
-    responseTime: "< 18h",
-    available: false
-  }
-]
+// No mock data - feedbacks will be loaded from backend
+const studentFeedbacks: any[] = []
+const availableReviewers: any[] = []
 
 export default function ExpertisePage() {
   const [selectedFeedback, setSelectedFeedback] = useState<any>(null)
@@ -127,7 +52,8 @@ export default function ExpertisePage() {
   }
 
   const handleSubmitForReview = () => {
-    setShowReviewerSelection(true)
+    // Redirect to marketplace page for human review
+    window.location.href = '/marketplace'
   }
 
   const handleReviewerSelect = (reviewer: any) => {
@@ -262,61 +188,75 @@ export default function ExpertisePage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {studentFeedbacks.map((feedback) => {
-                const statusBadge = getStatusBadge(feedback.status)
-                const StatusIcon = statusBadge.icon
-                
-                return (
-                  <div key={feedback.id} className="bg-card rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-800/30 hover:shadow-lg transition-all duration-300 group">
-                    <div className="flex items-start justify-between mb-4">
-                      <Badge className={`${statusBadge.color} text-xs font-medium flex items-center gap-1`}>
-                        <StatusIcon className="h-3 w-3" />
-                        {statusBadge.label}
-                      </Badge>
-                    </div>
-                    
-                    <div className="mb-6">
-                      <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
-                        {feedback.subject}
-                      </h3>
-                      
-                      <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-3">
-                        {feedback.submittedText.substring(0, 100)}...
-                      </p>
-                      
-                      {/* Métadonnées */}
-                      <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400 mb-4">
-                        <div className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" />
-                          {feedback.submittedAt}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Brain className="h-3 w-3" />
-                          <span className={getConfidenceColor(feedback.aiConfidence)}>
-                            {feedback.aiConfidence}% confiance
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <AlertCircle className="h-3 w-3" />
-                          {feedback.corrections} corrections
-                        </div>
+            {studentFeedbacks.length > 0 ? (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {studentFeedbacks.map((feedback) => {
+                  const statusBadge = getStatusBadge(feedback.status)
+                  const StatusIcon = statusBadge.icon
+                  
+                  return (
+                    <div key={feedback.id} className="bg-card rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-800/30 hover:shadow-lg transition-all duration-300 group">
+                      <div className="flex items-start justify-between mb-4">
+                        <Badge className={`${statusBadge.color} text-xs font-medium flex items-center gap-1`}>
+                          <StatusIcon className="h-3 w-3" />
+                          {statusBadge.label}
+                        </Badge>
                       </div>
                       
-                      {/* Action */}
-                      <Button 
-                        onClick={() => handleMoreClick(feedback)}
-                        className="w-full bg-green-600 hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600 flex items-center justify-center gap-2"
-                        size="sm"
-                      >
-                        {t("Voir plus", "See more")}
-                        <ChevronRight className="h-4 w-4" />
-                      </Button>
+                      <div className="mb-6">
+                        <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                          {feedback.subject}
+                        </h3>
+                        
+                        <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-3">
+                          {feedback.submittedText?.substring(0, 100)}...
+                        </p>
+                        
+                        {/* Métadonnées */}
+                        <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400 mb-4">
+                          <div className="flex items-center gap-1">
+                            <Clock className="h-3 w-3" />
+                            {feedback.submittedAt}
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Brain className="h-3 w-3" />
+                            <span className={getConfidenceColor(feedback.aiConfidence)}>
+                              {feedback.aiConfidence}% confiance
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <AlertCircle className="h-3 w-3" />
+                            {feedback.corrections} corrections
+                          </div>
+                        </div>
+                        
+                        {/* Action */}
+                        <Button 
+                          onClick={() => handleMoreClick(feedback)}
+                          className="w-full bg-green-600 hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600 flex items-center justify-center gap-2"
+                          size="sm"
+                        >
+                          {t("Voir plus", "See more")}
+                          <ChevronRight className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
-                  </div>
-                )
-              })}
-            </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                  <Brain className="w-8 h-8 text-muted-foreground" />
+                </div>
+                <h3 className="text-lg font-semibold mb-2 text-foreground">
+                  {t("Aucun feedback disponible", "No feedback available")}
+                </h3>
+                <p className="text-muted-foreground">
+                  {t("Vos feedbacks IA apparaîtront ici après avoir passé des tests", "Your AI feedbacks will appear here after taking tests")}
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
@@ -329,11 +269,11 @@ export default function ExpertisePage() {
               </DialogHeader>
               
               <div className="space-y-6">
-                {/* Texte soumis */}
+                {/* Texte soumis - Preview complet */}
                 <div>
-                  <h4 className="font-semibold text-foreground mb-2">Texte soumis :</h4>
-                  <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg">
-                    <p className="text-gray-700 dark:text-gray-300">{selectedFeedback.submittedText}</p>
+                  <h4 className="font-semibold text-foreground mb-2">Réponse complète soumise :</h4>
+                  <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg max-h-96 overflow-y-auto">
+                    <p className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{selectedFeedback.submittedText}</p>
                   </div>
                 </div>
 
@@ -366,7 +306,7 @@ export default function ExpertisePage() {
                   {selectedFeedback.status === 'ai_completed' && selectedFeedback.aiConfidence < 80 && (
                     <Button onClick={handleSubmitForReview} className="bg-blue-600 hover:bg-blue-700">
                       <Users className="h-4 w-4 mr-2" />
-                      Soumettre pour révision humaine
+                      Soumettre à un expert humain
                     </Button>
                   )}
                   

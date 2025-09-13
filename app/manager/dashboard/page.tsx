@@ -24,13 +24,13 @@ export default function ManagerDashboard() {
   const { t } = useLanguage()
   const [currentManager, setCurrentManager] = useState<ManagerRole | null>(null)
   const [stats, setStats] = useState({
-    coursesCreated: 12,
-    testsCreated: 28,
-    liveSessionsHosted: 45,
-    studentsManaged: 2847,
-    averageRating: 4.9,
-    totalRevenue: 1250000,
-    monthlyGrowth: 18.5,
+    coursesCreated: 0,
+    testsCreated: 0,
+    liveSessionsHosted: 0,
+    studentsManaged: 0,
+    averageRating: 0,
+    totalRevenue: 0,
+    monthlyGrowth: 0,
   })
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export default function ManagerDashboard() {
           hostLiveSessions: true,
           moderateContent: true,
           manageUsers: false,
-          viewAnalytics: true,
+          viewAnalytics: false, // Only admins can view analytics
         },
       },
       senior: {
@@ -74,7 +74,7 @@ export default function ManagerDashboard() {
           hostLiveSessions: true,
           moderateContent: true,
           manageUsers: true,
-          viewAnalytics: true,
+          viewAnalytics: false, // Only admins can view analytics
         },
       },
     }
@@ -119,97 +119,11 @@ export default function ManagerDashboard() {
     }
   }
 
-  const recentActivity = [
-    {
-      type: "course",
-      title: t("manager.dashboard.recentActivity", "New course published"),
-      description: t("Grammaire B2 - Les temps composés", "B2 Grammar - Compound tenses"),
-      time: "2h",
-      icon: BookOpen,
-      color: "text-blue-400",
-    },
-    {
-      type: "session",
-      title: t("Session live programmée", "Live session scheduled"),
-      description: t("Conversation A2 - 25 janvier 14h", "A2 Conversation - January 25 2pm"),
-      time: "4h",
-      icon: Video,
-      color: "text-purple-400",
-    },
-    {
-      type: "student",
-      title: t("Nouveau étudiant inscrit", "New student enrolled"),
-      description: t("Marie Dubois - Plan Premium", "Marie Dubois - Premium Plan"),
-      time: "6h",
-      icon: Users,
-      color: "text-green-400",
-    },
-    {
-      type: "rating",
-      title: t("Nouvelle évaluation", "New rating received"),
-      description: t("5 étoiles pour le cours de vocabulaire", "5 stars for vocabulary course"),
-      time: "1j",
-      icon: Star,
-      color: "text-yellow-400",
-    },
-  ]
+  const recentActivity: any[] = []
 
-  const upcomingSessions = [
-    {
-      id: 1,
-      title: t("Conversation libre A2", "Free conversation A2"),
-      date: "2024-01-25",
-      time: "14:00",
-      duration: 60,
-      participants: 28,
-      maxParticipants: 30,
-    },
-    {
-      id: 2,
-      title: t("Grammaire B1 - Subjonctif", "B1 Grammar - Subjunctive"),
-      date: "2024-01-26",
-      time: "16:00",
-      duration: 90,
-      participants: 15,
-      maxParticipants: 25,
-    },
-    {
-      id: 3,
-      title: t("Préparation TCF", "TCF Preparation"),
-      date: "2024-01-27",
-      time: "10:00",
-      duration: 120,
-      participants: 22,
-      maxParticipants: 30,
-    },
-  ]
+  const upcomingSessions: any[] = []
 
-  const topCourses = [
-    {
-      id: 1,
-      title: t("Grammaire française B2", "French Grammar B2"),
-      students: 456,
-      rating: 4.9,
-      revenue: 342000,
-      growth: 12,
-    },
-    {
-      id: 2,
-      title: t("Conversation quotidienne A2", "Daily Conversation A2"),
-      students: 328,
-      rating: 4.7,
-      revenue: 246000,
-      growth: 8,
-    },
-    {
-      id: 3,
-      title: t("Préparation TCF complet", "Complete TCF Preparation"),
-      students: 234,
-      rating: 4.8,
-      revenue: 351000,
-      growth: 15,
-    },
-  ]
+  const topCourses: any[] = []
 
   if (!currentManager) {
     return (
@@ -316,32 +230,46 @@ export default function ManagerDashboard() {
               {t("manager.dashboard.recentActivity", "Recent Activity")}
             </h3>
             <div className="space-y-4">
-              {recentActivity.map((activity, index) => {
-                const ActivityIcon = activity.icon
-                return (
-                  <div key={index} className="flex items-start space-x-4 p-4 bg-muted/50 rounded-lg">
-                    <div
-                      className={cn(
-                        "w-10 h-10 rounded-lg flex items-center justify-center",
-                        activity.type === "course"
-                          ? "bg-blue-500/10"
-                          : activity.type === "session"
-                            ? "bg-purple-500/10"
-                            : activity.type === "student"
-                              ? "bg-green-500/10"
-                              : "bg-yellow-500/10",
-                      )}
-                    >
-                      <ActivityIcon className={cn("w-5 h-5", activity.color)} />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-foreground font-medium">{activity.title}</p>
-                      <p className="text-muted-foreground text-sm">{activity.description}</p>
-                    </div>
-                    <span className="text-muted-foreground text-sm">{activity.time}</span>
+              {recentActivity.length === 0 ? (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                    <BookOpen className="w-8 h-8 text-muted-foreground" />
                   </div>
-                )
-              })}
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">
+                    {t("Aucune activité récente", "No recent activity")}
+                  </h3>
+                  <p className="text-muted-foreground">
+                    {t("Vos activités récentes apparaîtront ici", "Your recent activities will appear here")}
+                  </p>
+                </div>
+              ) : (
+                recentActivity.map((activity, index) => {
+                  const ActivityIcon = activity.icon
+                  return (
+                    <div key={index} className="flex items-start space-x-4 p-4 bg-muted/50 rounded-lg">
+                      <div
+                        className={cn(
+                          "w-10 h-10 rounded-lg flex items-center justify-center",
+                          activity.type === "course"
+                            ? "bg-blue-500/10"
+                            : activity.type === "session"
+                              ? "bg-purple-500/10"
+                              : activity.type === "student"
+                                ? "bg-green-500/10"
+                                : "bg-yellow-500/10",
+                        )}
+                      >
+                        <ActivityIcon className={cn("w-5 h-5", activity.color)} />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-foreground font-medium">{activity.title}</p>
+                        <p className="text-muted-foreground text-sm">{activity.description}</p>
+                      </div>
+                      <span className="text-muted-foreground text-sm">{activity.time}</span>
+                    </div>
+                  )
+                })
+              )}
             </div>
           </div>
 
@@ -379,24 +307,38 @@ export default function ManagerDashboard() {
               {t("manager.dashboard.upcomingSessions", "Upcoming Sessions")}
             </h3>
             <div className="space-y-4">
-              {upcomingSessions.map((session) => (
-                <div key={session.id} className="p-4 bg-muted/50 rounded-lg">
-                  <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-foreground font-medium">{session.title}</h4>
-                    <span className="text-muted-foreground text-sm">{session.time}</span>
+              {upcomingSessions.length === 0 ? (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                    <Video className="w-8 h-8 text-muted-foreground" />
                   </div>
-                  <p className="text-muted-foreground text-sm mb-2">{session.date}</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground text-sm">
-                      {session.participants}/{session.maxParticipants}{" "}
-                      {t("manager.dashboard.participants", "participants")}
-                    </span>
-                    <span className="text-muted-foreground text-sm">
-                      {session.duration} {t("manager.dashboard.minutes", "min")}
-                    </span>
-                  </div>
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">
+                    {t("Aucune session programmée", "No upcoming sessions")}
+                  </h3>
+                  <p className="text-muted-foreground">
+                    {t("Vos sessions programmées apparaîtront ici", "Your scheduled sessions will appear here")}
+                  </p>
                 </div>
-              ))}
+              ) : (
+                upcomingSessions.map((session) => (
+                  <div key={session.id} className="p-4 bg-muted/50 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="text-foreground font-medium">{session.title}</h4>
+                      <span className="text-muted-foreground text-sm">{session.time}</span>
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-2">{session.date}</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground text-sm">
+                        {session.participants}/{session.maxParticipants}{" "}
+                        {t("manager.dashboard.participants", "participants")}
+                      </span>
+                      <span className="text-muted-foreground text-sm">
+                        {session.duration} {t("manager.dashboard.minutes", "min")}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 
@@ -406,23 +348,37 @@ export default function ManagerDashboard() {
               {t("manager.dashboard.topCourses", "Top Courses")}
             </h3>
             <div className="space-y-4">
-              {topCourses.map((course) => (
-                <div key={course.id} className="p-4 bg-muted/50 rounded-lg">
-                  <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-foreground font-medium">{course.title}</h4>
-                    <div className="flex items-center space-x-1">
-                      <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                      <span className="text-muted-foreground text-sm">{course.rating}</span>
+              {topCourses.length === 0 ? (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 mx-auto mb-4 bg-muted/50 rounded-full flex items-center justify-center">
+                    <BookOpen className="w-8 h-8 text-muted-foreground" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">
+                    {t("Aucun cours créé", "No courses created")}
+                  </h3>
+                  <p className="text-muted-foreground">
+                    {t("Vos cours les plus populaires apparaîtront ici", "Your most popular courses will appear here")}
+                  </p>
+                </div>
+              ) : (
+                topCourses.map((course) => (
+                  <div key={course.id} className="p-4 bg-muted/50 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="text-foreground font-medium">{course.title}</h4>
+                      <div className="flex items-center space-x-1">
+                        <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                        <span className="text-muted-foreground text-sm">{course.rating}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground text-sm">
+                        {course.students} {t("manager.dashboard.students", "students")}
+                      </span>
+                      <span className="text-green-400 text-sm">+{course.growth}%</span>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground text-sm">
-                      {course.students} {t("manager.dashboard.students", "students")}
-                    </span>
-                    <span className="text-green-400 text-sm">+{course.growth}%</span>
-                  </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
         </div>

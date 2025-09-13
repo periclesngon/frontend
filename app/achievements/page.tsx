@@ -33,112 +33,31 @@ import {
 } from "lucide-react"
 import { useLang } from "@/components/language-provider"
 
-// Mock data for new system
-const mockProgressData = [
-  { month: "Jan", score: 65 },
-  { month: "Fév", score: 72 },
-  { month: "Mar", score: 78 },
-  { month: "Avr", score: 85 },
-  { month: "Mai", score: 82 },
-  { month: "Jun", score: 88 },
-]
-
-const mockStrengths = [
-  { area: "Grammaire", score: 92, trend: "up" },
-  { area: "Vocabulaire", score: 88, trend: "up" },
-  { area: "Compréhension écrite", score: 85, trend: "stable" },
-]
-
-const mockWeaknesses = [
-  { area: "Expression orale", score: 68, trend: "down" },
-  { area: "Compréhension orale", score: 72, trend: "up" },
-  { area: "Expression écrite", score: 75, trend: "stable" },
-]
-
-const mockSuccessfulTests = [
-  { id: 1, name: "TCF Grammaire A2", score: 85, date: "2024-03-20", maxScore: 100, cefrLevel: "A2", skillArea: "Grammaire" },
-  { id: 2, name: "TEF Vocabulaire B1", score: 92, date: "2024-03-18", maxScore: 100, cefrLevel: "B1", skillArea: "Vocabulaire" },
-  { id: 3, name: "TCF Compréhension B1", score: 88, date: "2024-03-15", maxScore: 100, cefrLevel: "B1", skillArea: "Compréhension" },
-  { id: 4, name: "TEF Expression A2", score: 82, date: "2024-03-12", maxScore: 100, cefrLevel: "A2", skillArea: "Expression" },
-  { id: 5, name: "Test de Niveau B1", score: 89, date: "2024-03-10", maxScore: 100, cefrLevel: "B1", skillArea: "Global" },
-]
-
-const mockPointsHistory = [
-  { date: "2024-03-20", points: 15, activity: "Test TCF Grammaire" },
-  { date: "2024-03-18", points: 25, activity: "Test TEF Vocabulaire" },
-  { date: "2024-03-15", points: 20, activity: "Test TCF Compréhension" },
-  { date: "2024-03-12", points: 18, activity: "Test TEF Expression" },
-  { date: "2024-03-10", points: 12, activity: "Cours complété" },
-]
+// Empty data arrays - no mock data
+const mockProgressData: any[] = []
+const mockStrengths: any[] = []
+const mockWeaknesses: any[] = []
+const mockSuccessfulTests: any[] = []
+const mockPointsHistory: any[] = []
 
 const mockPerformanceMetrics = {
-  averageScore: 82,
-  improvementTrend: 15, // percentage improvement
-  timeSpent: 45, // hours this month
-  platformAverage: 75,
-  testsCompleted: 12,
-  successRate: 83, // percentage
+  averageScore: 0,
+  improvementTrend: 0,
+  timeSpent: 0,
+  platformAverage: 0,
+  testsCompleted: 0,
+  successRate: 0,
 }
 
 const mockLearningAnalytics = {
-  totalTimeSpent: 156, // hours
-  currentStreak: 7, // days
-  longestStreak: 14, // days
-  weeklyAverage: 8, // hours
-  subjectDistribution: [
-    { subject: "Grammaire", hours: 45, percentage: 29 },
-    { subject: "Vocabulaire", hours: 38, percentage: 24 },
-    { subject: "Compréhension", hours: 35, percentage: 22 },
-    { subject: "Expression", hours: 38, percentage: 25 },
-  ]
+  totalTimeSpent: 0,
+  currentStreak: 0,
+  longestStreak: 0,
+  weeklyAverage: 0,
+  subjectDistribution: []
 }
 
-const mockAIRecommendations = [
-  {
-    id: 1,
-    type: "skill_improvement",
-    title: "Améliorer l'expression orale (A2→B1)",
-    description: "Votre expression orale est à A2.3. Concentrez-vous sur les structures B1 pour progresser",
-    confidence: 94,
-    action: "Commencer parcours B1 oral",
-    priority: "high",
-    cefrTarget: "B1",
-    currentLevel: "A2.3"
-  },
-  {
-    id: 2,
-    type: "level_preparation",
-    title: "Préparer le passage en B2",
-    description: "Avec 285 points, vous approchez du niveau B2. Renforcez l'expression écrite",
-    confidence: 87,
-    action: "Test de préparation B2",
-    priority: "high",
-    cefrTarget: "B2",
-    currentLevel: "B1.2"
-  },
-  {
-    id: 3,
-    type: "study_time",
-    title: "Optimiser vos sessions d'étude",
-    description: "Vos meilleures performances sont entre 9h et 11h pour les niveaux B1+",
-    confidence: 78,
-    action: "Planifier des sessions",
-    priority: "medium",
-    cefrTarget: "B1",
-    currentLevel: "B1.2"
-  },
-  {
-    id: 4,
-    type: "test_recommendation",
-    title: "Test de niveau recommandé",
-    description: "Il y a 3 semaines depuis votre dernier test. Vérifiez vos progrès B1→B2",
-    confidence: 82,
-    action: "Passer le test",
-    priority: "medium",
-    cefrTarget: "B2",
-    currentLevel: "B1.2"
-  },
-]
+const mockAIRecommendations: any[] = []
 
 // CEFR Level System
 const cefrLevels = [
@@ -164,143 +83,25 @@ const getCurrentCEFRLevel = (points: number) => {
   return { current: cefrLevels[0], next: cefrLevels[1], subLevel: 1 }
 }
 
-// Mock achievements data
-const mockAchievements = [
-  {
-    id: "first-test",
-    title: "Premier Test",
-    titleEn: "First Test",
-    description: "Complétez votre premier test",
-    descriptionEn: "Complete your first test",
-    icon: Target,
-    color: "#2ECC71",
-    category: "beginner",
-    points: 10,
-    unlocked: true,
-    unlockedAt: "2024-03-15T10:30:00Z",
-    rarity: "common",
-  },
-  {
-    id: "perfect-score",
-    title: "Score Parfait",
-    titleEn: "Perfect Score",
-    description: "Obtenez 100% à un test",
-    descriptionEn: "Get 100% on a test",
-    icon: Star,
-    color: "#F39C12",
-    category: "performance",
-    points: 50,
-    unlocked: true,
-    unlockedAt: "2024-03-18T14:20:00Z",
-    rarity: "rare",
-  },
-  {
-    id: "streak-7",
-    title: "Série de 7 jours",
-    titleEn: "7-Day Streak",
-    description: "Étudiez 7 jours consécutifs",
-    descriptionEn: "Study for 7 consecutive days",
-    icon: Flame,
-    color: "#E74C3C",
-    category: "consistency",
-    points: 25,
-    unlocked: true,
-    unlockedAt: "2024-03-20T09:15:00Z",
-    rarity: "uncommon",
-  },
-  {
-    id: "tcf-master",
-    title: "Maître TCF",
-    titleEn: "TCF Master",
-    description: "Réussissez 10 tests TCF",
-    descriptionEn: "Pass 10 TCF tests",
-    icon: Crown,
-    color: "#8E44AD",
-    category: "mastery",
-    points: 100,
-    unlocked: false,
-    progress: 7,
-    maxProgress: 10,
-    rarity: "legendary",
-  },
-  {
-    id: "speed-demon",
-    title: "Démon de Vitesse",
-    titleEn: "Speed Demon",
-    description: "Complétez un test en moins de 5 minutes",
-    descriptionEn: "Complete a test in under 5 minutes",
-    icon: Zap,
-    color: "#007BFF",
-    category: "performance",
-    points: 30,
-    unlocked: false,
-    progress: 0,
-    maxProgress: 1,
-    rarity: "rare",
-  },
-  {
-    id: "social-learner",
-    title: "Apprenant Social",
-    titleEn: "Social Learner",
-    description: "Participez à 5 sessions live",
-    descriptionEn: "Participate in 5 live sessions",
-    icon: Users,
-    color: "#2ECC71",
-    category: "social",
-    points: 40,
-    unlocked: false,
-    progress: 2,
-    maxProgress: 5,
-    rarity: "uncommon",
-  },
-  {
-    id: "knowledge-seeker",
-    title: "Chercheur de Savoir",
-    titleEn: "Knowledge Seeker",
-    description: "Complétez 50 cours",
-    descriptionEn: "Complete 50 courses",
-    icon: BookOpen,
-    color: "#F39C12",
-    category: "learning",
-    points: 75,
-    unlocked: false,
-    progress: 23,
-    maxProgress: 50,
-    rarity: "epic",
-  },
-  {
-    id: "diamond-level",
-    title: "Niveau Diamant",
-    titleEn: "Diamond Level",
-    description: "Atteignez le niveau C2",
-    descriptionEn: "Reach C2 level",
-    icon: Gem,
-    color: "#00D4FF",
-    category: "mastery",
-    points: 200,
-    unlocked: false,
-    progress: 0,
-    maxProgress: 1,
-    rarity: "legendary",
-  },
-]
+// Empty achievements data - no mock data
+const mockAchievements: any[] = []
 
 const mockStats = {
-  totalPoints: 285, // B1 level with some progress
-  successfulTests: 3,
-  totalTests: 8,
-  completionPercentage: 38,
-  weeklyPoints: 15,
+  totalPoints: 0,
+  successfulTests: 0,
+  totalTests: 0,
+  completionPercentage: 0,
+  weeklyPoints: 0,
   // CEFR-specific stats
-  currentCEFRLevel: "B1",
-  cefrSubLevel: 2, // B1.2
+  currentCEFRLevel: "A1",
+  cefrSubLevel: 1,
   skillLevels: {
-    grammar: { level: "B1", subLevel: 3, progress: 85 },
-    vocabulary: { level: "B1", subLevel: 2, progress: 60 },
-    listening: { level: "B1", subLevel: 3, progress: 90 },
-    reading: { level: "B1", subLevel: 2, progress: 70 },
-    speaking: { level: "A2", subLevel: 3, progress: 95 },
-    writing: { level: "B1", subLevel: 1, progress: 40 },
+    grammar: { level: "A1", subLevel: 1, progress: 0 },
+    vocabulary: { level: "A1", subLevel: 1, progress: 0 },
+    listening: { level: "A1", subLevel: 1, progress: 0 },
+    reading: { level: "A1", subLevel: 1, progress: 0 },
+    speaking: { level: "A1", subLevel: 1, progress: 0 },
+    writing: { level: "A1", subLevel: 1, progress: 0 },
   }
 }
 
@@ -485,15 +286,27 @@ export default function AchievementsPage() {
                 <CardContent>
                   {/* Simple progress visualization */}
                   <div className="space-y-4">
-                    {mockProgressData.map((data) => (
-                      <div key={data.month} className="flex items-center gap-4">
-                        <div className="w-12 text-sm text-muted-foreground">{data.month}</div>
-                        <div className="flex-1">
-                          <Progress value={data.score} className="h-3" />
-                        </div>
-                        <div className="w-12 text-sm font-medium">{data.score}%</div>
+                    {mockProgressData.length === 0 ? (
+                      <div className="text-center py-8">
+                        <BarChart3 className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+                        <h3 className="text-lg font-semibold mb-2 text-foreground">
+                          {t("Aucune donnée de progression", "No progress data")}
+                        </h3>
+                        <p className="text-muted-foreground">
+                          {t("Vos données de progression apparaîtront ici", "Your progress data will appear here")}
+                        </p>
                       </div>
-                    ))}
+                    ) : (
+                      mockProgressData.map((data) => (
+                        <div key={data.month} className="flex items-center gap-4">
+                          <div className="w-12 text-sm text-muted-foreground">{data.month}</div>
+                          <div className="flex-1">
+                            <Progress value={data.score} className="h-3" />
+                          </div>
+                          <div className="w-12 text-sm font-medium">{data.score}%</div>
+                        </div>
+                      ))
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -509,18 +322,30 @@ export default function AchievementsPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    {mockStrengths.map((strength, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 bg-[#2ECC71]/5 rounded-lg border border-[#2ECC71]/20">
-                        <div>
-                          <div className="font-medium text-foreground">{strength.area}</div>
-                          <div className="text-sm text-muted-foreground">{strength.score}% {t("de réussite", "success rate")}</div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {strength.trend === "up" && <ArrowUp className="h-4 w-4 text-[#2ECC71]" />}
-                          <Badge className="bg-[#2ECC71] text-white">{strength.score}%</Badge>
-                        </div>
+                    {mockStrengths.length === 0 ? (
+                      <div className="text-center py-6">
+                        <ArrowUp className="w-8 h-8 mx-auto mb-3 text-muted-foreground" />
+                        <h3 className="text-sm font-medium text-foreground mb-1">
+                          {t("Aucun point fort identifié", "No strengths identified")}
+                        </h3>
+                        <p className="text-xs text-muted-foreground">
+                          {t("Passez des tests pour identifier vos forces", "Take tests to identify your strengths")}
+                        </p>
                       </div>
-                    ))}
+                    ) : (
+                      mockStrengths.map((strength, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-[#2ECC71]/5 rounded-lg border border-[#2ECC71]/20">
+                          <div>
+                            <div className="font-medium text-foreground">{strength.area}</div>
+                            <div className="text-sm text-muted-foreground">{strength.score}% {t("de réussite", "success rate")}</div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {strength.trend === "up" && <ArrowUp className="h-4 w-4 text-[#2ECC71]" />}
+                            <Badge className="bg-[#2ECC71] text-white">{strength.score}%</Badge>
+                          </div>
+                        </div>
+                      ))
+                    )}
                   </CardContent>
                 </Card>
 
@@ -533,19 +358,31 @@ export default function AchievementsPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    {mockWeaknesses.map((weakness, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 bg-[#E74C3C]/5 rounded-lg border border-[#E74C3C]/20">
-                        <div>
-                          <div className="font-medium text-foreground">{weakness.area}</div>
-                          <div className="text-sm text-muted-foreground">{weakness.score}% {t("de réussite", "success rate")}</div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {weakness.trend === "down" && <ArrowDown className="h-4 w-4 text-[#E74C3C]" />}
-                          {weakness.trend === "up" && <ArrowUp className="h-4 w-4 text-[#2ECC71]" />}
-                          <Badge variant="outline" className="border-[#E74C3C] text-[#E74C3C]">{weakness.score}%</Badge>
-                        </div>
+                    {mockWeaknesses.length === 0 ? (
+                      <div className="text-center py-6">
+                        <ArrowDown className="w-8 h-8 mx-auto mb-3 text-muted-foreground" />
+                        <h3 className="text-sm font-medium text-foreground mb-1">
+                          {t("Aucun point faible identifié", "No weaknesses identified")}
+                        </h3>
+                        <p className="text-xs text-muted-foreground">
+                          {t("Passez des tests pour identifier vos axes d'amélioration", "Take tests to identify areas for improvement")}
+                        </p>
                       </div>
-                    ))}
+                    ) : (
+                      mockWeaknesses.map((weakness, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-[#E74C3C]/5 rounded-lg border border-[#E74C3C]/20">
+                          <div>
+                            <div className="font-medium text-foreground">{weakness.area}</div>
+                            <div className="text-sm text-muted-foreground">{weakness.score}% {t("de réussite", "success rate")}</div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {weakness.trend === "down" && <ArrowDown className="h-4 w-4 text-[#E74C3C]" />}
+                            {weakness.trend === "up" && <ArrowUp className="h-4 w-4 text-[#2ECC71]" />}
+                            <Badge variant="outline" className="border-[#E74C3C] text-[#E74C3C]">{weakness.score}%</Badge>
+                          </div>
+                        </div>
+                      ))
+                    )}
                   </CardContent>
                 </Card>
               </div>
@@ -566,44 +403,62 @@ export default function AchievementsPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {mockSuccessfulTests.map((test) => (
-                      <div key={test.id} className="p-4 border rounded-lg bg-card hover:shadow-md transition-shadow">
-                        <div className="flex items-start justify-between mb-3">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <h4 className="font-semibold text-foreground">{test.name}</h4>
-                              <Badge
-                                className="text-white text-xs"
-                                style={{ backgroundColor: cefrLevels.find(l => l.code === test.cefrLevel)?.color }}
-                              >
-                                {test.cefrLevel}
-                              </Badge>
+                  {mockSuccessfulTests.length === 0 ? (
+                    <div className="text-center py-12">
+                      <Trophy className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
+                      <h3 className="text-lg font-semibold mb-2 text-foreground">
+                        {t("Aucun test réussi", "No successful tests")}
+                      </h3>
+                      <p className="text-muted-foreground mb-4">
+                        {t("Passez des tests pour voir vos réussites ici", "Take tests to see your successes here")}
+                      </p>
+                      <Button asChild>
+                        <a href="/tests">
+                          <Target className="h-4 w-4 mr-2" />
+                          {t("Commencer un test", "Start a test")}
+                        </a>
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {mockSuccessfulTests.map((test) => (
+                        <div key={test.id} className="p-4 border rounded-lg bg-card hover:shadow-md transition-shadow">
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-1">
+                                <h4 className="font-semibold text-foreground">{test.name}</h4>
+                                <Badge
+                                  className="text-white text-xs"
+                                  style={{ backgroundColor: cefrLevels.find(l => l.code === test.cefrLevel)?.color }}
+                                >
+                                  {test.cefrLevel}
+                                </Badge>
+                              </div>
+                              <p className="text-sm text-muted-foreground mb-1">
+                                {test.skillArea} • {new Date(test.date).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US")}
+                              </p>
                             </div>
-                            <p className="text-sm text-muted-foreground mb-1">
-                              {test.skillArea} • {new Date(test.date).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US")}
-                            </p>
+                            <Badge className="bg-[#2ECC71] text-white">
+                              {test.score}%
+                            </Badge>
                           </div>
-                          <Badge className="bg-[#2ECC71] text-white">
-                            {test.score}%
-                          </Badge>
+                          <div className="mb-3">
+                            <Progress value={test.score} className="h-2" />
+                          </div>
+                          <div className="flex gap-2">
+                            <Button variant="outline" size="sm" className="flex-1">
+                              <RefreshCw className="h-4 w-4 mr-2" />
+                              {t("Refaire", "Retake")}
+                            </Button>
+                            <Button variant="outline" size="sm">
+                              <Award className="h-4 w-4 mr-2" />
+                              {t("Certificat", "Certificate")}
+                            </Button>
+                          </div>
                         </div>
-                        <div className="mb-3">
-                          <Progress value={test.score} className="h-2" />
-                        </div>
-                        <div className="flex gap-2">
-                          <Button variant="outline" size="sm" className="flex-1">
-                            <RefreshCw className="h-4 w-4 mr-2" />
-                            {t("Refaire", "Retake")}
-                          </Button>
-                          <Button variant="outline" size="sm">
-                            <Award className="h-4 w-4 mr-2" />
-                            {t("Certificat", "Certificate")}
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </div>
@@ -633,22 +488,34 @@ export default function AchievementsPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-3">
-                    {mockPointsHistory.map((entry, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                        <div>
-                          <div className="font-medium text-foreground">{entry.activity}</div>
-                          <div className="text-sm text-muted-foreground">
-                            {new Date(entry.date).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US")}
+                  {mockPointsHistory.length === 0 ? (
+                    <div className="text-center py-8">
+                      <Star className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+                      <h3 className="text-lg font-semibold mb-2 text-foreground">
+                        {t("Aucun historique de points", "No points history")}
+                      </h3>
+                      <p className="text-muted-foreground">
+                        {t("Votre historique de points apparaîtra ici", "Your points history will appear here")}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {mockPointsHistory.map((entry, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
+                          <div>
+                            <div className="font-medium text-foreground">{entry.activity}</div>
+                            <div className="text-sm text-muted-foreground">
+                              {new Date(entry.date).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US")}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Star className="h-4 w-4 text-[#F39C12]" />
+                            <span className="font-bold text-[#F39C12]">+{entry.points}</span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Star className="h-4 w-4 text-[#F39C12]" />
-                          <span className="font-bold text-[#F39C12]">+{entry.points}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </div>
@@ -947,17 +814,29 @@ export default function AchievementsPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {mockLearningAnalytics.subjectDistribution.map((subject, index) => (
-                      <div key={index} className="space-y-2">
-                        <div className="flex justify-between text-sm">
-                          <span className="font-medium">{subject.subject}</span>
-                          <span className="text-muted-foreground">{subject.hours}h ({subject.percentage}%)</span>
+                  {mockLearningAnalytics.subjectDistribution.length === 0 ? (
+                    <div className="text-center py-8">
+                      <BookOpen className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+                      <h3 className="text-lg font-semibold mb-2 text-foreground">
+                        {t("Aucune donnée de répartition", "No distribution data")}
+                      </h3>
+                      <p className="text-muted-foreground">
+                        {t("Vos données de répartition par matière apparaîtront ici", "Your subject distribution data will appear here")}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {mockLearningAnalytics.subjectDistribution.map((subject, index) => (
+                        <div key={index} className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span className="font-medium">{subject.subject}</span>
+                            <span className="text-muted-foreground">{subject.hours}h ({subject.percentage}%)</span>
+                          </div>
+                          <Progress value={subject.percentage} className="h-2" />
                         </div>
-                        <Progress value={subject.percentage} className="h-2" />
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
 
@@ -973,56 +852,68 @@ export default function AchievementsPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {mockAIRecommendations.map((recommendation) => (
-                      <div key={recommendation.id} className={`p-4 rounded-lg border ${
-                        recommendation.priority === "high"
-                          ? "border-[#E74C3C]/30 bg-[#E74C3C]/5"
-                          : "border-[#F39C12]/30 bg-[#F39C12]/5"
-                      }`}>
-                        <div className="flex items-start justify-between mb-3">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-2">
-                              <Lightbulb className="h-4 w-4 text-[#F39C12]" />
-                              <h4 className="font-semibold text-foreground">{recommendation.title}</h4>
-                              <Badge variant="outline" className="text-xs">
-                                {recommendation.confidence}% {t("confiance", "confidence")}
-                              </Badge>
+                  {mockAIRecommendations.length === 0 ? (
+                    <div className="text-center py-8">
+                      <Brain className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+                      <h3 className="text-lg font-semibold mb-2 text-foreground">
+                        {t("Aucune recommandation disponible", "No recommendations available")}
+                      </h3>
+                      <p className="text-muted-foreground">
+                        {t("Passez des tests pour recevoir des recommandations personnalisées", "Take tests to receive personalized recommendations")}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {mockAIRecommendations.map((recommendation) => (
+                        <div key={recommendation.id} className={`p-4 rounded-lg border ${
+                          recommendation.priority === "high"
+                            ? "border-[#E74C3C]/30 bg-[#E74C3C]/5"
+                            : "border-[#F39C12]/30 bg-[#F39C12]/5"
+                        }`}>
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Lightbulb className="h-4 w-4 text-[#F39C12]" />
+                                <h4 className="font-semibold text-foreground">{recommendation.title}</h4>
+                                <Badge variant="outline" className="text-xs">
+                                  {recommendation.confidence}% {t("confiance", "confidence")}
+                                </Badge>
+                              </div>
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge variant="secondary" className="text-xs">
+                                  {t("Actuel", "Current")}: {recommendation.currentLevel}
+                                </Badge>
+                                <ArrowRight className="h-3 w-3 text-muted-foreground" />
+                                <Badge
+                                  className="text-xs text-white"
+                                  style={{ backgroundColor: cefrLevels.find(l => l.code === recommendation.cefrTarget)?.color }}
+                                >
+                                  {t("Objectif", "Target")}: {recommendation.cefrTarget}
+                                </Badge>
+                              </div>
+                              <p className="text-sm text-muted-foreground mb-3">
+                                {recommendation.description}
+                              </p>
                             </div>
-                            <div className="flex items-center gap-2 mb-2">
-                              <Badge variant="secondary" className="text-xs">
-                                {t("Actuel", "Current")}: {recommendation.currentLevel}
-                              </Badge>
-                              <ArrowRight className="h-3 w-3 text-muted-foreground" />
-                              <Badge
-                                className="text-xs text-white"
-                                style={{ backgroundColor: cefrLevels.find(l => l.code === recommendation.cefrTarget)?.color }}
-                              >
-                                {t("Objectif", "Target")}: {recommendation.cefrTarget}
-                              </Badge>
-                            </div>
-                            <p className="text-sm text-muted-foreground mb-3">
-                              {recommendation.description}
-                            </p>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button variant="outline" size="sm" className="flex-1">
+                              {recommendation.action}
+                              <ChevronRight className="h-4 w-4 ml-2" />
+                            </Button>
+                            {recommendation.type === "test_recommendation" && (
+                              <Button variant="outline" size="sm" asChild>
+                                <a href="/test-niveau">
+                                  <Target className="h-4 w-4 mr-2" />
+                                  {t("Test", "Test")}
+                                </a>
+                              </Button>
+                            )}
                           </div>
                         </div>
-                        <div className="flex gap-2">
-                          <Button variant="outline" size="sm" className="flex-1">
-                            {recommendation.action}
-                            <ChevronRight className="h-4 w-4 ml-2" />
-                          </Button>
-                          {recommendation.type === "test_recommendation" && (
-                            <Button variant="outline" size="sm" asChild>
-                              <a href="/test-niveau">
-                                <Target className="h-4 w-4 mr-2" />
-                                {t("Test", "Test")}
-                              </a>
-                            </Button>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </div>

@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
+import RoleGuard from "@/components/role-guard"
 import {
   XAxis,
   YAxis,
@@ -16,44 +17,39 @@ import {
   Pie,
   Cell,
 } from "recharts"
-import { TrendingUp, Users, BookOpen, Award, Download, Filter } from "lucide-react"
+import { TrendingUp, Users, BookOpen, Award, Download, Filter, BarChart3 } from "lucide-react"
 
 export default function Analytics() {
   const { t } = useLanguage()
   const [timeRange, setTimeRange] = useState("30d")
+  const [currentRole, setCurrentRole] = useState<string | null>(null)
 
-  const performanceData = [
-    { month: t("Jan", "Jan"), students: 120, revenue: 45000, courses: 8 },
-    { month: t("Fév", "Feb"), students: 150, revenue: 52000, courses: 10 },
-    { month: t("Mar", "Mar"), students: 180, revenue: 68000, courses: 12 },
-    { month: t("Avr", "Apr"), students: 220, revenue: 78000, courses: 15 },
-    { month: t("Mai", "May"), students: 280, revenue: 95000, courses: 18 },
-    { month: t("Jun", "Jun"), students: 320, revenue: 112000, courses: 22 },
-  ]
+  const performanceData: any[] = []
 
-  const levelDistribution = [
-    { name: "A1", value: 25, color: "#3b82f6" }, // blue-500
-    { name: "A2", value: 30, color: "#22c55e" }, // green-500
-    { name: "B1", value: 20, color: "#a855f7" }, // purple-500
-    { name: "B2", value: 15, color: "#ef4444" }, // red-500
-    { name: "C1", value: 8, color: "#eab308" }, // yellow-500
-    { name: "C2", value: 2, color: "#06b6d4" }, // cyan-500
-  ]
+  const levelDistribution: any[] = []
 
-  const topCourses = [
-    { title: t("Grammaire française B2", "French Grammar B2"), students: 456, revenue: 342000, rating: 4.9 },
-    { title: t("Conversation quotidienne A2", "Daily Conversation A2"), students: 328, revenue: 246000, rating: 4.7 },
-    {
-      title: t("Vocabulaire professionnel C1", "Professional Vocabulary C1"),
-      students: 189,
-      revenue: 142000,
-      rating: 4.8,
-    },
-    { title: t("Phonétique française A1", "French Phonetics A1"), students: 267, revenue: 200000, rating: 4.6 },
-  ]
+  const topCourses: any[] = []
+
+  // Get current user role from localStorage
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const role = localStorage.getItem("managerRole")
+      setCurrentRole(role)
+    }
+  }, [])
+
+  // Show loading while determining role
+  if (currentRole === null) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-foreground">Loading...</div>
+      </div>
+    )
+  }
 
   return (
-    <div className="min-h-screen bg-background p-6 space-y-6">
+    <RoleGuard allowedRoles={["admin"]} currentRole={currentRole}>
+      <div className="min-h-screen bg-background p-6 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -106,10 +102,10 @@ export default function Analytics() {
             <Users className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-foreground">1,247</div>
+            <div className="text-2xl font-bold text-foreground">0</div>
             <p className="text-xs text-primary flex items-center mt-1">
               <TrendingUp className="w-3 h-3 mr-1" />
-              +12% {t("ce mois", "this month")}
+              0% {t("ce mois", "this month")}
             </p>
           </CardContent>
         </Card>
@@ -122,10 +118,10 @@ export default function Analytics() {
             <TrendingUp className="h-4 w-4 text-green-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-foreground">930k CFA</div>
+            <div className="text-2xl font-bold text-foreground">0 CFA</div>
             <p className="text-xs text-green-500 flex items-center mt-1">
               <TrendingUp className="w-3 h-3 mr-1" />
-              +18% {t("ce mois", "this month")}
+              0% {t("ce mois", "this month")}
             </p>
           </CardContent>
         </Card>
@@ -138,10 +134,10 @@ export default function Analytics() {
             <BookOpen className="h-4 w-4 text-purple-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-foreground">22</div>
+            <div className="text-2xl font-bold text-foreground">0</div>
             <p className="text-xs text-purple-500 flex items-center mt-1">
               <TrendingUp className="w-3 h-3 mr-1" />
-              +3 {t("ce mois", "this month")}
+              0 {t("ce mois", "this month")}
             </p>
           </CardContent>
         </Card>
@@ -154,10 +150,10 @@ export default function Analytics() {
             <Award className="h-4 w-4 text-yellow-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-foreground">4.8</div>
+            <div className="text-2xl font-bold text-foreground">0.0</div>
             <p className="text-xs text-yellow-500 flex items-center mt-1">
               <TrendingUp className="w-3 h-3 mr-1" />
-              +0.2 {t("ce mois", "this month")}
+              0.0 {t("ce mois", "this month")}
             </p>
           </CardContent>
         </Card>
@@ -173,25 +169,35 @@ export default function Analytics() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-foreground">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={performanceData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" tick={{ fill: "currentColor" }} />
-                <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fill: "currentColor" }} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                    color: "hsl(var(--foreground))",
-                  }}
-                />
-                <Line type="monotone" dataKey="students" stroke="#3b82f6" strokeWidth={2} />
-                <Line type="monotone" dataKey="revenue" stroke="#22c55e" strokeWidth={2} />
-              </LineChart>
-            </ResponsiveContainer>
-            </div>
+            {performanceData.length > 0 ? (
+              <div className="text-foreground">
+                <ResponsiveContainer width="100%" height={300}>
+                  <LineChart data={performanceData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" tick={{ fill: "currentColor" }} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fill: "currentColor" }} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "hsl(var(--card))",
+                        border: "1px solid hsl(var(--border))",
+                        borderRadius: "8px",
+                        color: "hsl(var(--foreground))",
+                      }}
+                    />
+                    <Line type="monotone" dataKey="students" stroke="#3b82f6" strokeWidth={2} />
+                    <Line type="monotone" dataKey="revenue" stroke="#22c55e" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <div className="text-muted-foreground">
+                  <BarChart3 className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                  <p className="text-lg font-medium">Aucune donnée de performance</p>
+                  <p className="text-sm">Les données de performance apparaîtront ici une fois disponibles</p>
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
 
@@ -203,31 +209,41 @@ export default function Analytics() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={levelDistribution}
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={100}
-                  fill="#8884d8"
-                  dataKey="value"
-                  label={({ name, value }) => `${name}: ${value}%`}
-                >
-                  {levelDistribution.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
-                    border: "1px solid hsl(var(--border))",
-                    borderRadius: "8px",
-                    color: "hsl(var(--foreground))",
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
+            {levelDistribution.length > 0 ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <PieChart>
+                  <Pie
+                    data={levelDistribution}
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    fill="#8884d8"
+                    dataKey="value"
+                    label={({ name, value }) => `${name}: ${value}%`}
+                  >
+                    {levelDistribution.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "hsl(var(--card))",
+                      border: "1px solid hsl(var(--border))",
+                      borderRadius: "8px",
+                      color: "hsl(var(--foreground))",
+                    }}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="text-center py-12">
+                <div className="text-muted-foreground">
+                  <Users className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                  <p className="text-lg font-medium">Aucune donnée de distribution</p>
+                  <p className="text-sm">La distribution par niveau apparaîtra ici une fois disponible</p>
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
@@ -241,27 +257,38 @@ export default function Analytics() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            {topCourses.map((course, index) => (
-              <div key={index} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
-                <div className="flex-1">
-                  <h3 className="text-foreground font-semibold">{course.title}</h3>
-                  <div className="flex items-center space-x-4 mt-1">
-                    <span className="text-primary text-sm">
-                      {course.students} {t("étudiants", "students")}
-                    </span>
-                    <span className="text-yellow-500 text-sm">★ {course.rating}</span>
+          {topCourses.length > 0 ? (
+            <div className="space-y-4">
+              {topCourses.map((course, index) => (
+                <div key={index} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+                  <div className="flex-1">
+                    <h3 className="text-foreground font-semibold">{course.title}</h3>
+                    <div className="flex items-center space-x-4 mt-1">
+                      <span className="text-primary text-sm">
+                        {course.students} {t("étudiants", "students")}
+                      </span>
+                      <span className="text-yellow-500 text-sm">★ {course.rating}</span>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-green-500 font-semibold">{(course.revenue / 1000).toFixed(0)}k CFA</div>
+                    <div className="text-muted-foreground text-sm">{t("revenus", "revenue")}</div>
                   </div>
                 </div>
-                <div className="text-right">
-                  <div className="text-green-500 font-semibold">{(course.revenue / 1000).toFixed(0)}k CFA</div>
-                  <div className="text-muted-foreground text-sm">{t("revenus", "revenue")}</div>
-                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <div className="text-muted-foreground">
+                <BookOpen className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                <p className="text-lg font-medium">Aucun cours disponible</p>
+                <p className="text-sm">Les cours les plus performants apparaîtront ici</p>
               </div>
-            ))}
-          </div>
+            </div>
+          )}
         </CardContent>
       </Card>
-    </div>
+      </div>
+    </RoleGuard>
   )
 }

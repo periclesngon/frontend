@@ -1,14 +1,18 @@
 "use client"
 
-import { useRouter } from "next/navigation"
+import { useRouter, usePathname } from "next/navigation"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/components/language-provider"
-import { Upload, Zap, ArrowRight } from "lucide-react"
+import { Upload, Zap, ArrowRight, Shield } from "lucide-react"
 
 export default function SimulationChooserPage() {
   const { t } = useLanguage()
   const router = useRouter()
+  const pathname = usePathname()
+
+  // Simple role check - allow access for now
+  const isAdmin = pathname.startsWith("/admin")
 
   return (
     <div className="min-h-screen p-6 bg-background">

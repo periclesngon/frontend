@@ -113,7 +113,7 @@ export default function LiveModerationPage() {
         permissions: {
           moderateContent: true,
           manageUsers: false,
-          viewAnalytics: true,
+          viewAnalytics: false, // Only admins can view analytics
         },
       },
       senior: {
@@ -121,7 +121,7 @@ export default function LiveModerationPage() {
         permissions: {
           moderateContent: true,
           manageUsers: true,
-          viewAnalytics: true,
+          viewAnalytics: false, // Only admins can view analytics
         },
       },
     }
@@ -129,86 +129,9 @@ export default function LiveModerationPage() {
     setCurrentManager(mockManagers[roleParam as keyof typeof mockManagers] || mockManagers.content)
   }, [])
 
-  const mockSessions: LiveSession[] = [
-    {
-      id: 1,
-      title: "Grammaire française avancée - Les temps du passé",
-      instructor: "Julien Martin",
-      participants: 24,
-      maxParticipants: 30,
-      status: "live",
-      startTime: "14:30",
-      duration: 90,
-      level: "B2",
-      type: "Grammaire",
-      reports: 2,
-      moderationNeeded: true,
-    },
-    {
-      id: 2,
-      title: "Préparation TCF - Expression orale",
-      instructor: "Aïcha Benali",
-      participants: 18,
-      maxParticipants: 25,
-      status: "live",
-      startTime: "15:00",
-      duration: 60,
-      level: "C1",
-      type: "TCF/TEF",
-      reports: 0,
-      moderationNeeded: false,
-    },
-    {
-      id: 3,
-      title: "Vocabulaire du quotidien - Niveau débutant",
-      instructor: "Marie Dubois",
-      participants: 32,
-      maxParticipants: 35,
-      status: "live",
-      startTime: "16:00",
-      duration: 45,
-      level: "A2",
-      type: "Vocabulaire",
-      reports: 1,
-      moderationNeeded: false,
-    },
-  ]
-
-  const mockParticipants: Participant[] = [
-    {
-      id: 1,
-      name: "Sophie Laurent",
-      avatar: "SL",
-      role: "student",
-      status: "active",
-      joinTime: "14:32",
-      reports: 0,
-      micEnabled: true,
-      videoEnabled: true,
-    },
-    {
-      id: 2,
-      name: "Pierre Dubois",
-      avatar: "PD",
-      role: "student",
-      status: "warned",
-      joinTime: "14:35",
-      reports: 2,
-      micEnabled: false,
-      videoEnabled: true,
-    },
-    {
-      id: 3,
-      name: "Emma Wilson",
-      avatar: "EW",
-      role: "student",
-      status: "muted",
-      joinTime: "14:30",
-      reports: 1,
-      micEnabled: false,
-      videoEnabled: false,
-    },
-  ]
+  // Empty data arrays - ready for backend integration
+  const mockSessions: LiveSession[] = []
+  const mockParticipants: Participant[] = []
 
   const getRoleInfo = (role: string) => {
     if (isAdminRoute) {
@@ -727,3 +650,4 @@ export default function LiveModerationPage() {
     </div>
   )
 }
+

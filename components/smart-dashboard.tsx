@@ -24,21 +24,17 @@ import {
 import { useLang } from "./language-provider"
 import Link from "next/link"
 
-// Mock data - in real app this would come from API
-const mockAnalytics = {
-  weeklyProgress: 78,
-  improvementRate: 23,
-  studyStreak: 7,
-  completedTests: 24,
-  averageScore: 85,
-  timeStudied: "12h 30m",
-  weakAreas: ["Expression orale", "Grammaire complexe"],
-  strongAreas: ["Vocabulaire", "Compréhension écrite"],
-  nextRecommendations: [
-    { type: "test", title: "Test TCF Expression orale B2", difficulty: "Moyen", time: "20 min" },
-    { type: "course", title: "Grammaire: Le subjonctif", difficulty: "Difficile", time: "15 min" },
-    { type: "practice", title: "Vocabulaire des affaires", difficulty: "Facile", time: "10 min" }
-  ]
+// Analytics data - will be populated from API
+const analytics = {
+  weeklyProgress: 0,
+  improvementRate: 0,
+  studyStreak: 0,
+  completedTests: 0,
+  averageScore: 0,
+  timeStudied: "0h 0m",
+  weakAreas: [],
+  strongAreas: [],
+  nextRecommendations: []
 }
 
 export default function SmartDashboard() {
@@ -115,16 +111,16 @@ export default function SmartDashboard() {
                   <TrendingUp className="h-6 w-6 text-[#2ECC71]" />
                 </div>
                 <Badge variant="secondary" className="text-xs">
-                  +{mockAnalytics.improvementRate}%
+                  +{analytics.improvementRate}%
                 </Badge>
               </div>
               <h3 className="font-semibold mb-2">
                 {lang === "fr" ? "Progrès hebdomadaire" : "Weekly Progress"}
               </h3>
               <div className="text-2xl font-bold text-[#2ECC71] mb-2">
-                {mockAnalytics.weeklyProgress}%
+                {analytics.weeklyProgress}%
               </div>
-              <Progress value={mockAnalytics.weeklyProgress} className="h-2" />
+              <Progress value={analytics.weeklyProgress} className="h-2" />
               <p className="text-xs text-muted-foreground mt-2">
                 {lang === "fr" ? "Amélioration cette semaine" : "Improvement this week"}
               </p>
@@ -146,7 +142,7 @@ export default function SmartDashboard() {
                 {lang === "fr" ? "Série d'étude" : "Study Streak"}
               </h3>
               <div className="text-2xl font-bold text-orange-500 mb-2">
-                {mockAnalytics.studyStreak} {lang === "fr" ? "jours" : "days"}
+                {analytics.studyStreak} {lang === "fr" ? "jours" : "days"}
               </div>
               <p className="text-xs text-muted-foreground">
                 {lang === "fr" ? "Continue comme ça!" : "Keep it up!"}
@@ -169,7 +165,7 @@ export default function SmartDashboard() {
                 {lang === "fr" ? "Score moyen" : "Average Score"}
               </h3>
               <div className="text-2xl font-bold text-blue-500 mb-2">
-                {mockAnalytics.averageScore}%
+                {analytics.averageScore}%
               </div>
               <p className="text-xs text-muted-foreground">
                 {lang === "fr" ? "Sur les derniers tests" : "On recent tests"}
@@ -192,7 +188,7 @@ export default function SmartDashboard() {
                 {lang === "fr" ? "Temps d'étude" : "Study Time"}
               </h3>
               <div className="text-2xl font-bold text-purple-500 mb-2">
-                {mockAnalytics.timeStudied}
+                {analytics.timeStudied}
               </div>
               <p className="text-xs text-muted-foreground">
                 {lang === "fr" ? "Temps total investi" : "Total time invested"}
@@ -221,14 +217,20 @@ export default function SmartDashboard() {
                   {lang === "fr" ? "Points forts" : "Strong Areas"}
                 </h4>
                 <div className="space-y-2">
-                  {mockAnalytics.strongAreas.map((area, index) => (
-                    <div key={index} className="flex items-center justify-between p-2 bg-[#2ECC71]/5 rounded-lg">
-                      <span className="text-sm">{area}</span>
-                      <Badge variant="outline" className="text-xs border-[#2ECC71]/20 text-[#2ECC71]">
-                        85%+
-                      </Badge>
+                  {analytics.strongAreas.length === 0 ? (
+                    <div className="text-center py-4 text-muted-foreground">
+                      <p className="text-sm">{lang === "fr" ? "Aucune donnée disponible" : "No data available"}</p>
                     </div>
-                  ))}
+                  ) : (
+                    analytics.strongAreas.map((area, index) => (
+                      <div key={index} className="flex items-center justify-between p-2 bg-[#2ECC71]/5 rounded-lg">
+                        <span className="text-sm">{area}</span>
+                        <Badge variant="outline" className="text-xs border-[#2ECC71]/20 text-[#2ECC71]">
+                          85%+
+                        </Badge>
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
 
@@ -239,14 +241,20 @@ export default function SmartDashboard() {
                   {lang === "fr" ? "À améliorer" : "Areas to Improve"}
                 </h4>
                 <div className="space-y-2">
-                  {mockAnalytics.weakAreas.map((area, index) => (
-                    <div key={index} className="flex items-center justify-between p-2 bg-orange-500/5 rounded-lg">
-                      <span className="text-sm">{area}</span>
-                      <Badge variant="outline" className="text-xs border-orange-200 dark:border-orange-800 text-orange-500 dark:text-orange-400">
-                        {lang === "fr" ? "Focus" : "Focus"}
-                      </Badge>
+                  {analytics.weakAreas.length === 0 ? (
+                    <div className="text-center py-4 text-muted-foreground">
+                      <p className="text-sm">{lang === "fr" ? "Aucune donnée disponible" : "No data available"}</p>
                     </div>
-                  ))}
+                  ) : (
+                    analytics.weakAreas.map((area, index) => (
+                      <div key={index} className="flex items-center justify-between p-2 bg-orange-500/5 rounded-lg">
+                        <span className="text-sm">{area}</span>
+                        <Badge variant="outline" className="text-xs border-orange-200 dark:border-orange-800 text-orange-500 dark:text-orange-400">
+                          {lang === "fr" ? "Focus" : "Focus"}
+                        </Badge>
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
             </CardContent>
@@ -262,29 +270,10 @@ export default function SmartDashboard() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {Array.from({ length: 7 }, (_, i) => {
-                  const date = new Date()
-                  date.setDate(date.getDate() - i)
-                  const dayName = date.toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", { weekday: 'short' })
-                  const isToday = i === 0
-                  const hasActivity = Math.random() > 0.3
-
-                  return (
-                    <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-muted/30">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-3 h-3 rounded-full ${hasActivity ? 'bg-[#2ECC71]' : 'bg-muted'}`} />
-                        <span className={`text-sm ${isToday ? 'font-semibold' : ''}`}>
-                          {dayName} {date.getDate()}
-                        </span>
-                      </div>
-                      {hasActivity && (
-                        <div className="text-xs text-muted-foreground">
-                          {Math.floor(Math.random() * 60 + 15)} min
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
+                <div className="text-center py-8 text-muted-foreground">
+                  <Calendar className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                  <p className="text-sm">{lang === "fr" ? "Aucune activité récente" : "No recent activity"}</p>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -309,31 +298,38 @@ export default function SmartDashboard() {
             </CardHeader>
             <CardContent>
               <div className="grid gap-4">
-                {mockAnalytics.nextRecommendations.map((rec, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 bg-background rounded-lg border border-gray-200 dark:border-gray-700">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-[#2ECC71]/10 rounded-lg">
-                        {rec.type === 'test' ? <Zap className="h-4 w-4 text-[#2ECC71]" /> :
-                         rec.type === 'course' ? <BookOpen className="h-4 w-4 text-blue-500" /> :
-                         <PlayCircle className="h-4 w-4 text-orange-500" />}
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-sm">{rec.title}</h4>
-                        <div className="flex items-center gap-2 mt-1">
-                          <Badge variant="secondary" className="text-xs">
-                            {rec.difficulty}
-                          </Badge>
-                          <span className="text-xs text-muted-foreground">
-                            {rec.time}
-                          </span>
+                {analytics.nextRecommendations.length === 0 ? (
+                  <div className="text-center py-8 text-muted-foreground">
+                    <Brain className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                    <p className="text-sm">{lang === "fr" ? "Aucune recommandation disponible" : "No recommendations available"}</p>
+                  </div>
+                ) : (
+                  analytics.nextRecommendations.map((rec, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 bg-background rounded-lg border border-gray-200 dark:border-gray-700">
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 bg-[#2ECC71]/10 rounded-lg">
+                          {rec.type === 'test' ? <Zap className="h-4 w-4 text-[#2ECC71]" /> :
+                           rec.type === 'course' ? <BookOpen className="h-4 w-4 text-blue-500" /> :
+                           <PlayCircle className="h-4 w-4 text-orange-500" />}
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-sm">{rec.title}</h4>
+                          <div className="flex items-center gap-2 mt-1">
+                            <Badge variant="secondary" className="text-xs">
+                              {rec.difficulty}
+                            </Badge>
+                            <span className="text-xs text-muted-foreground">
+                              {rec.time}
+                            </span>
+                          </div>
                         </div>
                       </div>
+                      <Button size="sm" className="bg-[#2ECC71] hover:bg-[#2ECC71]/90 text-black">
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
                     </div>
-                    <Button size="sm" className="bg-[#2ECC71] hover:bg-[#2ECC71]/90 text-black">
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
 
               <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg">

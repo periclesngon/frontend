@@ -23,52 +23,20 @@ import {
 } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
-export default function ManagerPostsPage() {
+interface ManagerPostsPageProps {
+  role?: "admin" | "senior" | "content" | "junior"
+}
+
+export default function ManagerPostsPage({ role: propRole }: ManagerPostsPageProps = {}) {
   const { t } = useLanguage()
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("")
+  
+  // Determine current role
+  const currentRole = propRole || "senior"
 
-  // Mock posts data
-  const posts = [
-    {
-      id: 1,
-      content: "Nouvelle leçon de grammaire française disponible ! Parfait pour les niveaux A2-B1. Qu'en pensez-vous ?",
-      images: ["/placeholder.svg?height=300&width=400"],
-      likes: 45,
-      comments: 12,
-      shares: 8,
-      views: 234,
-      createdAt: "2024-01-20T10:30:00Z",
-      privacy: "public",
-      status: "published",
-    },
-    {
-      id: 2,
-      content:
-        "Astuce du jour : Pour améliorer votre prononciation française, écoutez des podcasts français 15 minutes par jour. Cela fait vraiment la différence ! 🎧",
-      images: [],
-      likes: 67,
-      comments: 23,
-      shares: 15,
-      views: 456,
-      createdAt: "2024-01-19T14:15:00Z",
-      privacy: "public",
-      status: "published",
-    },
-    {
-      id: 3,
-      content:
-        "Préparation d'un nouveau cours sur les expressions idiomatiques françaises. Quelles expressions aimeriez-vous apprendre ?",
-      images: ["/placeholder.svg?height=300&width=400", "/placeholder.svg?height=300&width=400"],
-      likes: 89,
-      comments: 34,
-      shares: 22,
-      views: 678,
-      createdAt: "2024-01-18T09:45:00Z",
-      privacy: "students",
-      status: "published",
-    },
-  ]
+  // Empty data array - ready for backend integration
+  const posts: any[] = []
 
   const getPrivacyColor = (privacy: string) => {
     switch (privacy) {
@@ -199,8 +167,22 @@ export default function ManagerPostsPage() {
       </div>
 
       {/* Posts List */}
-      <div className="space-y-6">
-        {posts.map((post) => (
+      {posts.length === 0 ? (
+        <div className="text-center py-12">
+          <Edit className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-white mb-2">{t("Aucun post", "No posts")}</h3>
+          <p className="text-muted-foreground mb-4">{t("Commencez par créer votre premier post", "Start by creating your first post")}</p>
+          <Button
+            onClick={() => router.push("/manager/posts/create")}
+            className="bg-green-600 hover:bg-green-700 text-white"
+          >
+            <Edit className="w-4 h-4 mr-2" />
+            {t("Créer un post", "Create Post")}
+          </Button>
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {posts.map((post) => (
           <Card key={post.id} className="bg-gray-900 border-gray-800">
             <CardHeader>
               <div className="flex items-start justify-between">
@@ -210,7 +192,12 @@ export default function ManagerPostsPage() {
                   </div>
                   <div>
                     <div className="flex items-center space-x-2">
-                      <span className="text-white font-semibold">Manager</span>
+                      <span className="text-white font-semibold">
+                        {currentRole === "admin" ? t("Admin", "Admin") : 
+                         currentRole === "senior" ? t("Manager", "Manager") :
+                         currentRole === "content" ? t("Content Manager", "Content Manager") :
+                         t("Junior Manager", "Junior Manager")}
+                      </span>
                       <Badge variant="outline" className={getPrivacyColor(post.privacy)}>
                         {t(post.privacy, post.privacy)}
                       </Badge>
@@ -285,8 +272,9 @@ export default function ManagerPostsPage() {
               </div>
             </CardContent>
           </Card>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

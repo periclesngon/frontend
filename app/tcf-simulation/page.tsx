@@ -31,32 +31,7 @@ import { useLang } from "@/components/language-provider"
 import { useSearchParams, useRouter } from "next/navigation"
 
 const examSections = {
-  starter: [
-    {
-      id: "comprehension_orale",
-      name: { fr: "Compréhension orale", en: "Listening Comprehension" },
-      icon: Volume2,
-      duration: 5,
-      questions: 10,
-      color: "#007BFF"
-    },
-    {
-      id: "comprehension_ecrite", 
-      name: { fr: "Compréhension écrite", en: "Reading Comprehension" },
-      icon: FileText,
-      duration: 7,
-      questions: 15,
-      color: "#16A085"
-    },
-    {
-      id: "grammaire",
-      name: { fr: "Grammaire", en: "Grammar" },
-      icon: GraduationCap,
-      duration: 3,
-      questions: 5,
-      color: "#8E44AD"
-    }
-  ]
+  starter: []
 }
 
 export default function TCFSimulationPage() {
@@ -152,158 +127,33 @@ export default function TCFSimulationPage() {
         </header>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {/* Instructions Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#8E44AD]/10 text-[#8E44AD] rounded-full text-sm font-medium mb-6">
-              <Monitor className="h-4 w-4" />
-              {t("Simulation TCF/TEF", "TCF/TEF Simulation")}
+          {/* Empty State */}
+          <div className="text-center py-16">
+            <div className="w-20 h-20 mx-auto mb-6 bg-muted/50 rounded-full flex items-center justify-center">
+              <Monitor className="w-10 h-10 text-muted-foreground" />
             </div>
             <h1 className="text-3xl font-bold mb-4 text-foreground">
-              {t("Veuillez lire attentivement les instructions avant de commencer", "Please read the instructions carefully before starting")}
+              {t("Simulation TCF/TEF", "TCF/TEF Simulation")}
             </h1>
+            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+              {t("Les simulations TCF/TEF seront bientôt disponibles. Revenez plus tard pour découvrir nos outils de préparation aux examens officiels.", "TCF/TEF simulations will be available soon. Check back later to discover our official exam preparation tools.")}
+            </p>
+            <div className="flex gap-4 justify-center">
+              <Button asChild>
+                <a href="/test-niveau">
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  {t("Retour aux tests", "Back to tests")}
+                </a>
+              </Button>
+              <Button variant="outline" asChild>
+                <a href="/abonnement">
+                  <Award className="h-4 w-4 mr-2" />
+                  {t("Voir les abonnements", "View subscriptions")}
+                </a>
+              </Button>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            {/* Exam Overview */}
-            <Card className="border-gray-200 dark:border-gray-700">
-              <CardHeader>
-                <div className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-[#007BFF]" />
-                  <CardTitle className="text-foreground">
-                    {t("Aperçu de l'examen", "Exam Overview")}
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">{t("Durée totale", "Total duration")}</span>
-                  <span className="font-semibold text-foreground">{totalDuration} {t("minutes", "minutes")}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">{t("Questions", "Questions")}</span>
-                  <span className="font-semibold text-foreground">{totalQuestions}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">{t("Sections", "Sections")}</span>
-                  <span className="font-semibold text-foreground">{sections.length}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">{t("Type", "Type")}</span>
-                  <span className="font-semibold text-foreground">
-                    {t("Découverte", "Discovery")}
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Technical Verification */}
-            <Card className="border-gray-200 dark:border-gray-700">
-              <CardHeader>
-                <div className="flex items-center gap-2">
-                  <Settings className="h-5 w-5 text-[#16A085]" />
-                  <CardTitle className="text-foreground">
-                    {t("Vérification technique", "Technical Verification")}
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-[#2ECC71]" />
-                  <span className="text-foreground">{t("Casque audio fonctionnel", "Functional audio headset")}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-[#2ECC71]" />
-                  <span className="text-foreground">{t("Microphone testé", "Microphone tested")}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-[#2ECC71]" />
-                  <span className="text-foreground">{t("Connexion stable", "Stable connection")}</span>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Exam Structure */}
-          <Card className="border-gray-200 dark:border-gray-700 mb-12">
-            <CardHeader>
-              <CardTitle className="text-foreground">
-                {t("Structure de l'examen", "Exam Structure")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {sections.map((section, index) => {
-                  const Icon = section.icon
-                  return (
-                    <div key={section.id} className="flex items-center gap-4 p-4 rounded-lg bg-muted/30 border border-gray-200 dark:border-gray-700">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold" style={{ backgroundColor: section.color }}>
-                        {index + 1}
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-full" style={{ backgroundColor: `${section.color}20` }}>
-                          <Icon className="h-5 w-5" style={{ color: section.color }} />
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-foreground">
-                            {lang === "fr" ? section.name.fr : section.name.en}
-                          </h4>
-                          <p className="text-sm text-muted-foreground">
-                            {section.questions} {t("questions", "questions")} • {section.duration} {t("minutes", "minutes")}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Important Rules */}
-          <Card className="border-gray-200 dark:border-gray-700 mb-12">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <AlertTriangle className="h-5 w-5 text-[#E74C3C]" />
-                <CardTitle className="text-foreground">
-                  {t("Règles importantes", "Important Rules")}
-                </CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                <div className="flex items-start gap-2">
-                  <div className="w-2 h-2 bg-[#E74C3C] rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-foreground">
-                    {t("Il est interdit de quitter la page pendant l'examen", "It is forbidden to leave the page during the exam")}
-                  </span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <div className="w-2 h-2 bg-[#E74C3C] rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-foreground">
-                    {t("Chaque section a un temps limité", "Each section has a limited time")}
-                  </span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <div className="w-2 h-2 bg-[#E74C3C] rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-foreground">
-                    {t("Les réponses sont sauvegardées automatiquement", "Answers are saved automatically")}
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Start Button */}
-          <div className="text-center">
-            <Button 
-              size="lg" 
-              onClick={handleStartExam}
-              className="px-8 py-3 text-lg"
-            >
-              <Play className="h-5 w-5 mr-2" />
-              {t("Commencer l'examen", "Start the exam")}
-            </Button>
-          </div>
         </div>
       </div>
     )

@@ -52,7 +52,7 @@ interface FeedItem {
 }
 
 interface ManagerRole {
-  role: "junior" | "content" | "senior"
+  role: "junior" | "content" | "senior" | "admin"
   name: string
   permissions: {
     createCourses: boolean
@@ -60,7 +60,11 @@ interface ManagerRole {
   }
 }
 
-export default function ManagerFeedPage() {
+interface ManagerFeedPageProps {
+  role?: "admin" | "senior" | "content" | "junior"
+}
+
+export default function ManagerFeedPage({ role: propRole }: ManagerFeedPageProps = {}) {
   const { t } = useLanguage()
   const router = useRouter()
   const [currentManager, setCurrentManager] = useState<ManagerRole | null>(null)
@@ -73,7 +77,7 @@ export default function ManagerFeedPage() {
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search)
-    const roleParam = urlParams.get("role") || localStorage.getItem("managerRole") || "content"
+    const roleParam = propRole || urlParams.get("role") || localStorage.getItem("managerRole") || "content"
 
     const mockManagers = {
       junior: {
@@ -100,85 +104,34 @@ export default function ManagerFeedPage() {
           createTests: true,
         },
       },
+      admin: {
+        role: "admin" as const,
+        name: "Admin User",
+        permissions: {
+          createCourses: true,
+          createTests: true,
+        },
+      },
     }
 
     setCurrentManager(mockManagers[roleParam as keyof typeof mockManagers] || mockManagers.content)
 
-    // Load feed items from localStorage or create mock data
+    // Load feed items from localStorage only (no mock data)
     const existingHistory = JSON.parse(localStorage.getItem("contentHistory") || "[]")
-    const mockFeedItems: FeedItem[] = [
-      {
-        id: "1",
-        title: "Grammaire française avancée - Les temps du passé",
-        type: "application/pdf",
-        level: "B2",
-        subscription: "Premium",
-        category: "Grammaire",
-        uploadDate: "2024-01-15T10:30:00Z",
-        status: "published",
-        views: 245,
-        completions: 89,
-        rating: 4.7,
-        likes: 34,
-        comments: 12,
-        description: "Un cours complet sur l'utilisation des temps du passé en français avec exercices pratiques.",
-        contentType: "course",
-      },
-      {
-        id: "2",
-        title: "Test de compréhension orale - Niveau B1",
-        type: "audio/mp3",
-        level: "B1",
-        subscription: "Essentiel",
-        category: "Compréhension orale",
-        uploadDate: "2024-01-12T14:20:00Z",
-        status: "published",
-        views: 156,
-        completions: 67,
-        rating: 4.3,
-        likes: 23,
-        comments: 8,
-        description: "Test d'évaluation de la compréhension orale avec dialogues authentiques.",
-        contentType: "test",
-      },
-      {
-        id: "3",
-        title: "Vocabulaire du quotidien - Vidéo interactive",
-        type: "video/mp4",
-        level: "A2",
-        subscription: "Gratuit",
-        category: "Vocabulaire",
-        uploadDate: "2024-01-10T09:15:00Z",
-        status: "published",
-        views: 412,
-        completions: 198,
-        rating: 4.9,
-        likes: 67,
-        comments: 25,
-        description: "Apprenez le vocabulaire essentiel du quotidien avec des situations réelles.",
-        contentType: "video",
-      },
-    ]
-
-    const combinedItems = [
-      ...mockFeedItems,
-      ...existingHistory.map((item: any) => ({
-        ...item,
-        likes: Math.floor(Math.random() * 50) + 5,
-        comments: Math.floor(Math.random() * 20) + 2,
-        description: `Description générée automatiquement pour ${item.title}`,
-        contentType: item.contentType || "course",
-      })),
-    ]
-
-    setFeedItems(combinedItems)
+    setFeedItems(existingHistory)
   }, [])
 
   const getRoleInfo = (role: string) => {
     switch (role) {
+      case "admin":
+        return {
+          label: t("Admin", "Admin"),
+          icon: Crown,
+          color: "bg-red-500/10 text-red-400 border-red-500/20",
+        }
       case "senior":
         return {
-          label: t("Senior Manager", "Senior Manager"),
+          label: t("Manager", "Manager"),
           icon: Crown,
           color: "bg-purple-500/10 text-purple-400 border-purple-500/20",
         }
@@ -291,7 +244,7 @@ export default function ManagerFeedPage() {
   }
 
   const handleCreateNew = () => {
-    router.push("/manager/content/create")
+    router.push("/manager/posts/create")
   }
 
   const getTotalStats = () => {
@@ -370,9 +323,9 @@ export default function ManagerFeedPage() {
               <RoleIcon className="w-4 h-4 mr-2" />
               {roleInfo.label}
             </Badge>
-            <Button onClick={handleCreateNew} className="bg-blue-600 hover:bg-blue-700 text-white">
+            <Button onClick={() => router.push("/manager/posts/create")} className="bg-blue-600 hover:bg-blue-700 text-white">
               <Plus className="w-4 h-4 mr-2" />
-              {t("Créer du contenu", "Create Content")}
+              {t("Créer un post", "Create Post")}
             </Button>
             <Button
               onClick={() => router.push("/manager/posts")}
@@ -566,13 +519,13 @@ export default function ManagerFeedPage() {
                 </h3>
                 <p className="text-muted-foreground mb-6">
                   {t(
-                    "Commencez à créer du contenu pour voir votre feed personnel",
-                    "Start creating content to see your personal feed",
+                    "Commencez à créer des posts pour voir votre feed personnel",
+                    "Start creating posts to see your personal feed",
                   )}
                 </p>
                 <Button onClick={handleCreateNew} className="bg-blue-600 hover:bg-blue-700 text-white">
                   <Plus className="w-4 h-4 mr-2" />
-                  {t("Créer votre premier contenu", "Create Your First Content")}
+                  {t("Créer votre premier post", "Create Your First Post")}
                 </Button>
               </CardContent>
             </Card>
@@ -705,7 +658,7 @@ export default function ManagerFeedPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <Button onClick={handleCreateNew} className="bg-blue-600 hover:bg-blue-700 text-white justify-start">
                   <Plus className="w-4 h-4 mr-2" />
-                  {t("Créer nouveau contenu", "Create New Content")}
+                  {t("Créer nouveau post", "Create New Post")}
                 </Button>
                 <Button
                   variant="outline"

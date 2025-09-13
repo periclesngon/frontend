@@ -120,8 +120,8 @@ export default function SeniorManagerDashboard() {
               <CardTitle className="text-white text-sm font-medium">Revenus générés</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-purple-400">€15,420</div>
-              <p className="text-xs text-gray-400">+€2,340 ce mois</p>
+              <div className="text-2xl font-bold text-purple-400">15,420 CFA</div>
+              <p className="text-xs text-gray-400">+2,340 CFA ce mois</p>
             </CardContent>
           </Card>
         </div>

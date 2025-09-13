@@ -25,56 +25,41 @@ export default function AdminDashboard() {
   const stats = [
     {
       title: "Utilisateurs Actifs",
-      value: "2,847",
-      change: "+12%",
+      value: "0",
+      change: "0%",
       icon: Users,
       color: "text-blue-600 dark:text-blue-400",
       bgColor: "bg-blue-50 dark:bg-blue-900/20",
     },
     {
       title: "Cours Disponibles",
-      value: "156",
-      change: "+3",
+      value: "0",
+      change: "0",
       icon: BookOpen,
       color: "text-green-600 dark:text-green-400",
       bgColor: "bg-green-50 dark:bg-green-900/20",
     },
     {
       title: "Revenus Mensuels",
-      value: "€24,680",
-      change: "+18%",
+      value: "0 CFA",
+      change: "0%",
       icon: DollarSign,
       color: "text-yellow-600 dark:text-yellow-400",
       bgColor: "bg-yellow-50 dark:bg-yellow-900/20",
     },
     {
       title: "Taux de Réussite",
-      value: "87%",
-      change: "+5%",
+      value: "0%",
+      change: "0%",
       icon: TrendingUp,
       color: "text-purple-600 dark:text-purple-400",
       bgColor: "bg-purple-50 dark:bg-purple-900/20",
     },
   ]
 
-  const recentActivities = [
-    { user: "Marie Dubois", action: "a terminé le test TCF niveau B2", time: "Il y a 5 min", status: "success" },
-    { user: "Jean Martin", action: "s'est inscrit à la session live", time: "Il y a 12 min", status: "info" },
-    { user: "Sophie Chen", action: "a signalé un problème technique", time: "Il y a 18 min", status: "warning" },
-    { user: "Pierre Durand", action: "a obtenu la certification TEF", time: "Il y a 25 min", status: "success" },
-    { user: "Emma Wilson", action: "a annulé son abonnement", time: "Il y a 32 min", status: "error" },
-  ]
+  const recentActivities: any[] = []
 
-  const pendingApprovals = [
-    { type: "Nouveau contenu", title: "Exercices de grammaire avancée", author: "Prof. Laurent", priority: "high" },
-    {
-      type: "Correction test",
-      title: "TCF Expression écrite - Lot #247",
-      author: "Équipe correction",
-      priority: "medium",
-    },
-    { type: "Demande manager", title: "Accès section premium", author: "Sarah Dubois", priority: "low" },
-  ]
+  const pendingApprovals: any[] = []
 
   return (
     <div className="p-6 space-y-6 bg-background min-h-screen">
@@ -124,27 +109,36 @@ export default function AdminDashboard() {
             <CardDescription className="text-muted-foreground">Dernières actions des utilisateurs</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {recentActivities.map((activity, index) => (
-              <div key={index} className="flex items-start space-x-3">
-                <div
-                  className={`w-2 h-2 rounded-full mt-2 ${
-                    activity.status === "success"
-                      ? "bg-green-500"
-                      : activity.status === "warning"
-                        ? "bg-yellow-500"
-                        : activity.status === "error"
-                          ? "bg-red-500"
-                          : "bg-blue-500"
-                  }`}
-                />
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm text-foreground">
-                    <span className="font-medium">{activity.user}</span> {activity.action}
-                  </p>
-                  <p className="text-xs text-muted-foreground">{activity.time}</p>
+            {recentActivities.length > 0 ? (
+              recentActivities.map((activity, index) => (
+                <div key={index} className="flex items-start space-x-3">
+                  <div
+                    className={`w-2 h-2 rounded-full mt-2 ${
+                      activity.status === "success"
+                        ? "bg-green-500"
+                        : activity.status === "warning"
+                          ? "bg-yellow-500"
+                          : activity.status === "error"
+                            ? "bg-red-500"
+                            : "bg-blue-500"
+                    }`}
+                  />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-foreground">
+                      <span className="font-medium">{activity.user}</span> {activity.action}
+                    </p>
+                    <p className="text-xs text-muted-foreground">{activity.time}</p>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="text-center py-8">
+                <div className="text-muted-foreground">
+                  <Activity className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                  <p>Aucune activité récente</p>
                 </div>
               </div>
-            ))}
+            )}
           </CardContent>
         </Card>
 
@@ -157,43 +151,52 @@ export default function AdminDashboard() {
             <CardDescription className="text-muted-foreground">Éléments nécessitant votre attention</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {pendingApprovals.map((item, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-accent rounded-lg">
-                <div className="flex-1">
-                  <div className="flex items-center space-x-2">
-                    <Badge variant="outline" className="text-xs">
-                      {item.type}
-                    </Badge>
-                    <Badge
-                      variant={
-                        item.priority === "high" ? "destructive" : item.priority === "medium" ? "default" : "secondary"
-                      }
-                      className="text-xs"
-                    >
-                      {item.priority === "high" ? "Urgent" : item.priority === "medium" ? "Moyen" : "Faible"}
-                    </Badge>
+            {pendingApprovals.length > 0 ? (
+              pendingApprovals.map((item, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-accent rounded-lg">
+                  <div className="flex-1">
+                    <div className="flex items-center space-x-2">
+                      <Badge variant="outline" className="text-xs">
+                        {item.type}
+                      </Badge>
+                      <Badge
+                        variant={
+                          item.priority === "high" ? "destructive" : item.priority === "medium" ? "default" : "secondary"
+                        }
+                        className="text-xs"
+                      >
+                        {item.priority === "high" ? "Urgent" : item.priority === "medium" ? "Moyen" : "Faible"}
+                      </Badge>
+                    </div>
+                    <p className="text-sm font-medium text-foreground mt-1">{item.title}</p>
+                    <p className="text-xs text-muted-foreground">Par {item.author}</p>
                   </div>
-                  <p className="text-sm font-medium text-foreground mt-1">{item.title}</p>
-                  <p className="text-xs text-muted-foreground">Par {item.author}</p>
+                  <div className="flex space-x-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="text-green-600 dark:text-green-400 border-green-600 dark:border-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 bg-transparent"
+                    >
+                      <CheckCircle className="w-3 h-3" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="text-red-600 dark:text-red-400 border-red-600 dark:border-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 bg-transparent"
+                    >
+                      <XCircle className="w-3 h-3" />
+                    </Button>
+                  </div>
                 </div>
-                <div className="flex space-x-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="text-green-600 dark:text-green-400 border-green-600 dark:border-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 bg-transparent"
-                  >
-                    <CheckCircle className="w-3 h-3" />
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="text-red-600 dark:text-red-400 border-red-600 dark:border-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 bg-transparent"
-                  >
-                    <XCircle className="w-3 h-3" />
-                  </Button>
+              ))
+            ) : (
+              <div className="text-center py-8">
+                <div className="text-muted-foreground">
+                  <AlertCircle className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                  <p>Aucun élément en attente d'approbation</p>
                 </div>
               </div>
-            ))}
+            )}
           </CardContent>
         </Card>
       </div>

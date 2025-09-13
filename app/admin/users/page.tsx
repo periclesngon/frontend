@@ -15,79 +15,8 @@ export default function UsersManagement() {
   const [filterSubscription, setFilterSubscription] = useState("all")
   const [filterStatus, setFilterStatus] = useState("all")
 
-  // Mock user data
-  const users = [
-    {
-      id: 1,
-      name: "Aisha Kone",
-      email: "aisha.kone@email.com",
-      level: "B2",
-      subscription: "Premium",
-      status: "active",
-      joinDate: "2024-01-15",
-      lastActive: "2024-01-20",
-      testsCompleted: 45,
-      averageScore: 94,
-      totalSpent: 15000,
-      avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
-    },
-    {
-      id: 2,
-      name: "Jean Martin",
-      email: "jean.martin@email.com",
-      level: "C1",
-      subscription: "Pro+",
-      status: "active",
-      joinDate: "2023-11-20",
-      lastActive: "2024-01-19",
-      testsCompleted: 67,
-      averageScore: 91,
-      totalSpent: 22500,
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-    },
-    {
-      id: 3,
-      name: "Marie Dubois",
-      email: "marie.dubois@email.com",
-      level: "A2",
-      subscription: "Gratuit",
-      status: "active",
-      joinDate: "2024-01-10",
-      lastActive: "2024-01-18",
-      testsCompleted: 23,
-      averageScore: 88,
-      totalSpent: 0,
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-    },
-    {
-      id: 4,
-      name: "Paul Traore",
-      email: "paul.traore@email.com",
-      level: "B1",
-      subscription: "Essentiel",
-      status: "suspended",
-      joinDate: "2023-12-05",
-      lastActive: "2024-01-15",
-      testsCompleted: 34,
-      averageScore: 86,
-      totalSpent: 7500,
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
-    },
-    {
-      id: 5,
-      name: "Fatou Diallo",
-      email: "fatou.diallo@email.com",
-      level: "A1",
-      subscription: "Gratuit",
-      status: "inactive",
-      joinDate: "2024-01-01",
-      lastActive: "2024-01-05",
-      testsCompleted: 8,
-      averageScore: 72,
-      totalSpent: 0,
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
-    },
-  ]
+  // Empty users array - will be populated from backend
+  const users: any[] = []
 
   const filteredUsers = users.filter((user) => {
     const matchesSearch =
